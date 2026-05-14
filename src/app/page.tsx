@@ -109,42 +109,51 @@ export default function LandingPage() {
               </motion.div>
             </div>
 
-            {/* Right: Floating stats */}
+            {/* Right: Platform Preview */}
             <motion.div
               initial={{ opacity: 0, x: 50 }}
               animate={{ opacity: 1, x: 0 }}
               transition={{ duration: 0.8, delay: 0.2, ease: "easeOut" }}
               className="relative hidden lg:block"
             >
-              <div className="relative">
-                {/* Floating cards */}
-                <motion.div
-                  animate={{ y: [0, -10, 0] }}
-                  transition={{ duration: 3, repeat: Infinity, ease: "easeInOut" }}
-                  className="absolute -top-12 -left-12 bg-white/5 backdrop-blur-xl border border-white/10 rounded-3xl p-8 shadow-2xl"
-                >
-                  <div className="text-5xl font-bold text-white mb-2">70%</div>
-                  <div className="text-sm text-white/60">Placement Rate</div>
-                </motion.div>
+              <motion.div
+                animate={{ y: [0, -8, 0] }}
+                transition={{ duration: 6, repeat: Infinity, ease: "easeInOut" }}
+                className="relative"
+              >
+                {/* Main platform preview mockup */}
+                <div className="bg-gradient-to-br from-white/10 to-white/5 backdrop-blur-2xl border border-white/10 rounded-3xl shadow-2xl overflow-hidden">
+                  <div className="p-8">
+                    {/* Mock browser chrome */}
+                    <div className="flex items-center gap-2 mb-6">
+                      <div className="w-3 h-3 rounded-full bg-red-500/60" />
+                      <div className="w-3 h-3 rounded-full bg-yellow-500/60" />
+                      <div className="w-3 h-3 rounded-full bg-green-500/60" />
+                    </div>
+                    {/* Mock dashboard content */}
+                    <div className="space-y-4">
+                      <div className="h-12 bg-gradient-to-r from-[#7C5FF5]/30 to-[#6366F1]/30 rounded-lg backdrop-blur-xl border border-white/10" />
+                      <div className="grid grid-cols-3 gap-4">
+                        <div className="h-24 bg-white/5 rounded-lg backdrop-blur-xl border border-white/10" />
+                        <div className="h-24 bg-white/5 rounded-lg backdrop-blur-xl border border-white/10" />
+                        <div className="h-24 bg-white/5 rounded-lg backdrop-blur-xl border border-white/10" />
+                      </div>
+                      <div className="h-32 bg-white/5 rounded-lg backdrop-blur-xl border border-white/10" />
+                      <div className="grid grid-cols-2 gap-4">
+                        <div className="h-20 bg-white/5 rounded-lg backdrop-blur-xl border border-white/10" />
+                        <div className="h-20 bg-white/5 rounded-lg backdrop-blur-xl border border-white/10" />
+                      </div>
+                    </div>
+                  </div>
+                </div>
 
+                {/* Floating accent element */}
                 <motion.div
-                  animate={{ y: [0, 10, 0] }}
-                  transition={{ duration: 4, repeat: Infinity, ease: "easeInOut", delay: 0.5 }}
-                  className="absolute top-32 -right-8 bg-gradient-to-br from-[#7C5FF5]/20 to-[#6366F1]/20 backdrop-blur-xl border border-[#7C5FF5]/30 rounded-3xl p-8 shadow-2xl"
-                >
-                  <div className="text-5xl font-bold text-white mb-2">3 wks</div>
-                  <div className="text-sm text-white/60">Time to Hire</div>
-                </motion.div>
-
-                <motion.div
-                  animate={{ y: [0, -15, 0] }}
-                  transition={{ duration: 5, repeat: Infinity, ease: "easeInOut", delay: 1 }}
-                  className="absolute top-64 left-8 bg-white/5 backdrop-blur-xl border border-white/10 rounded-3xl p-8 shadow-2xl"
-                >
-                  <div className="text-5xl font-bold text-[#7C5FF5] mb-2">Free</div>
-                  <div className="text-sm text-white/60">For Job Seekers</div>
-                </motion.div>
-              </div>
+                  animate={{ rotate: [0, 5, 0], y: [0, 10, 0] }}
+                  transition={{ duration: 8, repeat: Infinity, ease: "easeInOut" }}
+                  className="absolute -bottom-8 -right-8 w-32 h-32 bg-gradient-to-br from-[#7C5FF5]/40 to-[#6366F1]/40 rounded-3xl backdrop-blur-xl border border-[#7C5FF5]/30 shadow-2xl"
+                />
+              </motion.div>
             </motion.div>
           </div>
         </motion.div>
@@ -187,20 +196,28 @@ export default function LandingPage() {
                 <span className="text-[#7C5FF5]">get noticed</span>
               </h2>
               <p className="text-xl text-white/60 mb-8 leading-relaxed">
-                AI-powered resume builder with ATS optimization. 100-point scoring system tells you exactly what to improve.
+                AI-powered resume builder with ATS optimization. Our 100-point scoring system analyzes your resume in real-time and tells you exactly what to improve.
               </p>
-              <ul className="space-y-4">
-                {["ATS-optimized templates", "Real-time scoring", "AI suggestions", "Multiple versions"].map((item, i) => (
+              <ul className="space-y-4 mb-8">
+                {[
+                  { title: "ATS-optimized templates", desc: "Professional designs that pass applicant tracking systems" },
+                  { title: "Real-time 100-point scoring", desc: "Instant feedback on resume quality and optimization" },
+                  { title: "AI-powered suggestions", desc: "Smart recommendations to strengthen your experience" },
+                  { title: "Multiple versions", desc: "Create up to 3 tailored resumes for different roles" }
+                ].map((item, i) => (
                   <motion.li
                     key={i}
                     initial={{ opacity: 0, x: -20 }}
                     whileInView={{ opacity: 1, x: 0 }}
                     viewport={{ once: true }}
                     transition={{ delay: i * 0.1 }}
-                    className="flex items-center gap-3 text-white/80"
+                    className="flex items-start gap-4"
                   >
-                    <div className="w-1.5 h-1.5 bg-[#7C5FF5] rounded-full" />
-                    {item}
+                    <div className="w-1.5 h-1.5 bg-[#7C5FF5] rounded-full mt-2.5 flex-shrink-0" />
+                    <div>
+                      <div className="text-white font-medium mb-1">{item.title}</div>
+                      <div className="text-white/50 text-sm leading-relaxed">{item.desc}</div>
+                    </div>
                   </motion.li>
                 ))}
               </ul>
@@ -213,8 +230,33 @@ export default function LandingPage() {
               transition={{ duration: 0.8 }}
               className="relative"
             >
-              <div className="bg-gradient-to-br from-white/10 to-white/5 backdrop-blur-xl border border-white/10 rounded-3xl p-12 shadow-2xl transform rotate-[-3deg] hover:rotate-0 transition-transform duration-500">
-                <div className="aspect-[4/5] bg-white/5 rounded-2xl" />
+              <div className="bg-gradient-to-br from-white/10 to-white/5 backdrop-blur-xl border border-white/10 rounded-3xl p-8 shadow-2xl transform rotate-[-3deg] hover:rotate-0 transition-transform duration-500">
+                {/* Resume mockup */}
+                <div className="aspect-[4/5] bg-white/5 rounded-2xl p-6 space-y-4">
+                  {/* Header */}
+                  <div className="space-y-2">
+                    <div className="h-4 bg-white/20 rounded w-1/2" />
+                    <div className="h-3 bg-white/10 rounded w-1/3" />
+                  </div>
+                  {/* Score badge */}
+                  <div className="inline-flex items-center gap-2 bg-[#7C5FF5]/20 border border-[#7C5FF5]/40 rounded-full px-3 py-1.5">
+                    <div className="text-xs text-white/60">Score: 87/100</div>
+                  </div>
+                  {/* Content blocks */}
+                  <div className="space-y-3 pt-4">
+                    <div className="h-2 bg-white/15 rounded w-full" />
+                    <div className="h-2 bg-white/15 rounded w-5/6" />
+                    <div className="h-2 bg-white/15 rounded w-4/6" />
+                  </div>
+                  <div className="space-y-3 pt-4">
+                    <div className="h-2 bg-white/15 rounded w-full" />
+                    <div className="h-2 bg-white/15 rounded w-5/6" />
+                  </div>
+                  <div className="space-y-3 pt-4">
+                    <div className="h-2 bg-white/15 rounded w-full" />
+                    <div className="h-2 bg-white/15 rounded w-3/4" />
+                  </div>
+                </div>
               </div>
             </motion.div>
           </div>
@@ -233,8 +275,44 @@ export default function LandingPage() {
               transition={{ duration: 0.8 }}
               className="relative order-2 lg:order-1"
             >
-              <div className="bg-gradient-to-br from-white/10 to-white/5 backdrop-blur-xl border border-white/10 rounded-3xl p-12 shadow-2xl transform rotate-[3deg] hover:rotate-0 transition-transform duration-500">
-                <div className="aspect-video bg-white/5 rounded-2xl" />
+              <div className="bg-gradient-to-br from-white/10 to-white/5 backdrop-blur-xl border border-white/10 rounded-3xl p-8 shadow-2xl transform rotate-[3deg] hover:rotate-0 transition-transform duration-500">
+                {/* Job tracker mockup */}
+                <div className="aspect-video bg-white/5 rounded-2xl p-6 space-y-3">
+                  {/* Header */}
+                  <div className="flex items-center justify-between mb-4">
+                    <div className="h-3 bg-white/20 rounded w-1/3" />
+                    <div className="h-3 bg-white/10 rounded w-1/6" />
+                  </div>
+                  {/* Job entries with stoplight colors */}
+                  <div className="flex items-center gap-3 bg-green-500/10 border border-green-500/20 rounded-lg p-3">
+                    <div className="w-2 h-2 bg-green-500 rounded-full flex-shrink-0" />
+                    <div className="flex-1 space-y-1.5">
+                      <div className="h-2 bg-white/15 rounded w-3/4" />
+                      <div className="h-1.5 bg-white/10 rounded w-1/2" />
+                    </div>
+                  </div>
+                  <div className="flex items-center gap-3 bg-green-500/10 border border-green-500/20 rounded-lg p-3">
+                    <div className="w-2 h-2 bg-green-500 rounded-full flex-shrink-0" />
+                    <div className="flex-1 space-y-1.5">
+                      <div className="h-2 bg-white/15 rounded w-2/3" />
+                      <div className="h-1.5 bg-white/10 rounded w-1/3" />
+                    </div>
+                  </div>
+                  <div className="flex items-center gap-3 bg-yellow-500/10 border border-yellow-500/20 rounded-lg p-3">
+                    <div className="w-2 h-2 bg-yellow-500 rounded-full flex-shrink-0" />
+                    <div className="flex-1 space-y-1.5">
+                      <div className="h-2 bg-white/15 rounded w-4/5" />
+                      <div className="h-1.5 bg-white/10 rounded w-2/5" />
+                    </div>
+                  </div>
+                  <div className="flex items-center gap-3 bg-red-500/10 border border-red-500/20 rounded-lg p-3">
+                    <div className="w-2 h-2 bg-red-500 rounded-full flex-shrink-0" />
+                    <div className="flex-1 space-y-1.5">
+                      <div className="h-2 bg-white/15 rounded w-1/2" />
+                      <div className="h-1.5 bg-white/10 rounded w-1/4" />
+                    </div>
+                  </div>
+                </div>
               </div>
             </motion.div>
 
@@ -254,20 +332,32 @@ export default function LandingPage() {
                 <span className="text-[#6366F1]">of an opportunity</span>
               </h2>
               <p className="text-xl text-white/60 mb-8 leading-relaxed">
-                Organize applications with our stoplight status system. See everything at a glance.
+                Organize every application with our intuitive stoplight status system. Track interviews, follow-ups, and offers all in one place.
               </p>
-              <div className="flex items-center gap-4">
-                <div className="flex items-center gap-2">
-                  <div className="w-3 h-3 bg-green-500 rounded-full" />
-                  <span className="text-sm text-white/60">Active</span>
+
+              <div className="space-y-4 mb-8">
+                <div className="flex items-start gap-4 bg-white/5 rounded-xl p-4 backdrop-blur-xl border border-white/10">
+                  <div className="w-3 h-3 bg-green-500 rounded-full mt-1.5 flex-shrink-0" />
+                  <div>
+                    <div className="text-white font-medium mb-1">Active</div>
+                    <div className="text-white/50 text-sm">Applications you're actively pursuing with upcoming interviews or responses</div>
+                  </div>
                 </div>
-                <div className="flex items-center gap-2">
-                  <div className="w-3 h-3 bg-yellow-500 rounded-full" />
-                  <span className="text-sm text-white/60">Pending</span>
+
+                <div className="flex items-start gap-4 bg-white/5 rounded-xl p-4 backdrop-blur-xl border border-white/10">
+                  <div className="w-3 h-3 bg-yellow-500 rounded-full mt-1.5 flex-shrink-0" />
+                  <div>
+                    <div className="text-white font-medium mb-1">Pending</div>
+                    <div className="text-white/50 text-sm">Submitted applications waiting for a response or next steps</div>
+                  </div>
                 </div>
-                <div className="flex items-center gap-2">
-                  <div className="w-3 h-3 bg-red-500 rounded-full" />
-                  <span className="text-sm text-white/60">Closed</span>
+
+                <div className="flex items-start gap-4 bg-white/5 rounded-xl p-4 backdrop-blur-xl border border-white/10">
+                  <div className="w-3 h-3 bg-red-500 rounded-full mt-1.5 flex-shrink-0" />
+                  <div>
+                    <div className="text-white font-medium mb-1">Closed</div>
+                    <div className="text-white/50 text-sm">Completed applications - offers accepted, rejected, or withdrawn</div>
+                  </div>
                 </div>
               </div>
             </motion.div>
@@ -296,8 +386,47 @@ export default function LandingPage() {
               </span>
             </h2>
             <p className="text-2xl text-white/60 mb-12 max-w-2xl mx-auto leading-relaxed">
-              Meet Compass. Get personalized guidance 24/7 - resume feedback, interview tips, career strategies.
+              Meet Compass, your 24/7 AI career assistant. Get instant answers, personalized advice, and expert guidance whenever you need it.
             </p>
+
+            <div className="grid md:grid-cols-3 gap-6 max-w-4xl mx-auto mb-12">
+              <motion.div
+                initial={{ opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ delay: 0.1 }}
+                className="bg-white/5 backdrop-blur-xl border border-white/10 rounded-2xl p-6"
+              >
+                <div className="text-3xl mb-3">📝</div>
+                <div className="text-white font-semibold mb-2">Resume Help</div>
+                <div className="text-white/60 text-sm">Get instant feedback on your resume and suggestions to improve your score</div>
+              </motion.div>
+
+              <motion.div
+                initial={{ opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ delay: 0.2 }}
+                className="bg-white/5 backdrop-blur-xl border border-white/10 rounded-2xl p-6"
+              >
+                <div className="text-3xl mb-3">💼</div>
+                <div className="text-white font-semibold mb-2">Interview Prep</div>
+                <div className="text-white/60 text-sm">Practice common questions and get personalized tips for your specific role</div>
+              </motion.div>
+
+              <motion.div
+                initial={{ opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ delay: 0.3 }}
+                className="bg-white/5 backdrop-blur-xl border border-white/10 rounded-2xl p-6"
+              >
+                <div className="text-3xl mb-3">🎯</div>
+                <div className="text-white font-semibold mb-2">Career Strategy</div>
+                <div className="text-white/60 text-sm">Develop your job search plan and get guidance on your career path</div>
+              </motion.div>
+            </div>
+
             <Button
               size="lg"
               asChild
@@ -309,31 +438,96 @@ export default function LandingPage() {
         </div>
       </section>
 
+      {/* Stats - Subtle inline section */}
+      <section className="relative py-20 overflow-hidden">
+        <div className="max-w-[1600px] mx-auto px-8">
+          <div className="bg-gradient-to-br from-white/5 to-white/[0.02] backdrop-blur-xl border border-white/10 rounded-3xl p-12">
+            <div className="grid md:grid-cols-3 gap-12 text-center">
+              <motion.div
+                initial={{ opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ delay: 0.1 }}
+              >
+                <div className="text-5xl font-bold text-white mb-3">70%</div>
+                <div className="text-white/60">Average Placement Rate</div>
+                <div className="text-white/40 text-sm mt-2">Based on user outcomes</div>
+              </motion.div>
+
+              <motion.div
+                initial={{ opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ delay: 0.2 }}
+              >
+                <div className="text-5xl font-bold text-white mb-3">3 wks</div>
+                <div className="text-white/60">Average Time to Hire</div>
+                <div className="text-white/40 text-sm mt-2">From first application to offer</div>
+              </motion.div>
+
+              <motion.div
+                initial={{ opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ delay: 0.3 }}
+              >
+                <div className="text-5xl font-bold text-[#7C5FF5] mb-3">Free</div>
+                <div className="text-white/60">For All Job Seekers</div>
+                <div className="text-white/40 text-sm mt-2">No hidden fees, ever</div>
+              </motion.div>
+            </div>
+          </div>
+        </div>
+      </section>
+
       {/* Final CTA - Full bleed purple */}
-      <section className="relative py-40 bg-gradient-to-br from-[#7C5FF5] to-[#6366F1]">
-        <div className="max-w-5xl mx-auto px-8 text-center">
+      <section className="relative py-40 bg-gradient-to-br from-[#7C5FF5] to-[#6366F1] overflow-hidden">
+        <div className="absolute inset-0 bg-[radial-gradient(circle_at_70%_30%,rgba(255,255,255,0.1),transparent_50%)]" />
+        <div className="max-w-5xl mx-auto px-8 text-center relative z-10">
           <motion.div
             initial={{ opacity: 0, y: 30 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.8 }}
           >
+            <div className="inline-flex items-center gap-3 bg-white/10 border border-white/20 rounded-full px-5 py-2.5 mb-8 backdrop-blur-xl">
+              <div className="w-2 h-2 bg-white rounded-full animate-pulse" />
+              <span className="text-sm font-medium text-white">Launching Q2 2027</span>
+            </div>
+
             <h2 className="text-7xl font-bold text-white mb-8 leading-tight">
-              Ready to start?
+              Ready to accelerate
+              <br />
+              your job search?
             </h2>
-            <p className="text-2xl text-white/90 mb-12 max-w-2xl mx-auto">
-              Join thousands on the waitlist for exclusive early access.
+            <p className="text-2xl text-white/90 mb-6 max-w-2xl mx-auto leading-relaxed">
+              Join thousands on the waitlist for exclusive early access to Career Forward.
             </p>
-            <Button
-              size="lg"
-              asChild
-              className="bg-white hover:bg-white/90 text-[#7C5FF5] rounded-full px-16 h-16 text-lg font-semibold shadow-2xl hover:scale-105 transition-transform"
-            >
-              <Link href="/waitlist">
-                Join the Waitlist
-                <ArrowRight className="ml-2 h-6 w-6" />
-              </Link>
-            </Button>
+            <p className="text-lg text-white/70 mb-12 max-w-xl mx-auto">
+              Be among the first to experience the complete platform when we launch. No payment required.
+            </p>
+
+            <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
+              <Button
+                size="lg"
+                asChild
+                className="bg-white hover:bg-white/90 text-[#7C5FF5] rounded-full px-16 h-16 text-lg font-semibold shadow-2xl hover:scale-105 transition-all"
+              >
+                <Link href="/waitlist">
+                  Join the Waitlist
+                  <ArrowRight className="ml-2 h-6 w-6" />
+                </Link>
+              </Button>
+
+              <Button
+                size="lg"
+                variant="outline"
+                asChild
+                className="rounded-full px-12 h-16 text-lg border-2 border-white/30 text-white hover:bg-white/10 backdrop-blur-xl"
+              >
+                <Link href="/demo">Watch Demo</Link>
+              </Button>
+            </div>
           </motion.div>
         </div>
       </section>
