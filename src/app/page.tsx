@@ -120,81 +120,196 @@ export default function LandingPage() {
                 transition={{ duration: 6, repeat: Infinity, ease: "easeInOut" }}
                 className="relative"
               >
-                {/* Main dashboard preview mockup */}
-                <div className="bg-white/80 backdrop-blur-2xl border border-[#7C5FF5]/20 rounded-3xl shadow-2xl overflow-hidden">
-                  <div className="p-6">
-                    {/* Mock browser chrome */}
-                    <div className="flex items-center gap-2 mb-4">
-                      <div className="w-2.5 h-2.5 rounded-full bg-red-400" />
-                      <div className="w-2.5 h-2.5 rounded-full bg-yellow-400" />
-                      <div className="w-2.5 h-2.5 rounded-full bg-green-400" />
-                    </div>
+                {/* Full dashboard mockup with sidebar */}
+                <div className="bg-white/90 backdrop-blur-2xl border border-[#7C5FF5]/20 rounded-3xl shadow-2xl overflow-hidden">
+                  {/* Mock browser chrome */}
+                  <div className="flex items-center gap-2 px-4 py-3 bg-gray-50/50 border-b border-gray-200/50">
+                    <div className="w-2.5 h-2.5 rounded-full bg-red-400" />
+                    <div className="w-2.5 h-2.5 rounded-full bg-yellow-400" />
+                    <div className="w-2.5 h-2.5 rounded-full bg-green-400" />
+                  </div>
 
-                    {/* Dashboard stats cards */}
-                    <div className="grid grid-cols-3 gap-3 mb-4">
+                  <div className="flex h-[480px]">
+                    {/* Sidebar */}
+                    <div className="w-48 bg-white border-r border-gray-100 flex flex-col">
+                      {/* Logo */}
+                      <div className="p-3 border-b border-gray-100">
+                        <Image
+                          src="/branding/3.png"
+                          alt="CF"
+                          width={28}
+                          height={28}
+                          className="mb-1"
+                        />
+                        <div className="text-[8px] font-semibold text-[#7C5FF5] tracking-wide">JOB SEEKER PORTAL</div>
+                      </div>
+
                       {/* Quest Progress */}
-                      <div className="bg-white rounded-lg p-3 border border-[#7C5FF5]/10">
-                        <div className="flex items-center gap-2">
-                          <div className="relative w-10 h-10">
-                            <svg className="w-10 h-10 -rotate-90">
-                              <circle cx="20" cy="20" r="16" fill="none" stroke="#E9D5FF" strokeWidth="2.5" />
-                              <circle cx="20" cy="20" r="16" fill="none" stroke="#7C5FF5" strokeWidth="2.5"
-                                strokeDasharray="32 100" strokeLinecap="round" />
-                            </svg>
-                            <div className="absolute inset-0 flex items-center justify-center text-xs font-bold text-[#7C5FF5]">32%</div>
+                      <div className="px-3 py-2">
+                        <div className="bg-gradient-to-br from-[#F3E8FF] to-[#E9D5FF] rounded-lg p-2">
+                          <div className="flex items-center justify-between mb-1">
+                            <span className="text-[8px] font-medium text-gray-700 uppercase">Your Quest</span>
+                            <span className="text-[9px] font-bold text-[#7C5FF5]">32%</span>
                           </div>
-                          <div>
-                            <div className="text-xs font-bold text-gray-900">Quest</div>
-                            <div className="text-[10px] text-gray-500">Progress</div>
-                          </div>
-                        </div>
-                      </div>
-
-                      {/* Applications */}
-                      <div className="bg-white rounded-lg p-3 border border-[#7C5FF5]/10">
-                        <div className="flex items-center gap-2">
-                          <div className="w-10 h-10 rounded-full bg-blue-50 flex items-center justify-center">
-                            <div className="w-4 h-4 bg-blue-500 rounded-sm" />
-                          </div>
-                          <div>
-                            <div className="text-lg font-bold text-gray-900">12</div>
-                            <div className="text-[10px] text-gray-500">Applied</div>
+                          <div className="flex gap-0.5">
+                            {[100, 60, 0, 0, 0].map((progress, i) => (
+                              <div key={i} className="flex-1 h-1 rounded-full bg-white/50 overflow-hidden">
+                                <div
+                                  className="h-full bg-[#7C5FF5] rounded-full"
+                                  style={{ width: `${progress}%` }}
+                                />
+                              </div>
+                            ))}
                           </div>
                         </div>
                       </div>
 
-                      {/* Interviews */}
-                      <div className="bg-white rounded-lg p-3 border border-[#7C5FF5]/10">
-                        <div className="flex items-center gap-2">
-                          <div className="w-10 h-10 rounded-full bg-purple-50 flex items-center justify-center">
-                            <div className="w-4 h-4 bg-purple-500 rounded-full" />
+                      {/* Navigation */}
+                      <div className="flex-1 px-2 py-2 space-y-0.5 overflow-y-auto">
+                        <div className="text-[8px] font-semibold text-gray-400 uppercase px-2 py-1">Main</div>
+                        <div className="bg-[#7C5FF5]/10 text-[#7C5FF5] rounded-lg px-2 py-1.5 text-[10px] font-medium flex items-center gap-1.5">
+                          <div className="w-3 h-3 bg-[#7C5FF5] rounded flex items-center justify-center">
+                            <div className="w-1.5 h-1.5 bg-white rounded-sm" />
                           </div>
-                          <div>
-                            <div className="text-lg font-bold text-gray-900">3</div>
-                            <div className="text-[10px] text-gray-500">Interviews</div>
+                          Dashboard
+                        </div>
+                        <div className="text-gray-600 rounded-lg px-2 py-1.5 text-[10px] font-medium flex items-center gap-1.5">
+                          <div className="w-3 h-3 flex items-center justify-center">
+                            <div className="w-1.5 h-1.5 bg-gray-400 rounded-full" />
+                          </div>
+                          Messages
+                        </div>
+                        <div className="text-gray-600 rounded-lg px-2 py-1.5 text-[10px] font-medium flex items-center gap-1.5">
+                          <div className="w-3 h-3 flex items-center justify-center">
+                            <div className="w-1.5 h-1.5 bg-gray-400 rounded-sm" />
+                          </div>
+                          Job Board
+                        </div>
+
+                        <div className="text-[8px] font-semibold text-gray-400 uppercase px-2 py-1 pt-3">Tools</div>
+                        <div className="text-gray-600 rounded-lg px-2 py-1.5 text-[10px] font-medium flex items-center gap-1.5">
+                          <div className="w-3 h-3 flex items-center justify-center">
+                            <div className="w-1.5 h-1.5 bg-[#A78BFA] rounded-sm rotate-45" />
+                          </div>
+                          Compass AI
+                        </div>
+                        <div className="text-gray-600 rounded-lg px-2 py-1.5 text-[10px] font-medium flex items-center gap-1.5">
+                          <div className="w-3 h-3 flex items-center justify-center">
+                            <div className="w-1.5 h-1.5 bg-gray-400" />
+                          </div>
+                          Resume Builder
+                        </div>
+                        <div className="text-gray-600 rounded-lg px-2 py-1.5 text-[10px] font-medium flex items-center gap-1.5">
+                          <div className="w-3 h-3 flex items-center justify-center">
+                            <div className="w-1.5 h-1.5 bg-gray-400 rounded-full" />
+                          </div>
+                          Job Tracker
+                        </div>
+                        <div className="text-gray-600 rounded-lg px-2 py-1.5 text-[10px] font-medium flex items-center gap-1.5">
+                          <div className="w-3 h-3 flex items-center justify-center">
+                            <div className="w-1.5 h-1.5 bg-gray-400" />
+                          </div>
+                          Interview Prep
+                        </div>
+                      </div>
+
+                      {/* User profile at bottom */}
+                      <div className="p-2 border-t border-gray-100">
+                        <div className="flex items-center gap-2 p-1.5 rounded-lg hover:bg-gray-50">
+                          <div className="w-6 h-6 rounded-full bg-gradient-to-br from-[#7C5FF5] to-[#A78BFA] flex items-center justify-center">
+                            <span className="text-[9px] font-bold text-white">SM</span>
+                          </div>
+                          <div className="flex-1 min-w-0">
+                            <div className="text-[9px] font-medium text-gray-900 truncate">Sarah M.</div>
+                            <div className="text-[7px] text-gray-500">Job Seeker</div>
                           </div>
                         </div>
                       </div>
                     </div>
 
-                    {/* Recent applications */}
-                    <div className="space-y-2">
-                      <div className="flex items-center gap-2 bg-white rounded-lg p-2 border border-[#7C5FF5]/10">
-                        <div className="w-8 h-8 rounded-lg bg-[#7C5FF5]/20 flex items-center justify-center text-xs font-bold text-[#7C5FF5]">TC</div>
-                        <div className="flex-1 min-w-0">
-                          <div className="text-xs font-medium text-gray-900 truncate">Marketing Coordinator</div>
-                          <div className="text-[10px] text-gray-500">Tech Corp</div>
-                        </div>
-                        <div className="w-2 h-2 rounded-full bg-green-500" />
+                    {/* Main Content Area */}
+                    <div className="flex-1 bg-gradient-to-br from-[#FAFBFC] to-white p-4 overflow-y-auto">
+                      {/* Header */}
+                      <div className="mb-4">
+                        <h2 className="text-sm font-bold text-gray-900 mb-1">Dashboard</h2>
+                        <p className="text-[9px] text-gray-500">Welcome back, Sarah!</p>
                       </div>
 
-                      <div className="flex items-center gap-2 bg-white rounded-lg p-2 border border-[#7C5FF5]/10">
-                        <div className="w-8 h-8 rounded-lg bg-[#A78BFA]/20 flex items-center justify-center text-xs font-bold text-[#7C5FF5]">II</div>
-                        <div className="flex-1 min-w-0">
-                          <div className="text-xs font-medium text-gray-900 truncate">Junior Designer</div>
-                          <div className="text-[10px] text-gray-500">Innovate Inc</div>
+                      {/* Stats Grid */}
+                      <div className="grid grid-cols-3 gap-2 mb-4">
+                        <div className="bg-white rounded-lg p-2.5 border border-gray-100 shadow-sm">
+                          <div className="flex items-center gap-2 mb-1">
+                            <div className="relative w-8 h-8">
+                              <svg className="w-8 h-8 -rotate-90">
+                                <circle cx="16" cy="16" r="13" fill="none" stroke="#E9D5FF" strokeWidth="2" />
+                                <circle cx="16" cy="16" r="13" fill="none" stroke="#7C5FF5" strokeWidth="2"
+                                  strokeDasharray="32 100" strokeLinecap="round" />
+                              </svg>
+                              <div className="absolute inset-0 flex items-center justify-center text-[9px] font-bold text-[#7C5FF5]">32%</div>
+                            </div>
+                            <div>
+                              <div className="text-[10px] font-bold text-gray-900">Quest</div>
+                              <div className="text-[8px] text-gray-500">Progress</div>
+                            </div>
+                          </div>
                         </div>
-                        <div className="w-2 h-2 rounded-full bg-yellow-500" />
+
+                        <div className="bg-white rounded-lg p-2.5 border border-gray-100 shadow-sm">
+                          <div className="flex items-center gap-2">
+                            <div className="w-8 h-8 rounded-full bg-blue-50 flex items-center justify-center">
+                              <div className="w-3 h-3 bg-blue-500 rounded-sm" />
+                            </div>
+                            <div>
+                              <div className="text-base font-bold text-gray-900">12</div>
+                              <div className="text-[8px] text-gray-500">Applied</div>
+                            </div>
+                          </div>
+                        </div>
+
+                        <div className="bg-white rounded-lg p-2.5 border border-gray-100 shadow-sm">
+                          <div className="flex items-center gap-2">
+                            <div className="w-8 h-8 rounded-full bg-purple-50 flex items-center justify-center">
+                              <div className="w-3 h-3 bg-[#7C5FF5] rounded-full" />
+                            </div>
+                            <div>
+                              <div className="text-base font-bold text-gray-900">3</div>
+                              <div className="text-[8px] text-gray-500">Interviews</div>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+
+                      {/* Recent Activity */}
+                      <div className="bg-white rounded-xl p-3 border border-gray-100 shadow-sm">
+                        <div className="text-[10px] font-bold text-gray-900 mb-2">Recent Applications</div>
+                        <div className="space-y-1.5">
+                          <div className="flex items-center gap-2 p-1.5 rounded-lg hover:bg-gray-50">
+                            <div className="w-7 h-7 rounded-lg bg-[#7C5FF5]/10 flex items-center justify-center text-[9px] font-bold text-[#7C5FF5]">TC</div>
+                            <div className="flex-1 min-w-0">
+                              <div className="text-[10px] font-medium text-gray-900 truncate">Marketing Coordinator</div>
+                              <div className="text-[8px] text-gray-500">Tech Corp • 2d ago</div>
+                            </div>
+                            <div className="w-1.5 h-1.5 rounded-full bg-green-500" />
+                          </div>
+
+                          <div className="flex items-center gap-2 p-1.5 rounded-lg hover:bg-gray-50">
+                            <div className="w-7 h-7 rounded-lg bg-[#A78BFA]/10 flex items-center justify-center text-[9px] font-bold text-[#A78BFA]">II</div>
+                            <div className="flex-1 min-w-0">
+                              <div className="text-[10px] font-medium text-gray-900 truncate">Junior Designer</div>
+                              <div className="text-[8px] text-gray-500">Innovate Inc • 5d ago</div>
+                            </div>
+                            <div className="w-1.5 h-1.5 rounded-full bg-yellow-500" />
+                          </div>
+
+                          <div className="flex items-center gap-2 p-1.5 rounded-lg hover:bg-gray-50">
+                            <div className="w-7 h-7 rounded-lg bg-blue-500/10 flex items-center justify-center text-[9px] font-bold text-blue-600">SC</div>
+                            <div className="flex-1 min-w-0">
+                              <div className="text-[10px] font-medium text-gray-900 truncate">Content Writer</div>
+                              <div className="text-[8px] text-gray-500">StartUp Co • 1w ago</div>
+                            </div>
+                            <div className="w-1.5 h-1.5 rounded-full bg-yellow-500" />
+                          </div>
+                        </div>
                       </div>
                     </div>
                   </div>
@@ -320,7 +435,7 @@ export default function LandingPage() {
                 </p>
               </div>
 
-              <ul className="space-y-3">
+              <ul className="space-y-3 mb-8">
                 {[
                   { title: "Real-time AI feedback", desc: "Get instant suggestions as you build your resume" },
                   { title: "Multiple tailored versions", desc: "Create up to 3 resumes optimized for different roles" }
@@ -341,6 +456,23 @@ export default function LandingPage() {
                   </motion.li>
                 ))}
               </ul>
+
+              {/* Cover Letters */}
+              <div className="bg-gradient-to-br from-[#F3E8FF] to-white rounded-xl p-4 border border-[#7C5FF5]/20 shadow-sm">
+                <div className="flex items-start gap-3">
+                  <div className="w-10 h-10 rounded-lg bg-[#7C5FF5] flex items-center justify-center flex-shrink-0">
+                    <svg className="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+                    </svg>
+                  </div>
+                  <div className="flex-1">
+                    <h3 className="font-bold text-gray-900 mb-1">Job-Matched Cover Letters</h3>
+                    <p className="text-sm text-gray-800 leading-relaxed">
+                      Generate personalized, professional cover letters tailored to each job posting. Our AI analyzes the job description and highlights your most relevant experience to help you stand out.
+                    </p>
+                  </div>
+                </div>
+              </div>
             </motion.div>
 
             <motion.div
