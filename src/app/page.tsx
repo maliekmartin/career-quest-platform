@@ -231,8 +231,8 @@ export default function LandingPage() {
 
       {/* Feature 1: Resume Builder - Diagonal Split */}
       <section className="relative py-40 overflow-hidden bg-white">
-        <div className="absolute inset-0 bg-gradient-to-bl from-[#F3E8FF] to-transparent" />
-        <div className="max-w-[1600px] mx-auto px-8">
+        <div className="absolute inset-0 bg-gradient-to-bl from-[#F3E8FF]/30 to-transparent" />
+        <div className="max-w-[1600px] mx-auto px-8 relative z-10">
           <div className="grid lg:grid-cols-2 gap-20 items-center">
             <motion.div
               initial={{ opacity: 0, x: -50 }}
@@ -248,20 +248,20 @@ export default function LandingPage() {
                 <br />
                 <span className="text-[#7C5FF5]">get noticed</span>
               </h2>
-              <p className="text-xl text-gray-600 mb-8 leading-relaxed">
+              <p className="text-xl text-gray-900 mb-8 leading-relaxed">
                 AI-powered resume builder with ATS optimization. Our 100-point Career Forward Score analyzes your resume in real-time and tells you exactly what to improve.
               </p>
 
               {/* Score breakdown cards */}
               <div className="grid grid-cols-2 gap-4 mb-8">
-                <div className="bg-gradient-to-br from-[#F3E8FF] to-white rounded-xl p-4 border border-[#7C5FF5]/20">
+                <div className="bg-white rounded-xl p-4 border border-[#7C5FF5]/30 shadow-sm">
                   <div className="flex items-center gap-2 mb-3">
                     <div className="w-8 h-8 rounded-lg bg-[#7C5FF5] flex items-center justify-center">
                       <span className="text-white text-sm font-bold">30</span>
                     </div>
                     <h3 className="font-bold text-gray-900">Resume Quality</h3>
                   </div>
-                  <ul className="space-y-1.5 text-sm text-gray-600">
+                  <ul className="space-y-1.5 text-sm text-gray-800">
                     <li className="flex items-start gap-2">
                       <span className="text-[#7C5FF5] mt-0.5">•</span>
                       <span>Formatting & Structure</span>
@@ -281,14 +281,14 @@ export default function LandingPage() {
                   </ul>
                 </div>
 
-                <div className="bg-gradient-to-br from-[#E9D5FF] to-white rounded-xl p-4 border border-[#A78BFA]/20">
+                <div className="bg-white rounded-xl p-4 border border-[#A78BFA]/30 shadow-sm">
                   <div className="flex items-center gap-2 mb-3">
                     <div className="w-8 h-8 rounded-lg bg-[#A78BFA] flex items-center justify-center">
                       <span className="text-white text-sm font-bold">70</span>
                     </div>
                     <h3 className="font-bold text-gray-900">Career Profile</h3>
                   </div>
-                  <ul className="space-y-1.5 text-sm text-gray-600">
+                  <ul className="space-y-1.5 text-sm text-gray-800">
                     <li className="flex items-start gap-2">
                       <span className="text-[#A78BFA] mt-0.5">•</span>
                       <span>Education & Credentials</span>
@@ -310,12 +310,12 @@ export default function LandingPage() {
               </div>
 
               {/* ATS Features */}
-              <div className="bg-white rounded-xl p-4 border border-gray-200 mb-8">
+              <div className="bg-white rounded-xl p-4 border border-gray-200 mb-8 shadow-sm">
                 <div className="flex items-center gap-2 mb-3">
                   <div className="w-2 h-2 bg-green-500 rounded-full" />
                   <h3 className="font-bold text-gray-900">ATS-Optimized Templates</h3>
                 </div>
-                <p className="text-sm text-gray-600 leading-relaxed">
+                <p className="text-sm text-gray-800 leading-relaxed">
                   Professional designs that pass Applicant Tracking Systems used by 90% of employers. Clean formatting, proper keyword placement, and machine-readable structure ensure your resume gets seen by human recruiters.
                 </p>
               </div>
@@ -336,7 +336,7 @@ export default function LandingPage() {
                     <div className="w-1.5 h-1.5 bg-[#7C5FF5] rounded-full mt-2 flex-shrink-0" />
                     <div>
                       <div className="text-gray-900 font-medium mb-0.5">{item.title}</div>
-                      <div className="text-gray-600 text-sm leading-relaxed">{item.desc}</div>
+                      <div className="text-gray-800 text-sm leading-relaxed">{item.desc}</div>
                     </div>
                   </motion.li>
                 ))}
