@@ -120,27 +120,81 @@ export default function LandingPage() {
                 transition={{ duration: 6, repeat: Infinity, ease: "easeInOut" }}
                 className="relative"
               >
-                {/* Main platform preview mockup */}
-                <div className="bg-white/60 backdrop-blur-2xl border border-[#7C5FF5]/20 rounded-3xl shadow-2xl overflow-hidden">
-                  <div className="p-8">
+                {/* Main dashboard preview mockup */}
+                <div className="bg-white/80 backdrop-blur-2xl border border-[#7C5FF5]/20 rounded-3xl shadow-2xl overflow-hidden">
+                  <div className="p-6">
                     {/* Mock browser chrome */}
-                    <div className="flex items-center gap-2 mb-6">
-                      <div className="w-3 h-3 rounded-full bg-red-400" />
-                      <div className="w-3 h-3 rounded-full bg-yellow-400" />
-                      <div className="w-3 h-3 rounded-full bg-green-400" />
+                    <div className="flex items-center gap-2 mb-4">
+                      <div className="w-2.5 h-2.5 rounded-full bg-red-400" />
+                      <div className="w-2.5 h-2.5 rounded-full bg-yellow-400" />
+                      <div className="w-2.5 h-2.5 rounded-full bg-green-400" />
                     </div>
-                    {/* Mock dashboard content */}
-                    <div className="space-y-4">
-                      <div className="h-12 bg-gradient-to-r from-[#7C5FF5]/20 to-[#A78BFA]/20 rounded-lg border border-[#7C5FF5]/20" />
-                      <div className="grid grid-cols-3 gap-4">
-                        <div className="h-24 bg-[#F3E8FF] rounded-lg border border-[#7C5FF5]/10" />
-                        <div className="h-24 bg-[#F3E8FF] rounded-lg border border-[#7C5FF5]/10" />
-                        <div className="h-24 bg-[#F3E8FF] rounded-lg border border-[#7C5FF5]/10" />
+
+                    {/* Dashboard stats cards */}
+                    <div className="grid grid-cols-3 gap-3 mb-4">
+                      {/* Quest Progress */}
+                      <div className="bg-white rounded-lg p-3 border border-[#7C5FF5]/10">
+                        <div className="flex items-center gap-2">
+                          <div className="relative w-10 h-10">
+                            <svg className="w-10 h-10 -rotate-90">
+                              <circle cx="20" cy="20" r="16" fill="none" stroke="#E9D5FF" strokeWidth="2.5" />
+                              <circle cx="20" cy="20" r="16" fill="none" stroke="#7C5FF5" strokeWidth="2.5"
+                                strokeDasharray="32 100" strokeLinecap="round" />
+                            </svg>
+                            <div className="absolute inset-0 flex items-center justify-center text-xs font-bold text-[#7C5FF5]">32%</div>
+                          </div>
+                          <div>
+                            <div className="text-xs font-bold text-gray-900">Quest</div>
+                            <div className="text-[10px] text-gray-500">Progress</div>
+                          </div>
+                        </div>
                       </div>
-                      <div className="h-32 bg-[#F3E8FF] rounded-lg border border-[#7C5FF5]/10" />
-                      <div className="grid grid-cols-2 gap-4">
-                        <div className="h-20 bg-[#F3E8FF] rounded-lg border border-[#7C5FF5]/10" />
-                        <div className="h-20 bg-[#F3E8FF] rounded-lg border border-[#7C5FF5]/10" />
+
+                      {/* Applications */}
+                      <div className="bg-white rounded-lg p-3 border border-[#7C5FF5]/10">
+                        <div className="flex items-center gap-2">
+                          <div className="w-10 h-10 rounded-full bg-blue-50 flex items-center justify-center">
+                            <div className="w-4 h-4 bg-blue-500 rounded-sm" />
+                          </div>
+                          <div>
+                            <div className="text-lg font-bold text-gray-900">12</div>
+                            <div className="text-[10px] text-gray-500">Applied</div>
+                          </div>
+                        </div>
+                      </div>
+
+                      {/* Interviews */}
+                      <div className="bg-white rounded-lg p-3 border border-[#7C5FF5]/10">
+                        <div className="flex items-center gap-2">
+                          <div className="w-10 h-10 rounded-full bg-purple-50 flex items-center justify-center">
+                            <div className="w-4 h-4 bg-purple-500 rounded-full" />
+                          </div>
+                          <div>
+                            <div className="text-lg font-bold text-gray-900">3</div>
+                            <div className="text-[10px] text-gray-500">Interviews</div>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+
+                    {/* Recent applications */}
+                    <div className="space-y-2">
+                      <div className="flex items-center gap-2 bg-white rounded-lg p-2 border border-[#7C5FF5]/10">
+                        <div className="w-8 h-8 rounded-lg bg-[#7C5FF5]/20 flex items-center justify-center text-xs font-bold text-[#7C5FF5]">TC</div>
+                        <div className="flex-1 min-w-0">
+                          <div className="text-xs font-medium text-gray-900 truncate">Marketing Coordinator</div>
+                          <div className="text-[10px] text-gray-500">Tech Corp</div>
+                        </div>
+                        <div className="w-2 h-2 rounded-full bg-green-500" />
+                      </div>
+
+                      <div className="flex items-center gap-2 bg-white rounded-lg p-2 border border-[#7C5FF5]/10">
+                        <div className="w-8 h-8 rounded-lg bg-[#A78BFA]/20 flex items-center justify-center text-xs font-bold text-[#7C5FF5]">II</div>
+                        <div className="flex-1 min-w-0">
+                          <div className="text-xs font-medium text-gray-900 truncate">Junior Designer</div>
+                          <div className="text-[10px] text-gray-500">Innovate Inc</div>
+                        </div>
+                        <div className="w-2 h-2 rounded-full bg-yellow-500" />
                       </div>
                     </div>
                   </div>
@@ -230,30 +284,82 @@ export default function LandingPage() {
               className="relative"
             >
               <div className="bg-white/80 backdrop-blur-xl border border-[#7C5FF5]/20 rounded-3xl p-8 shadow-2xl transform rotate-[-3deg] hover:rotate-0 transition-transform duration-500">
-                {/* Resume mockup */}
-                <div className="aspect-[4/5] bg-gradient-to-br from-[#F3E8FF] to-white rounded-2xl p-6 space-y-4">
-                  {/* Header */}
-                  <div className="space-y-2">
-                    <div className="h-4 bg-gray-300 rounded w-1/2" />
-                    <div className="h-3 bg-gray-200 rounded w-1/3" />
-                  </div>
-                  {/* Score badge */}
-                  <div className="inline-flex items-center gap-2 bg-[#7C5FF5]/20 border border-[#7C5FF5]/40 rounded-full px-3 py-1.5">
-                    <div className="text-xs text-[#7C5FF5] font-semibold">Score: 87/100</div>
-                  </div>
-                  {/* Content blocks */}
-                  <div className="space-y-3 pt-4">
-                    <div className="h-2 bg-gray-300 rounded w-full" />
-                    <div className="h-2 bg-gray-200 rounded w-5/6" />
-                    <div className="h-2 bg-gray-200 rounded w-4/6" />
-                  </div>
-                  <div className="space-y-3 pt-4">
-                    <div className="h-2 bg-gray-300 rounded w-full" />
-                    <div className="h-2 bg-gray-200 rounded w-5/6" />
-                  </div>
-                  <div className="space-y-3 pt-4">
-                    <div className="h-2 bg-gray-300 rounded w-full" />
-                    <div className="h-2 bg-gray-200 rounded w-3/4" />
+                {/* Resume mockup with score */}
+                <div className="aspect-[4/5] bg-white rounded-2xl p-6 border-2 border-[#7C5FF5]/10 relative overflow-hidden">
+                  {/* Gradient accent */}
+                  <div className="absolute top-0 right-0 w-32 h-32 bg-gradient-to-br from-[#F3E8FF] to-transparent rounded-bl-[100px]" />
+
+                  <div className="relative space-y-4">
+                    {/* Score circle - top right */}
+                    <div className="absolute -top-2 -right-2">
+                      <div className="relative w-16 h-16">
+                        <svg className="w-16 h-16 -rotate-90">
+                          <circle cx="32" cy="32" r="28" fill="none" stroke="#E9D5FF" strokeWidth="4" />
+                          <circle cx="32" cy="32" r="28" fill="none" stroke="#22c55e" strokeWidth="4"
+                            strokeDasharray="87 100" strokeLinecap="round" />
+                        </svg>
+                        <div className="absolute inset-0 flex items-center justify-center">
+                          <span className="text-sm font-bold text-green-600">87</span>
+                        </div>
+                      </div>
+                    </div>
+
+                    {/* Name header */}
+                    <div className="space-y-1 pt-2">
+                      <div className="h-5 bg-gray-800 rounded w-3/5" />
+                      <div className="h-3 bg-gray-400 rounded w-2/5" />
+                      <div className="h-2 bg-gray-300 rounded w-1/2" />
+                    </div>
+
+                    {/* Section 1 */}
+                    <div className="space-y-2 pt-3">
+                      <div className="h-3 bg-[#7C5FF5] rounded w-1/4" />
+                      <div className="space-y-1.5">
+                        <div className="flex items-start gap-1.5">
+                          <div className="w-1 h-1 bg-gray-400 rounded-full mt-1.5" />
+                          <div className="flex-1 space-y-1">
+                            <div className="h-2 bg-gray-300 rounded w-full" />
+                            <div className="h-2 bg-gray-200 rounded w-4/5" />
+                          </div>
+                        </div>
+                        <div className="flex items-start gap-1.5">
+                          <div className="w-1 h-1 bg-gray-400 rounded-full mt-1.5" />
+                          <div className="flex-1 space-y-1">
+                            <div className="h-2 bg-gray-300 rounded w-full" />
+                            <div className="h-2 bg-gray-200 rounded w-3/5" />
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+
+                    {/* Section 2 */}
+                    <div className="space-y-2 pt-2">
+                      <div className="h-3 bg-[#7C5FF5] rounded w-1/3" />
+                      <div className="space-y-1">
+                        <div className="h-2.5 bg-gray-400 rounded w-3/4" />
+                        <div className="h-2 bg-gray-200 rounded w-2/3" />
+                        <div className="h-2 bg-gray-200 rounded w-4/5" />
+                      </div>
+                    </div>
+
+                    {/* Section 3 */}
+                    <div className="space-y-2 pt-2">
+                      <div className="h-3 bg-[#7C5FF5] rounded w-1/4" />
+                      <div className="flex flex-wrap gap-1.5">
+                        <div className="h-4 bg-[#7C5FF5]/20 rounded-full px-2 w-16" />
+                        <div className="h-4 bg-[#A78BFA]/20 rounded-full px-2 w-20" />
+                        <div className="h-4 bg-[#7C5FF5]/20 rounded-full px-2 w-14" />
+                        <div className="h-4 bg-[#A78BFA]/20 rounded-full px-2 w-18" />
+                      </div>
+                    </div>
+
+                    {/* ATS indicators */}
+                    <div className="absolute bottom-4 left-4 right-4 flex items-center gap-2">
+                      <div className="flex items-center gap-1">
+                        <div className="w-3 h-3 rounded-full bg-green-500" />
+                        <span className="text-[8px] text-gray-500">ATS Optimized</span>
+                      </div>
+                    </div>
                   </div>
                 </div>
               </div>
@@ -274,41 +380,69 @@ export default function LandingPage() {
               transition={{ duration: 0.8 }}
               className="relative order-2 lg:order-1"
             >
-              <div className="bg-white/80 backdrop-blur-xl border border-[#7C5FF5]/20 rounded-3xl p-8 shadow-2xl transform rotate-[3deg] hover:rotate-0 transition-transform duration-500">
+              <div className="bg-white/80 backdrop-blur-xl border border-[#7C5FF5]/20 rounded-3xl p-6 shadow-2xl transform rotate-[3deg] hover:rotate-0 transition-transform duration-500">
                 {/* Job tracker mockup */}
-                <div className="aspect-video bg-gradient-to-br from-[#F3E8FF] to-white rounded-2xl p-6 space-y-3">
-                  {/* Header */}
-                  <div className="flex items-center justify-between mb-4">
-                    <div className="h-3 bg-gray-300 rounded w-1/3" />
-                    <div className="h-3 bg-gray-200 rounded w-1/6" />
+                <div className="aspect-video bg-white rounded-2xl p-5 border border-[#7C5FF5]/10">
+                  {/* Stats header */}
+                  <div className="grid grid-cols-4 gap-2 mb-4">
+                    <div className="bg-gradient-to-br from-[#F3E8FF] to-white rounded-lg p-2 border border-[#7C5FF5]/10">
+                      <div className="text-lg font-bold text-gray-900">12</div>
+                      <div className="text-[9px] text-gray-500">Total Applied</div>
+                    </div>
+                    <div className="bg-gradient-to-br from-[#E9D5FF] to-white rounded-lg p-2 border border-[#A78BFA]/10">
+                      <div className="text-lg font-bold text-[#7C5FF5]">3</div>
+                      <div className="text-[9px] text-gray-500">Interviewing</div>
+                    </div>
+                    <div className="bg-gradient-to-br from-green-50 to-white rounded-lg p-2 border border-green-200/50">
+                      <div className="text-lg font-bold text-green-600">1</div>
+                      <div className="text-[9px] text-gray-500">Offers</div>
+                    </div>
+                    <div className="bg-gradient-to-br from-amber-50 to-white rounded-lg p-2 border border-amber-200/50">
+                      <div className="text-lg font-bold text-amber-600">0</div>
+                      <div className="text-[9px] text-gray-500">Hired</div>
+                    </div>
                   </div>
+
                   {/* Job entries with stoplight colors */}
-                  <div className="flex items-center gap-3 bg-green-500/10 border border-green-500/20 rounded-lg p-3">
-                    <div className="w-2 h-2 bg-green-500 rounded-full flex-shrink-0" />
-                    <div className="flex-1 space-y-1.5">
-                      <div className="h-2 bg-gray-400 rounded w-3/4" />
-                      <div className="h-1.5 bg-gray-300 rounded w-1/2" />
+                  <div className="space-y-2">
+                    {/* Green - Active */}
+                    <div className="flex items-center gap-3 bg-white border border-gray-200 rounded-lg p-2.5 hover:shadow-sm transition-shadow">
+                      <div className="w-3 h-3 bg-green-500 rounded-full flex-shrink-0" />
+                      <div className="flex-1 min-w-0">
+                        <div className="text-xs font-semibold text-gray-900 truncate">Senior Marketing Manager</div>
+                        <div className="text-[10px] text-gray-500">Tech Corp • San Francisco, CA</div>
+                      </div>
+                      <div className="text-[9px] text-gray-400">2d ago</div>
                     </div>
-                  </div>
-                  <div className="flex items-center gap-3 bg-green-500/10 border border-green-500/20 rounded-lg p-3">
-                    <div className="w-2 h-2 bg-green-500 rounded-full flex-shrink-0" />
-                    <div className="flex-1 space-y-1.5">
-                      <div className="h-2 bg-gray-400 rounded w-2/3" />
-                      <div className="h-1.5 bg-gray-300 rounded w-1/3" />
+
+                    {/* Green - Active */}
+                    <div className="flex items-center gap-3 bg-white border border-gray-200 rounded-lg p-2.5">
+                      <div className="w-3 h-3 bg-green-500 rounded-full flex-shrink-0" />
+                      <div className="flex-1 min-w-0">
+                        <div className="text-xs font-semibold text-gray-900 truncate">Product Designer</div>
+                        <div className="text-[10px] text-gray-500">Innovate Inc • Remote</div>
+                      </div>
+                      <div className="text-[9px] text-gray-400">3d ago</div>
                     </div>
-                  </div>
-                  <div className="flex items-center gap-3 bg-yellow-500/10 border border-yellow-500/20 rounded-lg p-3">
-                    <div className="w-2 h-2 bg-yellow-500 rounded-full flex-shrink-0" />
-                    <div className="flex-1 space-y-1.5">
-                      <div className="h-2 bg-gray-400 rounded w-4/5" />
-                      <div className="h-1.5 bg-gray-300 rounded w-2/5" />
+
+                    {/* Yellow - Pending */}
+                    <div className="flex items-center gap-3 bg-white border border-gray-200 rounded-lg p-2.5">
+                      <div className="w-3 h-3 bg-yellow-500 rounded-full flex-shrink-0" />
+                      <div className="flex-1 min-w-0">
+                        <div className="text-xs font-semibold text-gray-900 truncate">Content Strategist</div>
+                        <div className="text-[10px] text-gray-500">StartUp Co • New York, NY</div>
+                      </div>
+                      <div className="text-[9px] text-gray-400">5d ago</div>
                     </div>
-                  </div>
-                  <div className="flex items-center gap-3 bg-red-500/10 border border-red-500/20 rounded-lg p-3">
-                    <div className="w-2 h-2 bg-red-500 rounded-full flex-shrink-0" />
-                    <div className="flex-1 space-y-1.5">
-                      <div className="h-2 bg-gray-400 rounded w-1/2" />
-                      <div className="h-1.5 bg-gray-300 rounded w-1/4" />
+
+                    {/* Red - Closed */}
+                    <div className="flex items-center gap-3 bg-white border border-gray-200 rounded-lg p-2.5 opacity-60">
+                      <div className="w-3 h-3 bg-red-500 rounded-full flex-shrink-0" />
+                      <div className="flex-1 min-w-0">
+                        <div className="text-xs font-semibold text-gray-900 truncate">Brand Manager</div>
+                        <div className="text-[10px] text-gray-500">Global Brands • Boston, MA</div>
+                      </div>
+                      <div className="text-[9px] text-gray-400">1w ago</div>
                     </div>
                   </div>
                 </div>
