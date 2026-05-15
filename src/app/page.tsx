@@ -249,14 +249,81 @@ export default function LandingPage() {
                 <span className="text-[#7C5FF5]">get noticed</span>
               </h2>
               <p className="text-xl text-gray-600 mb-8 leading-relaxed">
-                AI-powered resume builder with ATS optimization. Our 100-point scoring system analyzes your resume in real-time and tells you exactly what to improve.
+                AI-powered resume builder with ATS optimization. Our 100-point Career Forward Score analyzes your resume in real-time and tells you exactly what to improve.
               </p>
-              <ul className="space-y-4 mb-8">
+
+              {/* Score breakdown cards */}
+              <div className="grid grid-cols-2 gap-4 mb-8">
+                <div className="bg-gradient-to-br from-[#F3E8FF] to-white rounded-xl p-4 border border-[#7C5FF5]/20">
+                  <div className="flex items-center gap-2 mb-3">
+                    <div className="w-8 h-8 rounded-lg bg-[#7C5FF5] flex items-center justify-center">
+                      <span className="text-white text-sm font-bold">30</span>
+                    </div>
+                    <h3 className="font-bold text-gray-900">Resume Quality</h3>
+                  </div>
+                  <ul className="space-y-1.5 text-sm text-gray-600">
+                    <li className="flex items-start gap-2">
+                      <span className="text-[#7C5FF5] mt-0.5">•</span>
+                      <span>Formatting & Structure</span>
+                    </li>
+                    <li className="flex items-start gap-2">
+                      <span className="text-[#7C5FF5] mt-0.5">•</span>
+                      <span>Spelling & Grammar</span>
+                    </li>
+                    <li className="flex items-start gap-2">
+                      <span className="text-[#7C5FF5] mt-0.5">•</span>
+                      <span>Length & Brevity</span>
+                    </li>
+                    <li className="flex items-start gap-2">
+                      <span className="text-[#7C5FF5] mt-0.5">•</span>
+                      <span>Relevance & Clarity</span>
+                    </li>
+                  </ul>
+                </div>
+
+                <div className="bg-gradient-to-br from-[#E9D5FF] to-white rounded-xl p-4 border border-[#A78BFA]/20">
+                  <div className="flex items-center gap-2 mb-3">
+                    <div className="w-8 h-8 rounded-lg bg-[#A78BFA] flex items-center justify-center">
+                      <span className="text-white text-sm font-bold">70</span>
+                    </div>
+                    <h3 className="font-bold text-gray-900">Career Profile</h3>
+                  </div>
+                  <ul className="space-y-1.5 text-sm text-gray-600">
+                    <li className="flex items-start gap-2">
+                      <span className="text-[#A78BFA] mt-0.5">•</span>
+                      <span>Education & Credentials</span>
+                    </li>
+                    <li className="flex items-start gap-2">
+                      <span className="text-[#A78BFA] mt-0.5">•</span>
+                      <span>Work History & Tenure</span>
+                    </li>
+                    <li className="flex items-start gap-2">
+                      <span className="text-[#A78BFA] mt-0.5">•</span>
+                      <span>Employment Gaps</span>
+                    </li>
+                    <li className="flex items-start gap-2">
+                      <span className="text-[#A78BFA] mt-0.5">•</span>
+                      <span>Market Demand Match</span>
+                    </li>
+                  </ul>
+                </div>
+              </div>
+
+              {/* ATS Features */}
+              <div className="bg-white rounded-xl p-4 border border-gray-200 mb-8">
+                <div className="flex items-center gap-2 mb-3">
+                  <div className="w-2 h-2 bg-green-500 rounded-full" />
+                  <h3 className="font-bold text-gray-900">ATS-Optimized Templates</h3>
+                </div>
+                <p className="text-sm text-gray-600 leading-relaxed">
+                  Professional designs that pass Applicant Tracking Systems used by 90% of employers. Clean formatting, proper keyword placement, and machine-readable structure ensure your resume gets seen by human recruiters.
+                </p>
+              </div>
+
+              <ul className="space-y-3">
                 {[
-                  { title: "ATS-optimized templates", desc: "Professional designs that pass applicant tracking systems" },
-                  { title: "Real-time 100-point scoring", desc: "Instant feedback on resume quality and optimization" },
-                  { title: "AI-powered suggestions", desc: "Smart recommendations to strengthen your experience" },
-                  { title: "Multiple versions", desc: "Create up to 3 tailored resumes for different roles" }
+                  { title: "Real-time AI feedback", desc: "Get instant suggestions as you build your resume" },
+                  { title: "Multiple tailored versions", desc: "Create up to 3 resumes optimized for different roles" }
                 ].map((item, i) => (
                   <motion.li
                     key={i}
@@ -264,11 +331,11 @@ export default function LandingPage() {
                     whileInView={{ opacity: 1, x: 0 }}
                     viewport={{ once: true }}
                     transition={{ delay: i * 0.1 }}
-                    className="flex items-start gap-4"
+                    className="flex items-start gap-3"
                   >
-                    <div className="w-1.5 h-1.5 bg-[#7C5FF5] rounded-full mt-2.5 flex-shrink-0" />
+                    <div className="w-1.5 h-1.5 bg-[#7C5FF5] rounded-full mt-2 flex-shrink-0" />
                     <div>
-                      <div className="text-gray-900 font-medium mb-1">{item.title}</div>
+                      <div className="text-gray-900 font-medium mb-0.5">{item.title}</div>
                       <div className="text-gray-600 text-sm leading-relaxed">{item.desc}</div>
                     </div>
                   </motion.li>
