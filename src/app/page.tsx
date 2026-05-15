@@ -283,82 +283,110 @@ export default function LandingPage() {
               transition={{ duration: 0.8 }}
               className="relative"
             >
-              <div className="bg-white/80 backdrop-blur-xl border border-[#7C5FF5]/20 rounded-3xl p-8 shadow-2xl transform rotate-[-3deg] hover:rotate-0 transition-transform duration-500">
-                {/* Resume mockup with score */}
-                <div className="aspect-[4/5] bg-white rounded-2xl p-6 border-2 border-[#7C5FF5]/10 relative overflow-hidden">
-                  {/* Gradient accent */}
-                  <div className="absolute top-0 right-0 w-32 h-32 bg-gradient-to-br from-[#F3E8FF] to-transparent rounded-bl-[100px]" />
+              <div className="bg-white/90 backdrop-blur-xl border border-[#7C5FF5]/20 rounded-3xl p-6 shadow-2xl transform rotate-[-3deg] hover:rotate-0 transition-transform duration-500">
+                {/* Professional resume mockup */}
+                <div className="aspect-[8.5/11] bg-white rounded-xl p-8 shadow-lg border border-gray-100 relative overflow-hidden">
+                  {/* Score badge - top right corner */}
+                  <div className="absolute top-4 right-4">
+                    <div className="bg-gradient-to-br from-green-500 to-emerald-600 text-white rounded-2xl px-4 py-2 shadow-lg">
+                      <div className="text-center">
+                        <div className="text-2xl font-bold">87</div>
+                        <div className="text-[10px] font-medium opacity-90">ATS Score</div>
+                      </div>
+                    </div>
+                  </div>
 
-                  <div className="relative space-y-4">
-                    {/* Score circle - top right */}
-                    <div className="absolute -top-2 -right-2">
-                      <div className="relative w-16 h-16">
-                        <svg className="w-16 h-16 -rotate-90">
-                          <circle cx="32" cy="32" r="28" fill="none" stroke="#E9D5FF" strokeWidth="4" />
-                          <circle cx="32" cy="32" r="28" fill="none" stroke="#22c55e" strokeWidth="4"
-                            strokeDasharray="87 100" strokeLinecap="round" />
-                        </svg>
-                        <div className="absolute inset-0 flex items-center justify-center">
-                          <span className="text-sm font-bold text-green-600">87</span>
-                        </div>
+                  <div className="space-y-5">
+                    {/* Header - Name and contact */}
+                    <div className="border-b-2 border-[#7C5FF5] pb-3">
+                      <h1 className="text-2xl font-bold text-gray-900 mb-1">SARAH JOHNSON</h1>
+                      <p className="text-sm text-gray-600">Senior Marketing Manager</p>
+                      <div className="flex gap-3 text-xs text-gray-500 mt-2">
+                        <span>Seattle, WA</span>
+                        <span>•</span>
+                        <span>sarah.j@email.com</span>
+                        <span>•</span>
+                        <span>(206) 555-0123</span>
                       </div>
                     </div>
 
-                    {/* Name header */}
-                    <div className="space-y-1 pt-2">
-                      <div className="h-5 bg-gray-800 rounded w-3/5" />
-                      <div className="h-3 bg-gray-400 rounded w-2/5" />
-                      <div className="h-2 bg-gray-300 rounded w-1/2" />
-                    </div>
-
-                    {/* Section 1 */}
-                    <div className="space-y-2 pt-3">
-                      <div className="h-3 bg-[#7C5FF5] rounded w-1/4" />
-                      <div className="space-y-1.5">
-                        <div className="flex items-start gap-1.5">
-                          <div className="w-1 h-1 bg-gray-400 rounded-full mt-1.5" />
-                          <div className="flex-1 space-y-1">
-                            <div className="h-2 bg-gray-300 rounded w-full" />
-                            <div className="h-2 bg-gray-200 rounded w-4/5" />
-                          </div>
-                        </div>
-                        <div className="flex items-start gap-1.5">
-                          <div className="w-1 h-1 bg-gray-400 rounded-full mt-1.5" />
-                          <div className="flex-1 space-y-1">
-                            <div className="h-2 bg-gray-300 rounded w-full" />
-                            <div className="h-2 bg-gray-200 rounded w-3/5" />
-                          </div>
-                        </div>
-                      </div>
-                    </div>
-
-                    {/* Section 2 */}
-                    <div className="space-y-2 pt-2">
-                      <div className="h-3 bg-[#7C5FF5] rounded w-1/3" />
+                    {/* Summary section */}
+                    <div>
+                      <h2 className="text-sm font-bold text-[#7C5FF5] mb-2 uppercase tracking-wide">Professional Summary</h2>
                       <div className="space-y-1">
-                        <div className="h-2.5 bg-gray-400 rounded w-3/4" />
-                        <div className="h-2 bg-gray-200 rounded w-2/3" />
-                        <div className="h-2 bg-gray-200 rounded w-4/5" />
+                        <div className="h-2 bg-gray-200 rounded w-full" />
+                        <div className="h-2 bg-gray-200 rounded w-[95%]" />
+                        <div className="h-2 bg-gray-200 rounded w-[90%]" />
                       </div>
                     </div>
 
-                    {/* Section 3 */}
-                    <div className="space-y-2 pt-2">
-                      <div className="h-3 bg-[#7C5FF5] rounded w-1/4" />
-                      <div className="flex flex-wrap gap-1.5">
-                        <div className="h-4 bg-[#7C5FF5]/20 rounded-full px-2 w-16" />
-                        <div className="h-4 bg-[#A78BFA]/20 rounded-full px-2 w-20" />
-                        <div className="h-4 bg-[#7C5FF5]/20 rounded-full px-2 w-14" />
-                        <div className="h-4 bg-[#A78BFA]/20 rounded-full px-2 w-18" />
+                    {/* Experience section */}
+                    <div>
+                      <h2 className="text-sm font-bold text-[#7C5FF5] mb-2 uppercase tracking-wide">Experience</h2>
+                      <div className="space-y-3">
+                        {/* Job 1 */}
+                        <div>
+                          <div className="flex justify-between items-start mb-1">
+                            <div>
+                              <div className="h-2.5 bg-gray-800 rounded w-40 mb-1" />
+                              <div className="h-2 bg-gray-500 rounded w-32" />
+                            </div>
+                            <div className="h-2 bg-gray-400 rounded w-20" />
+                          </div>
+                          <ul className="space-y-1 mt-2">
+                            <li className="flex gap-2">
+                              <span className="text-[#7C5FF5] mt-0.5">•</span>
+                              <div className="flex-1 space-y-0.5">
+                                <div className="h-1.5 bg-gray-300 rounded w-full" />
+                                <div className="h-1.5 bg-gray-200 rounded w-[85%]" />
+                              </div>
+                            </li>
+                            <li className="flex gap-2">
+                              <span className="text-[#7C5FF5] mt-0.5">•</span>
+                              <div className="flex-1 space-y-0.5">
+                                <div className="h-1.5 bg-gray-300 rounded w-full" />
+                                <div className="h-1.5 bg-gray-200 rounded w-[75%]" />
+                              </div>
+                            </li>
+                          </ul>
+                        </div>
+
+                        {/* Job 2 */}
+                        <div>
+                          <div className="flex justify-between items-start mb-1">
+                            <div>
+                              <div className="h-2.5 bg-gray-800 rounded w-36 mb-1" />
+                              <div className="h-2 bg-gray-500 rounded w-28" />
+                            </div>
+                            <div className="h-2 bg-gray-400 rounded w-20" />
+                          </div>
+                          <ul className="space-y-1 mt-2">
+                            <li className="flex gap-2">
+                              <span className="text-[#7C5FF5] mt-0.5">•</span>
+                              <div className="flex-1 h-1.5 bg-gray-300 rounded w-[90%]" />
+                            </li>
+                          </ul>
+                        </div>
                       </div>
                     </div>
 
-                    {/* ATS indicators */}
-                    <div className="absolute bottom-4 left-4 right-4 flex items-center gap-2">
-                      <div className="flex items-center gap-1">
-                        <div className="w-3 h-3 rounded-full bg-green-500" />
-                        <span className="text-[8px] text-gray-500">ATS Optimized</span>
+                    {/* Skills section */}
+                    <div>
+                      <h2 className="text-sm font-bold text-[#7C5FF5] mb-2 uppercase tracking-wide">Skills</h2>
+                      <div className="flex flex-wrap gap-2">
+                        <span className="px-3 py-1 bg-[#F3E8FF] text-[#7C5FF5] text-xs font-medium rounded-full border border-[#7C5FF5]/20">Digital Marketing</span>
+                        <span className="px-3 py-1 bg-[#E9D5FF] text-[#7C5FF5] text-xs font-medium rounded-full border border-[#A78BFA]/20">SEO/SEM</span>
+                        <span className="px-3 py-1 bg-[#F3E8FF] text-[#7C5FF5] text-xs font-medium rounded-full border border-[#7C5FF5]/20">Analytics</span>
+                        <span className="px-3 py-1 bg-[#E9D5FF] text-[#7C5FF5] text-xs font-medium rounded-full border border-[#A78BFA]/20">Team Leadership</span>
                       </div>
+                    </div>
+                  </div>
+
+                  {/* ATS Optimized badge at bottom */}
+                  <div className="absolute bottom-4 right-4">
+                    <div className="flex items-center gap-1.5 bg-green-50 border border-green-200 rounded-full px-3 py-1">
+                      <div className="w-2 h-2 bg-green-500 rounded-full" />
+                      <span className="text-xs font-medium text-green-700">ATS Optimized</span>
                     </div>
                   </div>
                 </div>
