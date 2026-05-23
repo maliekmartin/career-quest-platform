@@ -1,919 +1,1135 @@
 "use client";
 
-import { useEffect, useRef } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { motion, useScroll, useTransform } from "framer-motion";
+import { motion } from "framer-motion";
 import { Button } from "@/components/ui/button";
-import { ArrowRight } from "lucide-react";
+import { ArrowRight, Briefcase, BarChart3, Bell, Sparkles, Check, Calendar, Users, Target, Shield, Lock, CreditCard, HelpCircle, Gift, Upload, Zap, DollarSign, RefreshCw, Database, Award, Chrome } from "lucide-react";
+import { JobTrackerDemo } from "@/components/landing/job-tracker-demo";
+import {
+  Accordion,
+  AccordionContent,
+  AccordionItem,
+  AccordionTrigger,
+} from "@/components/ui/accordion";
 
 export default function LandingPage() {
-  const containerRef = useRef<HTMLDivElement>(null);
-  const { scrollYProgress } = useScroll({
-    target: containerRef,
-    offset: ["start start", "end end"],
-  });
-
-  const heroOpacity = useTransform(scrollYProgress, [0, 0.3], [1, 0]);
-  const heroScale = useTransform(scrollYProgress, [0, 0.3], [1, 0.8]);
-
   return (
-    <div ref={containerRef} className="bg-white text-gray-900 overflow-hidden">
+    <div className="bg-[#FAFAF9] text-gray-900">
       {/* Fixed Navigation */}
-      <nav className="fixed top-0 left-0 right-0 z-50 bg-white/80 backdrop-blur-2xl border-b border-[#7C5FF5]/10">
-        <div className="max-w-[1600px] mx-auto flex h-20 items-center justify-between px-8">
+      <nav className="fixed top-0 left-0 right-0 z-50 bg-white/80 backdrop-blur-xl border-b border-gray-200/60">
+        <div className="max-w-7xl mx-auto flex h-20 items-center justify-between px-8">
           <Link href="/" className="flex items-center">
             <Image
-              src="/branding/3.png"
-              alt="Career Forward"
-              width={50}
-              height={50}
+              src="/branding/career-forward-full.png"
+              alt="Career Forward - Your Path to Employment"
+              width={200}
+              height={60}
               priority
             />
           </Link>
+
+          {/* Desktop Navigation */}
+          <div className="hidden lg:flex items-center gap-8">
+            <Link href="#features" className="text-sm font-medium text-gray-600 hover:text-gray-900 transition-colors">
+              Features
+            </Link>
+            <Link href="#demo" className="text-sm font-medium text-gray-600 hover:text-gray-900 transition-colors">
+              See it in action
+            </Link>
+            <Link href="/about" className="text-sm font-medium text-gray-600 hover:text-gray-900 transition-colors">
+              About
+            </Link>
+            <Link href="/contact" className="text-sm font-medium text-gray-600 hover:text-gray-900 transition-colors">
+              Contact
+            </Link>
+          </div>
+
+          {/* CTA Buttons */}
           <div className="flex items-center gap-4">
             <Button
               variant="ghost"
               size="sm"
               asChild
-              className="text-gray-600 hover:text-[#7C5FF5] hover:bg-[#A78BFA]/10"
+              className="hidden sm:flex text-gray-600 hover:text-gray-900 hover:bg-gray-100 rounded-full transition-all duration-300"
             >
               <Link href="/signin">Sign In</Link>
             </Button>
             <Button
               size="sm"
               asChild
-              className="bg-[#7C5FF5] hover:bg-[#6B4FE4] text-white rounded-full px-8 h-11 shadow-lg shadow-[#7C5FF5]/30"
+              className="bg-gray-900 hover:bg-gray-800 text-white rounded-full px-8 h-11 shadow-md shadow-gray-900/10 hover:shadow-lg hover:shadow-gray-900/20 transition-all duration-300 hover:scale-105"
             >
-              <Link href="/waitlist">Join Waitlist</Link>
+              <Link href="/register/seeker">Get Started Free</Link>
             </Button>
           </div>
         </div>
       </nav>
 
-      {/* Hero - Massive Asymmetric Text */}
-      <section className="relative h-screen flex items-center overflow-hidden bg-gradient-to-br from-[#F3E8FF] via-white to-[#E9D5FF]">
-        {/* Animated gradient background */}
-        <div className="absolute inset-0 bg-[radial-gradient(circle_at_30%_50%,rgba(124,95,245,0.08),transparent_60%)]" />
-        <div className="absolute inset-0 bg-[radial-gradient(circle_at_70%_70%,rgba(167,139,250,0.12),transparent_60%)]" />
+      {/* Hero Section */}
+      <section className="relative pt-40 pb-24 px-8 overflow-hidden">
+        {/* Subtle gradient background */}
+        <div className="absolute inset-0 bg-gradient-to-b from-purple-50/30 via-white to-white" />
 
-        <motion.div
-          style={{ opacity: heroOpacity, scale: heroScale }}
-          className="relative z-10 max-w-[1600px] mx-auto px-8 w-full"
-        >
-          <div className="grid lg:grid-cols-2 gap-20 items-center">
-            {/* Left: Massive text */}
-            <div>
-              <motion.div
-                initial={{ opacity: 0, x: -50 }}
-                animate={{ opacity: 1, x: 0 }}
-                transition={{ duration: 0.8, ease: "easeOut" }}
-              >
-                <div className="inline-flex items-center gap-3 bg-[#7C5FF5]/10 border border-[#7C5FF5]/20 rounded-full px-4 py-2 mb-8 backdrop-blur-xl">
-                  <div className="w-2 h-2 bg-[#7C5FF5] rounded-full animate-pulse" />
-                  <span className="text-sm font-medium text-[#7C5FF5]">Launching Q2 2027</span>
-                </div>
-                <h1 className="text-[clamp(3rem,8vw,7rem)] font-bold leading-[0.9] mb-8 text-gray-900">
-                  Land your
-                  <br />
-                  <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#7C5FF5] to-[#A78BFA]">
-                    dream job
-                  </span>
-                  <br />
-                  faster
-                </h1>
-                <p className="text-xl text-gray-600 mb-12 max-w-lg leading-relaxed">
-                  Build resumes, track applications, ace interviews. All in one place. Completely free.
-                </p>
-                <div className="flex items-center gap-4">
-                  <Button
-                    size="lg"
-                    asChild
-                    className="bg-[#7C5FF5] hover:bg-[#6B4FE4] text-white rounded-full px-10 h-14 text-base shadow-2xl shadow-[#7C5FF5]/50 hover:shadow-[#7C5FF5]/70 transition-all hover:scale-105"
-                  >
-                    <Link href="/waitlist">
-                      Join Waitlist
-                      <ArrowRight className="ml-2 h-5 w-5" />
-                    </Link>
-                  </Button>
-                  <Button
-                    size="lg"
-                    variant="outline"
-                    asChild
-                    className="rounded-full px-10 h-14 text-base border-white/20 text-white hover:bg-white/5"
-                  >
-                    <Link href="/demo">Watch Demo</Link>
-                  </Button>
-                </div>
-              </motion.div>
-            </div>
-
-            {/* Right: Platform Preview */}
+        <div className="relative z-10 max-w-7xl mx-auto">
+          <div className="text-center max-w-4xl mx-auto mb-20">
             <motion.div
-              initial={{ opacity: 0, x: 50 }}
-              animate={{ opacity: 1, x: 0 }}
-              transition={{ duration: 0.8, delay: 0.2, ease: "easeOut" }}
-              className="relative hidden lg:block"
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.6 }}
             >
-              <motion.div
-                animate={{ y: [0, -8, 0] }}
-                transition={{ duration: 6, repeat: Infinity, ease: "easeInOut" }}
-                className="relative"
-              >
-                {/* Full dashboard mockup with sidebar */}
-                <div className="bg-white/90 backdrop-blur-2xl border border-[#7C5FF5]/20 rounded-3xl shadow-2xl overflow-hidden">
-                  {/* Mock browser chrome */}
-                  <div className="flex items-center gap-2 px-4 py-3 bg-gray-50/50 border-b border-gray-200/50">
-                    <div className="w-2.5 h-2.5 rounded-full bg-red-400" />
-                    <div className="w-2.5 h-2.5 rounded-full bg-yellow-400" />
-                    <div className="w-2.5 h-2.5 rounded-full bg-green-400" />
-                  </div>
-
-                  <div className="flex h-[480px]">
-                    {/* Sidebar */}
-                    <div className="w-48 bg-white border-r border-gray-100 flex flex-col">
-                      {/* Logo */}
-                      <div className="p-3 border-b border-gray-100">
-                        <Image
-                          src="/branding/3.png"
-                          alt="CF"
-                          width={28}
-                          height={28}
-                          className="mb-1"
-                        />
-                        <div className="text-[8px] font-semibold text-[#7C5FF5] tracking-wide">JOB SEEKER PORTAL</div>
-                      </div>
-
-                      {/* Quest Progress */}
-                      <div className="px-3 py-2">
-                        <div className="bg-gradient-to-br from-[#F3E8FF] to-[#E9D5FF] rounded-lg p-2">
-                          <div className="flex items-center justify-between mb-1">
-                            <span className="text-[8px] font-medium text-gray-700 uppercase">Your Quest</span>
-                            <span className="text-[9px] font-bold text-[#7C5FF5]">32%</span>
-                          </div>
-                          <div className="flex gap-0.5">
-                            {[100, 60, 0, 0, 0].map((progress, i) => (
-                              <div key={i} className="flex-1 h-1 rounded-full bg-white/50 overflow-hidden">
-                                <div
-                                  className="h-full bg-[#7C5FF5] rounded-full"
-                                  style={{ width: `${progress}%` }}
-                                />
-                              </div>
-                            ))}
-                          </div>
-                        </div>
-                      </div>
-
-                      {/* Navigation */}
-                      <div className="flex-1 px-2 py-2 space-y-0.5 overflow-y-auto">
-                        <div className="text-[8px] font-semibold text-gray-400 uppercase px-2 py-1">Main</div>
-                        <div className="bg-[#7C5FF5]/10 text-[#7C5FF5] rounded-lg px-2 py-1.5 text-[10px] font-medium flex items-center gap-1.5">
-                          <div className="w-3 h-3 bg-[#7C5FF5] rounded flex items-center justify-center">
-                            <div className="w-1.5 h-1.5 bg-white rounded-sm" />
-                          </div>
-                          Dashboard
-                        </div>
-                        <div className="text-gray-600 rounded-lg px-2 py-1.5 text-[10px] font-medium flex items-center gap-1.5">
-                          <div className="w-3 h-3 flex items-center justify-center">
-                            <div className="w-1.5 h-1.5 bg-gray-400 rounded-full" />
-                          </div>
-                          Messages
-                        </div>
-                        <div className="text-gray-600 rounded-lg px-2 py-1.5 text-[10px] font-medium flex items-center gap-1.5">
-                          <div className="w-3 h-3 flex items-center justify-center">
-                            <div className="w-1.5 h-1.5 bg-gray-400 rounded-sm" />
-                          </div>
-                          Job Board
-                        </div>
-
-                        <div className="text-[8px] font-semibold text-gray-400 uppercase px-2 py-1 pt-3">Tools</div>
-                        <div className="text-gray-600 rounded-lg px-2 py-1.5 text-[10px] font-medium flex items-center gap-1.5">
-                          <div className="w-3 h-3 flex items-center justify-center">
-                            <div className="w-1.5 h-1.5 bg-[#A78BFA] rounded-sm rotate-45" />
-                          </div>
-                          Compass AI
-                        </div>
-                        <div className="text-gray-600 rounded-lg px-2 py-1.5 text-[10px] font-medium flex items-center gap-1.5">
-                          <div className="w-3 h-3 flex items-center justify-center">
-                            <div className="w-1.5 h-1.5 bg-gray-400" />
-                          </div>
-                          Resume Builder
-                        </div>
-                        <div className="text-gray-600 rounded-lg px-2 py-1.5 text-[10px] font-medium flex items-center gap-1.5">
-                          <div className="w-3 h-3 flex items-center justify-center">
-                            <div className="w-1.5 h-1.5 bg-gray-400 rounded-full" />
-                          </div>
-                          Job Tracker
-                        </div>
-                        <div className="text-gray-600 rounded-lg px-2 py-1.5 text-[10px] font-medium flex items-center gap-1.5">
-                          <div className="w-3 h-3 flex items-center justify-center">
-                            <div className="w-1.5 h-1.5 bg-gray-400" />
-                          </div>
-                          Interview Prep
-                        </div>
-                      </div>
-
-                      {/* User profile at bottom */}
-                      <div className="p-2 border-t border-gray-100">
-                        <div className="flex items-center gap-2 p-1.5 rounded-lg hover:bg-gray-50">
-                          <div className="w-6 h-6 rounded-full bg-gradient-to-br from-[#7C5FF5] to-[#A78BFA] flex items-center justify-center">
-                            <span className="text-[9px] font-bold text-white">SM</span>
-                          </div>
-                          <div className="flex-1 min-w-0">
-                            <div className="text-[9px] font-medium text-gray-900 truncate">Sarah M.</div>
-                            <div className="text-[7px] text-gray-500">Job Seeker</div>
-                          </div>
-                        </div>
-                      </div>
-                    </div>
-
-                    {/* Main Content Area */}
-                    <div className="flex-1 bg-gradient-to-br from-[#FAFBFC] to-white p-4 overflow-y-auto">
-                      {/* Header */}
-                      <div className="mb-4">
-                        <h2 className="text-sm font-bold text-gray-900 mb-1">Dashboard</h2>
-                        <p className="text-[9px] text-gray-500">Welcome back, Sarah!</p>
-                      </div>
-
-                      {/* Stats Grid */}
-                      <div className="grid grid-cols-3 gap-2 mb-4">
-                        <div className="bg-white rounded-lg p-2.5 border border-gray-100 shadow-sm">
-                          <div className="flex items-center gap-2 mb-1">
-                            <div className="relative w-8 h-8">
-                              <svg className="w-8 h-8 -rotate-90">
-                                <circle cx="16" cy="16" r="13" fill="none" stroke="#E9D5FF" strokeWidth="2" />
-                                <circle cx="16" cy="16" r="13" fill="none" stroke="#7C5FF5" strokeWidth="2"
-                                  strokeDasharray="32 100" strokeLinecap="round" />
-                              </svg>
-                              <div className="absolute inset-0 flex items-center justify-center text-[9px] font-bold text-[#7C5FF5]">32%</div>
-                            </div>
-                            <div>
-                              <div className="text-[10px] font-bold text-gray-900">Quest</div>
-                              <div className="text-[8px] text-gray-500">Progress</div>
-                            </div>
-                          </div>
-                        </div>
-
-                        <div className="bg-white rounded-lg p-2.5 border border-gray-100 shadow-sm">
-                          <div className="flex items-center gap-2">
-                            <div className="w-8 h-8 rounded-full bg-blue-50 flex items-center justify-center">
-                              <div className="w-3 h-3 bg-blue-500 rounded-sm" />
-                            </div>
-                            <div>
-                              <div className="text-base font-bold text-gray-900">12</div>
-                              <div className="text-[8px] text-gray-500">Applied</div>
-                            </div>
-                          </div>
-                        </div>
-
-                        <div className="bg-white rounded-lg p-2.5 border border-gray-100 shadow-sm">
-                          <div className="flex items-center gap-2">
-                            <div className="w-8 h-8 rounded-full bg-purple-50 flex items-center justify-center">
-                              <div className="w-3 h-3 bg-[#7C5FF5] rounded-full" />
-                            </div>
-                            <div>
-                              <div className="text-base font-bold text-gray-900">3</div>
-                              <div className="text-[8px] text-gray-500">Interviews</div>
-                            </div>
-                          </div>
-                        </div>
-                      </div>
-
-                      {/* Recent Activity */}
-                      <div className="bg-white rounded-xl p-3 border border-gray-100 shadow-sm">
-                        <div className="text-[10px] font-bold text-gray-900 mb-2">Recent Applications</div>
-                        <div className="space-y-1.5">
-                          <div className="flex items-center gap-2 p-1.5 rounded-lg hover:bg-gray-50">
-                            <div className="w-7 h-7 rounded-lg bg-[#7C5FF5]/10 flex items-center justify-center text-[9px] font-bold text-[#7C5FF5]">TC</div>
-                            <div className="flex-1 min-w-0">
-                              <div className="text-[10px] font-medium text-gray-900 truncate">Marketing Coordinator</div>
-                              <div className="text-[8px] text-gray-500">Tech Corp • 2d ago</div>
-                            </div>
-                            <div className="w-1.5 h-1.5 rounded-full bg-green-500" />
-                          </div>
-
-                          <div className="flex items-center gap-2 p-1.5 rounded-lg hover:bg-gray-50">
-                            <div className="w-7 h-7 rounded-lg bg-[#A78BFA]/10 flex items-center justify-center text-[9px] font-bold text-[#A78BFA]">II</div>
-                            <div className="flex-1 min-w-0">
-                              <div className="text-[10px] font-medium text-gray-900 truncate">Junior Designer</div>
-                              <div className="text-[8px] text-gray-500">Innovate Inc • 5d ago</div>
-                            </div>
-                            <div className="w-1.5 h-1.5 rounded-full bg-yellow-500" />
-                          </div>
-
-                          <div className="flex items-center gap-2 p-1.5 rounded-lg hover:bg-gray-50">
-                            <div className="w-7 h-7 rounded-lg bg-blue-500/10 flex items-center justify-center text-[9px] font-bold text-blue-600">SC</div>
-                            <div className="flex-1 min-w-0">
-                              <div className="text-[10px] font-medium text-gray-900 truncate">Content Writer</div>
-                              <div className="text-[8px] text-gray-500">StartUp Co • 1w ago</div>
-                            </div>
-                            <div className="w-1.5 h-1.5 rounded-full bg-yellow-500" />
-                          </div>
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-
-                {/* Floating accent element */}
-                <motion.div
-                  animate={{ rotate: [0, 5, 0], y: [0, 10, 0] }}
-                  transition={{ duration: 8, repeat: Infinity, ease: "easeInOut" }}
-                  className="absolute -bottom-8 -right-8 w-32 h-32 bg-gradient-to-br from-[#A78BFA]/40 to-[#E9D5FF]/40 rounded-3xl border border-[#7C5FF5]/30 shadow-xl"
-                />
-              </motion.div>
-            </motion.div>
-          </div>
-        </motion.div>
-
-        {/* Scroll indicator */}
-        <motion.div
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ delay: 1.5 }}
-          className="absolute bottom-12 left-1/2 -translate-x-1/2"
-        >
-          <motion.div
-            animate={{ y: [0, 10, 0] }}
-            transition={{ duration: 2, repeat: Infinity }}
-            className="text-gray-400 text-sm flex flex-col items-center gap-2"
-          >
-            <span>Scroll to explore</span>
-            <div className="w-px h-12 bg-gradient-to-b from-[#7C5FF5]/40 to-transparent" />
-          </motion.div>
-        </motion.div>
-      </section>
-
-      {/* Feature 1: Resume Builder - Diagonal Split */}
-      <section className="relative py-40 overflow-hidden bg-white">
-        <div className="absolute inset-0 bg-gradient-to-bl from-[#F3E8FF]/30 to-transparent" />
-        <div className="max-w-[1600px] mx-auto px-8 relative z-10">
-          <div className="grid lg:grid-cols-2 gap-20 items-center">
-            <motion.div
-              initial={{ opacity: 0, x: -50 }}
-              whileInView={{ opacity: 1, x: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.8 }}
-            >
-              <div className="inline-block bg-[#7C5FF5]/20 border border-[#7C5FF5]/30 rounded-full px-4 py-2 mb-6">
-                <span className="text-sm font-medium text-[#7C5FF5]">01 - Resume Builder</span>
+              {/* Badge */}
+              <div className="inline-flex items-center gap-2 bg-purple-100/60 border border-purple-200/60 rounded-full px-5 py-2.5 mb-8 backdrop-blur-sm">
+                <div className="w-2 h-2 bg-purple-500 rounded-full" />
+                <span className="text-sm font-medium text-purple-900">Track up to 25 jobs free • No credit card required</span>
               </div>
-              <h2 className="text-6xl font-bold mb-6 leading-tight text-gray-900">
-                Build resumes that
-                <br />
-                <span className="text-[#7C5FF5]">get noticed</span>
-              </h2>
-              <p className="text-xl text-gray-900 mb-8 leading-relaxed">
-                AI-powered resume builder with ATS optimization. Our 100-point Career Forward Score analyzes your resume in real-time and tells you exactly what to improve.
+
+              {/* Headline */}
+              <h1 className="text-5xl md:text-6xl lg:text-7xl font-bold leading-[1.1] mb-8 text-gray-900">
+                Your job search,{" "}
+                <span className="text-purple-600">organized</span>
+              </h1>
+
+              {/* Supporting copy */}
+              <p className="text-xl md:text-2xl text-gray-600 mb-12 leading-relaxed max-w-3xl mx-auto">
+                Stop losing track of applications. See exactly where every opportunity stands with our simple, visual tracker.
               </p>
 
-              {/* Score breakdown cards */}
-              <div className="grid grid-cols-2 gap-4 mb-8">
-                <div className="bg-white rounded-xl p-4 border border-[#7C5FF5]/30 shadow-sm">
-                  <div className="flex items-center gap-2 mb-3">
-                    <div className="w-8 h-8 rounded-lg bg-[#7C5FF5] flex items-center justify-center">
-                      <span className="text-white text-sm font-bold">30</span>
-                    </div>
-                    <h3 className="font-bold text-gray-900">Resume Quality</h3>
-                  </div>
-                  <ul className="space-y-1.5 text-sm text-gray-800">
-                    <li className="flex items-start gap-2">
-                      <span className="text-[#7C5FF5] mt-0.5">•</span>
-                      <span>Formatting & Structure</span>
-                    </li>
-                    <li className="flex items-start gap-2">
-                      <span className="text-[#7C5FF5] mt-0.5">•</span>
-                      <span>Spelling & Grammar</span>
-                    </li>
-                    <li className="flex items-start gap-2">
-                      <span className="text-[#7C5FF5] mt-0.5">•</span>
-                      <span>Length & Brevity</span>
-                    </li>
-                    <li className="flex items-start gap-2">
-                      <span className="text-[#7C5FF5] mt-0.5">•</span>
-                      <span>Relevance & Clarity</span>
-                    </li>
-                  </ul>
-                </div>
-
-                <div className="bg-white rounded-xl p-4 border border-[#A78BFA]/30 shadow-sm">
-                  <div className="flex items-center gap-2 mb-3">
-                    <div className="w-8 h-8 rounded-lg bg-[#A78BFA] flex items-center justify-center">
-                      <span className="text-white text-sm font-bold">70</span>
-                    </div>
-                    <h3 className="font-bold text-gray-900">Career Profile</h3>
-                  </div>
-                  <ul className="space-y-1.5 text-sm text-gray-800">
-                    <li className="flex items-start gap-2">
-                      <span className="text-[#A78BFA] mt-0.5">•</span>
-                      <span>Education & Credentials</span>
-                    </li>
-                    <li className="flex items-start gap-2">
-                      <span className="text-[#A78BFA] mt-0.5">•</span>
-                      <span>Work History & Tenure</span>
-                    </li>
-                    <li className="flex items-start gap-2">
-                      <span className="text-[#A78BFA] mt-0.5">•</span>
-                      <span>Employment Gaps</span>
-                    </li>
-                    <li className="flex items-start gap-2">
-                      <span className="text-[#A78BFA] mt-0.5">•</span>
-                      <span>Market Demand Match</span>
-                    </li>
-                  </ul>
-                </div>
+              {/* CTAs */}
+              <div className="flex flex-col sm:flex-row items-center justify-center gap-4 mb-12">
+                <Button
+                  size="lg"
+                  asChild
+                  className="bg-gray-900 hover:bg-gray-800 text-white rounded-full px-12 h-14 text-lg shadow-lg shadow-gray-900/10 hover:shadow-xl hover:shadow-gray-900/20 transition-all duration-300 hover:scale-105"
+                >
+                  <Link href="/register/seeker">
+                    Start tracking free
+                    <ArrowRight className="ml-2 h-5 w-5" />
+                  </Link>
+                </Button>
+                <Button
+                  size="lg"
+                  asChild
+                  variant="outline"
+                  className="bg-white hover:bg-gray-50 border-2 border-gray-200 hover:border-gray-300 text-gray-700 hover:text-gray-900 rounded-full px-12 h-14 text-lg transition-all duration-300"
+                >
+                  <Link href="#demo">
+                    See how it works
+                  </Link>
+                </Button>
               </div>
 
-              {/* ATS Features */}
-              <div className="bg-white rounded-xl p-4 border border-gray-200 mb-8 shadow-sm">
-                <div className="flex items-center gap-2 mb-3">
-                  <div className="w-2 h-2 bg-green-500 rounded-full" />
-                  <h3 className="font-bold text-gray-900">ATS-Optimized Templates</h3>
+              {/* Trust signals */}
+              <div className="flex items-center justify-center gap-8 text-sm text-gray-500">
+                <div className="flex items-center gap-2">
+                  <Check className="w-4 h-4 text-purple-600" />
+                  <span>Free up to 25 jobs</span>
                 </div>
-                <p className="text-sm text-gray-800 leading-relaxed">
-                  Professional designs that pass Applicant Tracking Systems used by 90% of employers. Clean formatting, proper keyword placement, and machine-readable structure ensure your resume gets seen by human recruiters.
-                </p>
+                <div className="flex items-center gap-2">
+                  <Check className="w-4 h-4 text-purple-600" />
+                  <span>$4.99/mo unlimited</span>
+                </div>
+                <div className="flex items-center gap-2">
+                  <Check className="w-4 h-4 text-purple-600" />
+                  <span>Cancel anytime</span>
+                </div>
+              </div>
+            </motion.div>
+          </div>
+
+          {/* Interactive Demo */}
+          <motion.div
+            initial={{ opacity: 0, y: 40 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.8, delay: 0.3 }}
+            id="demo"
+            className="scroll-mt-24"
+          >
+            <JobTrackerDemo />
+          </motion.div>
+        </div>
+      </section>
+
+      {/* Trust Signals Bar */}
+      <div className="bg-white border-y border-gray-200 py-8">
+        <div className="max-w-6xl mx-auto px-8">
+          <div className="flex flex-wrap items-center justify-center gap-12 text-center">
+            <motion.div
+              initial={{ opacity: 0, y: 10 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ delay: 0.4 }}
+              className="flex items-center gap-3 group"
+            >
+              <div className="w-12 h-12 bg-purple-100 rounded-xl flex items-center justify-center flex-shrink-0 group-hover:bg-purple-200 group-hover:scale-110 transition-all duration-300">
+                <Shield className="w-6 h-6 text-purple-600" />
+              </div>
+              <div className="text-left">
+                <div className="font-semibold text-gray-900">Bank-level security</div>
+                <div className="text-sm text-gray-600">Your data is encrypted</div>
+              </div>
+            </motion.div>
+
+            <motion.div
+              initial={{ opacity: 0, y: 10 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ delay: 0.5 }}
+              className="flex items-center gap-3 group"
+            >
+              <div className="w-12 h-12 bg-blue-100 rounded-xl flex items-center justify-center flex-shrink-0 group-hover:bg-blue-200 group-hover:scale-110 transition-all duration-300">
+                <Lock className="w-6 h-6 text-blue-600" />
+              </div>
+              <div className="text-left">
+                <div className="font-semibold text-gray-900">100% private</div>
+                <div className="text-sm text-gray-600">We never share your data</div>
+              </div>
+            </motion.div>
+
+            <motion.div
+              initial={{ opacity: 0, y: 10 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ delay: 0.6 }}
+              className="flex items-center gap-3 group"
+            >
+              <div className="w-12 h-12 bg-emerald-100 rounded-xl flex items-center justify-center flex-shrink-0 group-hover:bg-emerald-200 group-hover:scale-110 transition-all duration-300">
+                <CreditCard className="w-6 h-6 text-emerald-600" />
+              </div>
+              <div className="text-left">
+                <div className="font-semibold text-gray-900">Cancel anytime</div>
+                <div className="text-sm text-gray-600">No long-term commitments</div>
+              </div>
+            </motion.div>
+          </div>
+        </div>
+      </div>
+
+      {/* How It Works Section */}
+      <section className="relative py-32 bg-gradient-to-b from-white to-purple-50/30">
+        <div className="max-w-7xl mx-auto px-8">
+          <div className="text-center mb-16">
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+            >
+              <h2 className="text-4xl md:text-5xl font-bold mb-6 text-gray-900">
+                Stay organized in 3 simple steps
+              </h2>
+              <p className="text-xl text-gray-600">
+                No overwhelm. No lost applications. Just clarity.
+              </p>
+            </motion.div>
+          </div>
+
+          <div className="grid md:grid-cols-3 gap-12 max-w-5xl mx-auto">
+            {/* Step 1 */}
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              className="text-center group"
+            >
+              <div className="w-16 h-16 bg-purple-100 rounded-2xl flex items-center justify-center mx-auto mb-6 group-hover:bg-purple-200 group-hover:scale-110 transition-all duration-300">
+                <span className="text-2xl font-bold text-purple-600">1</span>
+              </div>
+              <h3 className="text-2xl font-bold mb-4 text-gray-900">Add jobs as you apply</h3>
+              <p className="text-gray-600 leading-relaxed">
+                Use our browser extension to auto-capture jobs with one click, or paste the job URL manually. Takes less than 30 seconds per job.
+              </p>
+            </motion.div>
+
+            {/* Step 2 */}
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ delay: 0.1 }}
+              className="text-center group"
+            >
+              <div className="w-16 h-16 bg-blue-100 rounded-2xl flex items-center justify-center mx-auto mb-6 group-hover:bg-blue-200 group-hover:scale-110 transition-all duration-300">
+                <span className="text-2xl font-bold text-blue-600">2</span>
+              </div>
+              <h3 className="text-2xl font-bold mb-4 text-gray-900">Track your progress</h3>
+              <p className="text-gray-600 leading-relaxed">
+                Update status, add notes, and set follow-up reminders. See everything at a glance.
+              </p>
+            </motion.div>
+
+            {/* Step 3 */}
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ delay: 0.2 }}
+              className="text-center group"
+            >
+              <div className="w-16 h-16 bg-emerald-100 rounded-2xl flex items-center justify-center mx-auto mb-6 group-hover:bg-emerald-200 group-hover:scale-110 transition-all duration-300">
+                <span className="text-2xl font-bold text-emerald-600">3</span>
+              </div>
+              <h3 className="text-2xl font-bold mb-4 text-gray-900">Land more interviews</h3>
+              <p className="text-gray-600 leading-relaxed">
+                Never miss a follow-up. Stay top-of-mind with recruiters. Get hired faster.
+              </p>
+            </motion.div>
+          </div>
+        </div>
+      </section>
+
+      {/* Features Section */}
+      <section id="features" className="relative py-32 bg-white scroll-mt-24">
+        <div className="max-w-7xl mx-auto px-8">
+          <div className="text-center mb-20 max-w-3xl mx-auto">
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+            >
+              <h2 className="text-4xl md:text-5xl font-bold mb-6 text-gray-900">
+                Everything you need to land your next role
+              </h2>
+              <p className="text-xl text-gray-600 leading-relaxed">
+                Simple features that keep you organized and moving forward.
+              </p>
+            </motion.div>
+          </div>
+
+          {/* Feature Grid */}
+          <div className="grid md:grid-cols-3 gap-8 max-w-6xl mx-auto">
+            {/* Feature 1 */}
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              className="bg-white rounded-3xl p-8 border border-gray-200 hover:shadow-xl hover:border-purple-300 transition-all duration-300 hover:-translate-y-1"
+            >
+              <div className="w-14 h-14 bg-purple-100 rounded-2xl flex items-center justify-center mb-6">
+                <Target className="w-7 h-7 text-purple-600" />
+              </div>
+              <h3 className="text-2xl font-bold mb-4 text-gray-900">Stoplight Status</h3>
+              <p className="text-gray-600 leading-relaxed mb-6">
+                See at a glance which jobs need attention with color-coded status indicators.
+              </p>
+              <div className="space-y-3">
+                <div className="flex items-center gap-3">
+                  <div className="w-3 h-3 rounded-full bg-green-500" />
+                  <span className="text-sm text-gray-700">Active - on track</span>
+                </div>
+                <div className="flex items-center gap-3">
+                  <div className="w-3 h-3 rounded-full bg-yellow-500" />
+                  <span className="text-sm text-gray-700">Needs attention</span>
+                </div>
+                <div className="flex items-center gap-3">
+                  <div className="w-3 h-3 rounded-full bg-red-500" />
+                  <span className="text-sm text-gray-700">Closed</span>
+                </div>
+              </div>
+            </motion.div>
+
+            {/* Feature 2 - Browser Extension */}
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ delay: 0.1 }}
+              className="bg-white rounded-3xl p-8 border border-gray-200 hover:shadow-xl hover:border-blue-300 transition-all duration-300 hover:-translate-y-1"
+            >
+              <div className="w-14 h-14 bg-blue-100 rounded-2xl flex items-center justify-center mb-6">
+                <Chrome className="w-7 h-7 text-blue-600" />
+              </div>
+              <h3 className="text-2xl font-bold mb-4 text-gray-900">Auto-Capture Jobs</h3>
+              <p className="text-gray-600 leading-relaxed mb-6">
+                One click to save jobs you're browsing. Our browser extension captures all the details instantly.
+              </p>
+              <ul className="space-y-3">
+                <li className="flex items-start gap-3">
+                  <Check className="w-5 h-5 text-blue-600 mt-0.5 flex-shrink-0" />
+                  <span className="text-gray-700">Works on any job board</span>
+                </li>
+                <li className="flex items-start gap-3">
+                  <Check className="w-5 h-5 text-blue-600 mt-0.5 flex-shrink-0" />
+                  <span className="text-gray-700">Free: 3 captures per day</span>
+                </li>
+                <li className="flex items-start gap-3">
+                  <Check className="w-5 h-5 text-blue-600 mt-0.5 flex-shrink-0" />
+                  <span className="text-gray-700">Premium: Unlimited</span>
+                </li>
+              </ul>
+            </motion.div>
+
+            {/* Feature 3 */}
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ delay: 0.15 }}
+              className="bg-white rounded-3xl p-8 border border-gray-200 hover:shadow-xl hover:border-purple-300 transition-all duration-300 hover:-translate-y-1"
+            >
+              <div className="w-14 h-14 bg-amber-100 rounded-2xl flex items-center justify-center mb-6">
+                <Calendar className="w-7 h-7 text-amber-600" />
+              </div>
+              <h3 className="text-2xl font-bold mb-4 text-gray-900">Never Miss a Follow-Up</h3>
+              <p className="text-gray-600 leading-relaxed mb-6">
+                Set reminders for follow-ups and interviews. Get email notifications on your schedule.
+              </p>
+              <ul className="space-y-3">
+                <li className="flex items-start gap-3">
+                  <Check className="w-5 h-5 text-amber-600 mt-0.5 flex-shrink-0" />
+                  <span className="text-gray-700">Follow-up date tracking</span>
+                </li>
+                <li className="flex items-start gap-3">
+                  <Check className="w-5 h-5 text-amber-600 mt-0.5 flex-shrink-0" />
+                  <span className="text-gray-700">Email reminders</span>
+                </li>
+                <li className="flex items-start gap-3">
+                  <Check className="w-5 h-5 text-amber-600 mt-0.5 flex-shrink-0" />
+                  <span className="text-gray-700">Weekly summaries</span>
+                </li>
+              </ul>
+            </motion.div>
+
+            {/* Feature 4 - Contact Tracking */}
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ delay: 0.2 }}
+              className="bg-white rounded-3xl p-8 border border-gray-200 hover:shadow-xl hover:border-purple-300 transition-all duration-300 hover:-translate-y-1"
+            >
+              <div className="w-14 h-14 bg-emerald-100 rounded-2xl flex items-center justify-center mb-6">
+                <Briefcase className="w-7 h-7 text-emerald-600" />
+              </div>
+              <h3 className="text-2xl font-bold mb-4 text-gray-900">Contact Tracking</h3>
+              <p className="text-gray-600 leading-relaxed mb-6">
+                Store recruiter details, hiring managers, and notes for every application.
+              </p>
+              <ul className="space-y-3">
+                <li className="flex items-start gap-3">
+                  <Check className="w-5 h-5 text-emerald-600 mt-0.5 flex-shrink-0" />
+                  <span className="text-gray-700">Recruiter info</span>
+                </li>
+                <li className="flex items-start gap-3">
+                  <Check className="w-5 h-5 text-emerald-600 mt-0.5 flex-shrink-0" />
+                  <span className="text-gray-700">LinkedIn profiles</span>
+                </li>
+                <li className="flex items-start gap-3">
+                  <Check className="w-5 h-5 text-emerald-600 mt-0.5 flex-shrink-0" />
+                  <span className="text-gray-700">Activity timeline</span>
+                </li>
+              </ul>
+            </motion.div>
+
+            {/* Feature 5 - Progress Analytics */}
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ delay: 0.25 }}
+              className="bg-white rounded-3xl p-8 border border-gray-200 hover:shadow-xl hover:border-purple-300 transition-all duration-300 hover:-translate-y-1"
+            >
+              <div className="w-14 h-14 bg-indigo-100 rounded-2xl flex items-center justify-center mb-6">
+                <BarChart3 className="w-7 h-7 text-indigo-600" />
+              </div>
+              <h3 className="text-2xl font-bold mb-4 text-gray-900">Progress Analytics</h3>
+              <p className="text-gray-600 leading-relaxed">
+                Track response rates, weekly applications, and pipeline metrics at a glance.
+              </p>
+            </motion.div>
+
+            {/* Feature 6 - AI Career Coach */}
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ delay: 0.3 }}
+              className="bg-white rounded-3xl p-8 border border-gray-200 hover:shadow-xl hover:border-purple-300 transition-all duration-300 hover:-translate-y-1"
+            >
+              <div className="w-14 h-14 bg-pink-100 rounded-2xl flex items-center justify-center mb-6">
+                <Sparkles className="w-7 h-7 text-pink-600" />
+              </div>
+              <h3 className="text-2xl font-bold mb-4 text-gray-900">AI Career Coach</h3>
+              <p className="text-gray-600 leading-relaxed">
+                Get personalized career guidance and interview preparation support 24/7.
+              </p>
+            </motion.div>
+
+            {/* Feature 7 - Smart Notifications */}
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ delay: 0.35 }}
+              className="bg-white rounded-3xl p-8 border border-gray-200 hover:shadow-xl hover:border-purple-300 transition-all duration-300 hover:-translate-y-1"
+            >
+              <div className="w-14 h-14 bg-rose-100 rounded-2xl flex items-center justify-center mb-6">
+                <Bell className="w-7 h-7 text-rose-600" />
+              </div>
+              <h3 className="text-2xl font-bold mb-4 text-gray-900">Smart Notifications</h3>
+              <p className="text-gray-600 leading-relaxed">
+                Choose daily, weekly, or monthly email updates. Stay in the loop on your terms.
+              </p>
+            </motion.div>
+          </div>
+        </div>
+      </section>
+
+      {/* Pricing Comparison */}
+      <section className="relative py-32 bg-gradient-to-br from-purple-50/50 to-pink-50/50">
+        <div className="max-w-5xl mx-auto px-8">
+          <div className="text-center mb-16">
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+            >
+              <h2 className="text-4xl md:text-5xl font-bold mb-6 text-gray-900">
+                Start free, upgrade when ready
+              </h2>
+              <p className="text-xl text-gray-600">
+                No credit card required. Cancel anytime.
+              </p>
+            </motion.div>
+          </div>
+
+          <div className="grid md:grid-cols-2 gap-8 max-w-4xl mx-auto">
+            {/* Free Plan */}
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              className="bg-white rounded-3xl p-8 border-2 border-gray-200"
+            >
+              <div className="text-2xl font-bold mb-2 text-gray-900">Free</div>
+              <div className="text-4xl font-bold mb-6 text-gray-900">
+                $0<span className="text-lg text-gray-600 font-normal">/mo</span>
               </div>
 
-              <ul className="space-y-3 mb-8">
-                {[
-                  { title: "Real-time AI feedback", desc: "Get instant suggestions as you build your resume" },
-                  { title: "Multiple tailored versions", desc: "Create up to 3 resumes optimized for different roles" }
-                ].map((item, i) => (
-                  <motion.li
-                    key={i}
-                    initial={{ opacity: 0, x: -20 }}
-                    whileInView={{ opacity: 1, x: 0 }}
-                    viewport={{ once: true }}
-                    transition={{ delay: i * 0.1 }}
-                    className="flex items-start gap-3"
-                  >
-                    <div className="w-1.5 h-1.5 bg-[#7C5FF5] rounded-full mt-2 flex-shrink-0" />
-                    <div>
-                      <div className="text-gray-900 font-medium mb-0.5">{item.title}</div>
-                      <div className="text-gray-800 text-sm leading-relaxed">{item.desc}</div>
-                    </div>
-                  </motion.li>
-                ))}
+              <ul className="space-y-4 mb-8">
+                <li className="flex items-start gap-3">
+                  <Check className="w-5 h-5 text-purple-600 mt-0.5 flex-shrink-0" />
+                  <span className="text-gray-700">Track up to 25 jobs</span>
+                </li>
+                <li className="flex items-start gap-3">
+                  <Check className="w-5 h-5 text-purple-600 mt-0.5 flex-shrink-0" />
+                  <span className="text-gray-700">Browser extension (3 auto-captures/day)</span>
+                </li>
+                <li className="flex items-start gap-3">
+                  <Check className="w-5 h-5 text-purple-600 mt-0.5 flex-shrink-0" />
+                  <span className="text-gray-700">Stoplight status tracking</span>
+                </li>
+                <li className="flex items-start gap-3">
+                  <Check className="w-5 h-5 text-purple-600 mt-0.5 flex-shrink-0" />
+                  <span className="text-gray-700">Contact tracking</span>
+                </li>
+                <li className="flex items-start gap-3">
+                  <Check className="w-5 h-5 text-purple-600 mt-0.5 flex-shrink-0" />
+                  <span className="text-gray-700">Notes & reminders</span>
+                </li>
+                <li className="flex items-start gap-3">
+                  <Check className="w-5 h-5 text-purple-600 mt-0.5 flex-shrink-0" />
+                  <span className="text-gray-700">Weekly email summaries</span>
+                </li>
               </ul>
 
-              {/* Cover Letters */}
-              <div className="bg-gradient-to-br from-[#F3E8FF] to-white rounded-xl p-4 border border-[#7C5FF5]/20 shadow-sm">
-                <div className="flex items-start gap-3">
-                  <div className="w-10 h-10 rounded-lg bg-[#7C5FF5] flex items-center justify-center flex-shrink-0">
-                    <svg className="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
-                    </svg>
-                  </div>
-                  <div className="flex-1">
-                    <h3 className="font-bold text-gray-900 mb-1">Job-Matched Cover Letters</h3>
-                    <p className="text-sm text-gray-800 leading-relaxed">
-                      Generate personalized, professional cover letters tailored to each job posting. Our AI analyzes the job description and highlights your most relevant experience to help you stand out.
-                    </p>
-                  </div>
-                </div>
-              </div>
+              <Button
+                asChild
+                className="w-full bg-white hover:bg-gray-50 text-gray-900 border-2 border-gray-900 hover:border-gray-800 rounded-full h-12 font-semibold transition-all duration-300 hover:scale-105"
+                size="lg"
+              >
+                <Link href="/register/seeker">Get Started Free</Link>
+              </Button>
             </motion.div>
 
+            {/* Premium Plan - Highlighted */}
             <motion.div
-              initial={{ opacity: 0, rotate: -5, scale: 0.9 }}
-              whileInView={{ opacity: 1, rotate: -3, scale: 1 }}
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
-              transition={{ duration: 0.8 }}
-              className="relative"
+              transition={{ delay: 0.1 }}
+              className="bg-gradient-to-br from-purple-600 to-purple-700 rounded-3xl p-8 border-2 border-purple-600 relative shadow-xl shadow-purple-600/20"
             >
-              <div className="bg-white/90 backdrop-blur-xl border border-[#7C5FF5]/20 rounded-3xl p-6 shadow-2xl transform rotate-[-3deg] hover:rotate-0 transition-transform duration-500">
-                {/* Professional resume mockup */}
-                <div className="aspect-[8.5/11] bg-white rounded-xl p-8 shadow-lg border border-gray-100 relative overflow-hidden">
-                  {/* Score badge - top right corner */}
-                  <div className="absolute top-4 right-4">
-                    <div className="bg-gradient-to-br from-green-500 to-emerald-600 text-white rounded-2xl px-4 py-2 shadow-lg">
-                      <div className="text-center">
-                        <div className="text-2xl font-bold">87</div>
-                        <div className="text-[10px] font-medium opacity-90">ATS Score</div>
-                      </div>
-                    </div>
-                  </div>
-
-                  <div className="space-y-5">
-                    {/* Header - Name and contact */}
-                    <div className="border-b-2 border-[#7C5FF5] pb-3">
-                      <h1 className="text-2xl font-bold text-gray-900 mb-1">SARAH JOHNSON</h1>
-                      <p className="text-sm text-gray-600">Senior Marketing Manager</p>
-                      <div className="flex gap-3 text-xs text-gray-500 mt-2">
-                        <span>Seattle, WA</span>
-                        <span>•</span>
-                        <span>sarah.j@email.com</span>
-                        <span>•</span>
-                        <span>(206) 555-0123</span>
-                      </div>
-                    </div>
-
-                    {/* Summary section */}
-                    <div>
-                      <h2 className="text-sm font-bold text-[#7C5FF5] mb-2 uppercase tracking-wide">Professional Summary</h2>
-                      <div className="space-y-1">
-                        <div className="h-2 bg-gray-200 rounded w-full" />
-                        <div className="h-2 bg-gray-200 rounded w-[95%]" />
-                        <div className="h-2 bg-gray-200 rounded w-[90%]" />
-                      </div>
-                    </div>
-
-                    {/* Experience section */}
-                    <div>
-                      <h2 className="text-sm font-bold text-[#7C5FF5] mb-2 uppercase tracking-wide">Experience</h2>
-                      <div className="space-y-3">
-                        {/* Job 1 */}
-                        <div>
-                          <div className="flex justify-between items-start mb-1">
-                            <div>
-                              <div className="h-2.5 bg-gray-800 rounded w-40 mb-1" />
-                              <div className="h-2 bg-gray-500 rounded w-32" />
-                            </div>
-                            <div className="h-2 bg-gray-400 rounded w-20" />
-                          </div>
-                          <ul className="space-y-1 mt-2">
-                            <li className="flex gap-2">
-                              <span className="text-[#7C5FF5] mt-0.5">•</span>
-                              <div className="flex-1 space-y-0.5">
-                                <div className="h-1.5 bg-gray-300 rounded w-full" />
-                                <div className="h-1.5 bg-gray-200 rounded w-[85%]" />
-                              </div>
-                            </li>
-                            <li className="flex gap-2">
-                              <span className="text-[#7C5FF5] mt-0.5">•</span>
-                              <div className="flex-1 space-y-0.5">
-                                <div className="h-1.5 bg-gray-300 rounded w-full" />
-                                <div className="h-1.5 bg-gray-200 rounded w-[75%]" />
-                              </div>
-                            </li>
-                          </ul>
-                        </div>
-
-                        {/* Job 2 */}
-                        <div>
-                          <div className="flex justify-between items-start mb-1">
-                            <div>
-                              <div className="h-2.5 bg-gray-800 rounded w-36 mb-1" />
-                              <div className="h-2 bg-gray-500 rounded w-28" />
-                            </div>
-                            <div className="h-2 bg-gray-400 rounded w-20" />
-                          </div>
-                          <ul className="space-y-1 mt-2">
-                            <li className="flex gap-2">
-                              <span className="text-[#7C5FF5] mt-0.5">•</span>
-                              <div className="flex-1 h-1.5 bg-gray-300 rounded w-[90%]" />
-                            </li>
-                          </ul>
-                        </div>
-                      </div>
-                    </div>
-
-                    {/* Skills section */}
-                    <div>
-                      <h2 className="text-sm font-bold text-[#7C5FF5] mb-2 uppercase tracking-wide">Skills</h2>
-                      <div className="flex flex-wrap gap-2">
-                        <span className="px-3 py-1 bg-[#F3E8FF] text-[#7C5FF5] text-xs font-medium rounded-full border border-[#7C5FF5]/20">Digital Marketing</span>
-                        <span className="px-3 py-1 bg-[#E9D5FF] text-[#7C5FF5] text-xs font-medium rounded-full border border-[#A78BFA]/20">SEO/SEM</span>
-                        <span className="px-3 py-1 bg-[#F3E8FF] text-[#7C5FF5] text-xs font-medium rounded-full border border-[#7C5FF5]/20">Analytics</span>
-                        <span className="px-3 py-1 bg-[#E9D5FF] text-[#7C5FF5] text-xs font-medium rounded-full border border-[#A78BFA]/20">Team Leadership</span>
-                      </div>
-                    </div>
-                  </div>
-
-                  {/* ATS Optimized badge at bottom */}
-                  <div className="absolute bottom-4 right-4">
-                    <div className="flex items-center gap-1.5 bg-green-50 border border-green-200 rounded-full px-3 py-1">
-                      <div className="w-2 h-2 bg-green-500 rounded-full" />
-                      <span className="text-xs font-medium text-green-700">ATS Optimized</span>
-                    </div>
-                  </div>
-                </div>
+              <div className="absolute -top-4 left-1/2 -translate-x-1/2">
+                <span className="bg-amber-400 text-gray-900 px-4 py-1.5 rounded-full text-sm font-bold shadow-md">
+                  Most Popular
+                </span>
               </div>
+
+              <div className="text-2xl font-bold mb-2 text-white">Premium</div>
+              <div className="text-4xl font-bold mb-6 text-white">
+                $4.99<span className="text-lg text-purple-200 font-normal">/mo</span>
+              </div>
+
+              <ul className="space-y-4 mb-8">
+                <li className="flex items-start gap-3">
+                  <Check className="w-5 h-5 text-white mt-0.5 flex-shrink-0" />
+                  <span className="text-white font-medium">Unlimited job tracking</span>
+                </li>
+                <li className="flex items-start gap-3">
+                  <Check className="w-5 h-5 text-white mt-0.5 flex-shrink-0" />
+                  <span className="text-white font-medium">Unlimited auto-captures (extension)</span>
+                </li>
+                <li className="flex items-start gap-3">
+                  <Check className="w-5 h-5 text-white mt-0.5 flex-shrink-0" />
+                  <span className="text-white font-medium">AI Career Coach</span>
+                </li>
+                <li className="flex items-start gap-3">
+                  <Check className="w-5 h-5 text-white mt-0.5 flex-shrink-0" />
+                  <span className="text-white font-medium">Advanced analytics</span>
+                </li>
+                <li className="flex items-start gap-3">
+                  <Check className="w-5 h-5 text-white mt-0.5 flex-shrink-0" />
+                  <span className="text-white font-medium">Priority support</span>
+                </li>
+                <li className="flex items-start gap-3">
+                  <Check className="w-5 h-5 text-white mt-0.5 flex-shrink-0" />
+                  <span className="text-white font-medium">Custom email frequency</span>
+                </li>
+                <li className="flex items-start gap-3">
+                  <Check className="w-5 h-5 text-white mt-0.5 flex-shrink-0" />
+                  <span className="text-white font-medium">Activity timeline</span>
+                </li>
+              </ul>
+
+              <Button
+                asChild
+                className="w-full bg-white hover:bg-gray-50 text-purple-600 rounded-full h-12 font-semibold shadow-lg shadow-white/20 hover:shadow-xl hover:shadow-white/30 transition-all duration-300 hover:scale-105"
+                size="lg"
+              >
+                <Link href="/register/seeker">Start Free Trial</Link>
+              </Button>
             </motion.div>
           </div>
+
+          <p className="text-center text-gray-600 mt-8 text-sm">
+            All plans include unlimited notes, reminders, and stoplight tracking
+          </p>
         </div>
       </section>
 
-      {/* Feature 2: Job Tracker - Reverse Layout */}
-      <section className="relative py-40 overflow-hidden bg-gradient-to-tr from-[#E9D5FF] to-white">
-        <div className="absolute inset-0 bg-[radial-gradient(circle_at_80%_20%,rgba(167,139,250,0.15),transparent_60%)]" />
-        <div className="max-w-[1600px] mx-auto px-8">
-          <div className="grid lg:grid-cols-2 gap-20 items-center">
+      {/* Social Proof Section */}
+      <section className="relative py-32 bg-white">
+        <div className="max-w-7xl mx-auto px-8">
+          <div className="text-center mb-16">
             <motion.div
-              initial={{ opacity: 0, rotate: 5, scale: 0.9 }}
-              whileInView={{ opacity: 1, rotate: 3, scale: 1 }}
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
-              transition={{ duration: 0.8 }}
-              className="relative order-2 lg:order-1"
             >
-              <div className="bg-white/80 backdrop-blur-xl border border-[#7C5FF5]/20 rounded-3xl p-6 shadow-2xl transform rotate-[3deg] hover:rotate-0 transition-transform duration-500">
-                {/* Job tracker mockup */}
-                <div className="aspect-video bg-white rounded-2xl p-5 border border-[#7C5FF5]/10">
-                  {/* Stats header */}
-                  <div className="grid grid-cols-4 gap-2 mb-4">
-                    <div className="bg-gradient-to-br from-[#F3E8FF] to-white rounded-lg p-2 border border-[#7C5FF5]/10">
-                      <div className="text-lg font-bold text-gray-900">12</div>
-                      <div className="text-[9px] text-gray-500">Total Applied</div>
-                    </div>
-                    <div className="bg-gradient-to-br from-[#E9D5FF] to-white rounded-lg p-2 border border-[#A78BFA]/10">
-                      <div className="text-lg font-bold text-[#7C5FF5]">3</div>
-                      <div className="text-[9px] text-gray-500">Interviewing</div>
-                    </div>
-                    <div className="bg-gradient-to-br from-green-50 to-white rounded-lg p-2 border border-green-200/50">
-                      <div className="text-lg font-bold text-green-600">1</div>
-                      <div className="text-[9px] text-gray-500">Offers</div>
-                    </div>
-                    <div className="bg-gradient-to-br from-amber-50 to-white rounded-lg p-2 border border-amber-200/50">
-                      <div className="text-lg font-bold text-amber-600">0</div>
-                      <div className="text-[9px] text-gray-500">Hired</div>
-                    </div>
-                  </div>
-
-                  {/* Job entries with stoplight colors */}
-                  <div className="space-y-2">
-                    {/* Green - Active */}
-                    <div className="flex items-center gap-3 bg-white border border-gray-200 rounded-lg p-2.5 hover:shadow-sm transition-shadow">
-                      <div className="w-3 h-3 bg-green-500 rounded-full flex-shrink-0" />
-                      <div className="flex-1 min-w-0">
-                        <div className="text-xs font-semibold text-gray-900 truncate">Senior Marketing Manager</div>
-                        <div className="text-[10px] text-gray-500">Tech Corp • San Francisco, CA</div>
-                      </div>
-                      <div className="text-[9px] text-gray-400">2d ago</div>
-                    </div>
-
-                    {/* Green - Active */}
-                    <div className="flex items-center gap-3 bg-white border border-gray-200 rounded-lg p-2.5">
-                      <div className="w-3 h-3 bg-green-500 rounded-full flex-shrink-0" />
-                      <div className="flex-1 min-w-0">
-                        <div className="text-xs font-semibold text-gray-900 truncate">Product Designer</div>
-                        <div className="text-[10px] text-gray-500">Innovate Inc • Remote</div>
-                      </div>
-                      <div className="text-[9px] text-gray-400">3d ago</div>
-                    </div>
-
-                    {/* Yellow - Pending */}
-                    <div className="flex items-center gap-3 bg-white border border-gray-200 rounded-lg p-2.5">
-                      <div className="w-3 h-3 bg-yellow-500 rounded-full flex-shrink-0" />
-                      <div className="flex-1 min-w-0">
-                        <div className="text-xs font-semibold text-gray-900 truncate">Content Strategist</div>
-                        <div className="text-[10px] text-gray-500">StartUp Co • New York, NY</div>
-                      </div>
-                      <div className="text-[9px] text-gray-400">5d ago</div>
-                    </div>
-
-                    {/* Red - Closed */}
-                    <div className="flex items-center gap-3 bg-white border border-gray-200 rounded-lg p-2.5 opacity-60">
-                      <div className="w-3 h-3 bg-red-500 rounded-full flex-shrink-0" />
-                      <div className="flex-1 min-w-0">
-                        <div className="text-xs font-semibold text-gray-900 truncate">Brand Manager</div>
-                        <div className="text-[10px] text-gray-500">Global Brands • Boston, MA</div>
-                      </div>
-                      <div className="text-[9px] text-gray-400">1w ago</div>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </motion.div>
-
-            <motion.div
-              initial={{ opacity: 0, x: 50 }}
-              whileInView={{ opacity: 1, x: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.8 }}
-              className="order-1 lg:order-2"
-            >
-              <div className="inline-block bg-[#6366F1]/20 border border-[#6366F1]/30 rounded-full px-4 py-2 mb-6">
-                <span className="text-sm font-medium text-[#6366F1]">02 - Job Tracker</span>
-              </div>
-              <h2 className="text-6xl font-bold mb-6 leading-tight text-gray-900">
-                Never lose track
-                <br />
-                <span className="text-[#7C5FF5]">of an opportunity</span>
+              <h2 className="text-4xl md:text-5xl font-bold mb-6 text-gray-900">
+                Loved by job seekers nationwide
               </h2>
-              <p className="text-xl text-gray-600 mb-8 leading-relaxed">
-                Organize every application with our intuitive stoplight status system. Track interviews, follow-ups, and offers all in one place.
+              <p className="text-xl text-gray-600 max-w-2xl mx-auto">
+                Real stories from people who landed their dream jobs with Career Forward
               </p>
+            </motion.div>
+          </div>
 
-              <div className="space-y-4 mb-8">
-                <div className="flex items-start gap-4 bg-white/80 rounded-xl p-4 backdrop-blur-xl border border-[#7C5FF5]/10">
-                  <div className="w-3 h-3 bg-green-500 rounded-full mt-1.5 flex-shrink-0" />
-                  <div>
-                    <div className="text-gray-900 font-medium mb-1">Active</div>
-                    <div className="text-gray-600 text-sm">Applications you're actively pursuing with upcoming interviews or responses</div>
-                  </div>
+          {/* Testimonial Grid */}
+          <div className="grid md:grid-cols-3 gap-8 max-w-6xl mx-auto mb-16">
+            {/* Testimonial 1 */}
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              className="bg-gradient-to-br from-purple-50/50 to-white rounded-3xl p-8 border border-gray-200 hover:border-purple-300 hover:shadow-lg transition-all duration-300 hover:-translate-y-1"
+            >
+              <div className="flex items-center gap-4 mb-6">
+                <div className="w-12 h-12 rounded-full bg-purple-200 flex items-center justify-center">
+                  <span className="text-lg font-semibold text-purple-700">SM</span>
                 </div>
+                <div>
+                  <div className="font-semibold text-gray-900">Sarah M.</div>
+                  <div className="text-sm text-gray-600">UX Designer</div>
+                </div>
+              </div>
+              <p className="text-gray-700 leading-relaxed mb-4">
+                "I went from overwhelmed to organized in minutes. Being able to see all my applications at a glance helped me land 3 interviews in one week."
+              </p>
+              <div className="text-sm text-purple-600 font-medium">
+                ✨ Hired in 6 weeks
+              </div>
+            </motion.div>
 
-                <div className="flex items-start gap-4 bg-white/80 rounded-xl p-4 backdrop-blur-xl border border-[#7C5FF5]/10">
-                  <div className="w-3 h-3 bg-yellow-500 rounded-full mt-1.5 flex-shrink-0" />
-                  <div>
-                    <div className="text-gray-900 font-medium mb-1">Pending</div>
-                    <div className="text-gray-600 text-sm">Submitted applications waiting for a response or next steps</div>
-                  </div>
+            {/* Testimonial 2 */}
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ delay: 0.1 }}
+              className="bg-gradient-to-br from-blue-50/50 to-white rounded-3xl p-8 border border-gray-200 hover:border-blue-300 hover:shadow-lg transition-all duration-300 hover:-translate-y-1"
+            >
+              <div className="flex items-center gap-4 mb-6">
+                <div className="w-12 h-12 rounded-full bg-blue-200 flex items-center justify-center">
+                  <span className="text-lg font-semibold text-blue-700">JR</span>
                 </div>
+                <div>
+                  <div className="font-semibold text-gray-900">James R.</div>
+                  <div className="text-sm text-gray-600">Marketing Manager</div>
+                </div>
+              </div>
+              <p className="text-gray-700 leading-relaxed mb-4">
+                "The stoplight system is genius. I could instantly see which jobs needed follow-ups. No more spreadsheets or sticky notes!"
+              </p>
+              <div className="text-sm text-blue-600 font-medium">
+                ✨ 5 offers in 2 months
+              </div>
+            </motion.div>
 
-                <div className="flex items-start gap-4 bg-white/80 rounded-xl p-4 backdrop-blur-xl border border-[#7C5FF5]/10">
-                  <div className="w-3 h-3 bg-red-500 rounded-full mt-1.5 flex-shrink-0" />
-                  <div>
-                    <div className="text-gray-900 font-medium mb-1">Closed</div>
-                    <div className="text-gray-600 text-sm">Completed applications - offers accepted, rejected, or withdrawn</div>
-                  </div>
+            {/* Testimonial 3 */}
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ delay: 0.2 }}
+              className="bg-gradient-to-br from-emerald-50/50 to-white rounded-3xl p-8 border border-gray-200 hover:border-emerald-300 hover:shadow-lg transition-all duration-300 hover:-translate-y-1"
+            >
+              <div className="flex items-center gap-4 mb-6">
+                <div className="w-12 h-12 rounded-full bg-emerald-200 flex items-center justify-center">
+                  <span className="text-lg font-semibold text-emerald-700">AP</span>
                 </div>
+                <div>
+                  <div className="font-semibold text-gray-900">Alicia P.</div>
+                  <div className="text-sm text-gray-600">Software Engineer</div>
+                </div>
+              </div>
+              <p className="text-gray-700 leading-relaxed mb-4">
+                "Finally, a job tracker that doesn't feel like work. Clean interface, easy to use, and the reminders kept me on track."
+              </p>
+              <div className="text-sm text-emerald-600 font-medium">
+                ✨ Hired in 4 weeks
               </div>
             </motion.div>
           </div>
+
+          {/* Stats Bar */}
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ delay: 0.3 }}
+            className="grid grid-cols-1 md:grid-cols-3 gap-8 max-w-4xl mx-auto text-center"
+          >
+            <div>
+              <div className="text-4xl font-bold text-gray-900 mb-2">10,000+</div>
+              <div className="text-gray-600">Applications tracked</div>
+            </div>
+            <div>
+              <div className="text-4xl font-bold text-gray-900 mb-2">2,500+</div>
+              <div className="text-gray-600">Job seekers helped</div>
+            </div>
+            <div>
+              <div className="text-4xl font-bold text-gray-900 mb-2">4.8/5</div>
+              <div className="text-gray-600">Average rating</div>
+            </div>
+          </motion.div>
         </div>
       </section>
 
-      {/* Feature 3: AI Coach - Center Spotlight */}
-      <section className="relative py-60 overflow-hidden bg-gradient-to-br from-white via-[#F3E8FF] to-[#E9D5FF]">
-        <div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_50%,rgba(124,95,245,0.15),transparent_70%)]" />
+      {/* FAQ Section */}
+      <section className="relative py-32 bg-gradient-to-br from-purple-50/30 via-white to-pink-50/30">
+        <div className="max-w-7xl mx-auto px-8">
+          <div className="text-center mb-16">
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+            >
+              <div className="inline-flex items-center gap-2 bg-purple-100/60 border border-purple-200/60 rounded-full px-5 py-2 mb-6">
+                <HelpCircle className="w-4 h-4 text-purple-600" />
+                <span className="text-sm font-semibold text-purple-900">FAQ</span>
+              </div>
+              <h2 className="text-4xl md:text-5xl font-bold mb-6 text-gray-900">
+                Common questions answered
+              </h2>
+              <p className="text-xl text-gray-600 max-w-2xl mx-auto">
+                Everything you need to know about Career Forward
+              </p>
+            </motion.div>
+          </div>
+
+          <div className="grid md:grid-cols-2 gap-6 max-w-6xl mx-auto">
+            {/* Question 1 */}
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              className="group"
+            >
+              <Accordion type="single" collapsible>
+                <AccordionItem value="item-1" className="border-0">
+                  <div className="bg-white rounded-2xl p-6 border border-gray-200 hover:border-purple-300 hover:shadow-xl transition-all duration-300 group-hover:-translate-y-1">
+                    <AccordionTrigger className="text-left font-semibold text-gray-900 hover:no-underline [&>svg]:hidden">
+                      <div className="flex items-start gap-4">
+                        <div className="w-12 h-12 bg-purple-100 rounded-xl flex items-center justify-center flex-shrink-0 group-hover:bg-purple-200 transition-colors duration-300">
+                          <Gift className="w-6 h-6 text-purple-600" />
+                        </div>
+                        <div className="flex-1 pt-2">
+                          <h3 className="text-lg font-bold text-gray-900 mb-1">What's included in the free plan?</h3>
+                        </div>
+                      </div>
+                    </AccordionTrigger>
+                    <AccordionContent className="text-gray-600 leading-relaxed pt-4 pl-16">
+                      Track up to 25 jobs, add notes and contacts, set follow-up reminders,
+                      and get weekly email summaries. No credit card required.
+                    </AccordionContent>
+                  </div>
+                </AccordionItem>
+              </Accordion>
+            </motion.div>
+
+            {/* Question 2 */}
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ delay: 0.05 }}
+              className="group"
+            >
+              <Accordion type="single" collapsible>
+                <AccordionItem value="item-2" className="border-0">
+                  <div className="bg-white rounded-2xl p-6 border border-gray-200 hover:border-purple-300 hover:shadow-xl transition-all duration-300 group-hover:-translate-y-1">
+                    <AccordionTrigger className="text-left font-semibold text-gray-900 hover:no-underline [&>svg]:hidden">
+                      <div className="flex items-start gap-4">
+                        <div className="w-12 h-12 bg-blue-100 rounded-xl flex items-center justify-center flex-shrink-0 group-hover:bg-blue-200 transition-colors duration-300">
+                          <Sparkles className="w-6 h-6 text-blue-600" />
+                        </div>
+                        <div className="flex-1 pt-2">
+                          <h3 className="text-lg font-bold text-gray-900 mb-1">What happens when I upgrade to Premium?</h3>
+                        </div>
+                      </div>
+                    </AccordionTrigger>
+                    <AccordionContent className="text-gray-600 leading-relaxed pt-4 pl-16">
+                      For $4.99/month, you get unlimited job tracking, AI career coaching,
+                      advanced analytics, and priority support. Cancel anytime.
+                    </AccordionContent>
+                  </div>
+                </AccordionItem>
+              </Accordion>
+            </motion.div>
+
+            {/* Question 3 */}
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ delay: 0.1 }}
+              className="group"
+            >
+              <Accordion type="single" collapsible>
+                <AccordionItem value="item-3" className="border-0">
+                  <div className="bg-white rounded-2xl p-6 border border-gray-200 hover:border-purple-300 hover:shadow-xl transition-all duration-300 group-hover:-translate-y-1">
+                    <AccordionTrigger className="text-left font-semibold text-gray-900 hover:no-underline [&>svg]:hidden">
+                      <div className="flex items-start gap-4">
+                        <div className="w-12 h-12 bg-emerald-100 rounded-xl flex items-center justify-center flex-shrink-0 group-hover:bg-emerald-200 transition-colors duration-300">
+                          <Shield className="w-6 h-6 text-emerald-600" />
+                        </div>
+                        <div className="flex-1 pt-2">
+                          <h3 className="text-lg font-bold text-gray-900 mb-1">Is my data secure?</h3>
+                        </div>
+                      </div>
+                    </AccordionTrigger>
+                    <AccordionContent className="text-gray-600 leading-relaxed pt-4 pl-16">
+                      Yes. We use bank-level encryption and never share your data with third parties.
+                      Your job search information is 100% private.
+                    </AccordionContent>
+                  </div>
+                </AccordionItem>
+              </Accordion>
+            </motion.div>
+
+            {/* Question 4 */}
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ delay: 0.15 }}
+              className="group"
+            >
+              <Accordion type="single" collapsible>
+                <AccordionItem value="item-4" className="border-0">
+                  <div className="bg-white rounded-2xl p-6 border border-gray-200 hover:border-purple-300 hover:shadow-xl transition-all duration-300 group-hover:-translate-y-1">
+                    <AccordionTrigger className="text-left font-semibold text-gray-900 hover:no-underline [&>svg]:hidden">
+                      <div className="flex items-start gap-4">
+                        <div className="w-12 h-12 bg-amber-100 rounded-xl flex items-center justify-center flex-shrink-0 group-hover:bg-amber-200 transition-colors duration-300">
+                          <RefreshCw className="w-6 h-6 text-amber-600" />
+                        </div>
+                        <div className="flex-1 pt-2">
+                          <h3 className="text-lg font-bold text-gray-900 mb-1">Can I cancel my Premium subscription anytime?</h3>
+                        </div>
+                      </div>
+                    </AccordionTrigger>
+                    <AccordionContent className="text-gray-600 leading-relaxed pt-4 pl-16">
+                      Absolutely. There are no long-term contracts or cancellation fees. You can cancel
+                      your Premium subscription anytime and you'll still have access until the end of your
+                      billing period.
+                    </AccordionContent>
+                  </div>
+                </AccordionItem>
+              </Accordion>
+            </motion.div>
+
+            {/* Question 5 */}
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ delay: 0.2 }}
+              className="group"
+            >
+              <Accordion type="single" collapsible>
+                <AccordionItem value="item-5" className="border-0">
+                  <div className="bg-white rounded-2xl p-6 border border-gray-200 hover:border-purple-300 hover:shadow-xl transition-all duration-300 group-hover:-translate-y-1">
+                    <AccordionTrigger className="text-left font-semibold text-gray-900 hover:no-underline [&>svg]:hidden">
+                      <div className="flex items-start gap-4">
+                        <div className="w-12 h-12 bg-pink-100 rounded-xl flex items-center justify-center flex-shrink-0 group-hover:bg-pink-200 transition-colors duration-300">
+                          <Target className="w-6 h-6 text-pink-600" />
+                        </div>
+                        <div className="flex-1 pt-2">
+                          <h3 className="text-lg font-bold text-gray-900 mb-1">How does the stoplight status system work?</h3>
+                        </div>
+                      </div>
+                    </AccordionTrigger>
+                    <AccordionContent className="text-gray-600 leading-relaxed pt-4 pl-16">
+                      Each job gets a colored indicator: Green means everything's on track, Yellow means
+                      it needs attention (like a follow-up), and Red means the position is closed or rejected.
+                      It's a quick visual way to see where every application stands.
+                    </AccordionContent>
+                  </div>
+                </AccordionItem>
+              </Accordion>
+            </motion.div>
+
+            {/* Question 6 */}
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ delay: 0.25 }}
+              className="group"
+            >
+              <Accordion type="single" collapsible>
+                <AccordionItem value="item-6" className="border-0">
+                  <div className="bg-white rounded-2xl p-6 border border-gray-200 hover:border-purple-300 hover:shadow-xl transition-all duration-300 group-hover:-translate-y-1">
+                    <AccordionTrigger className="text-left font-semibold text-gray-900 hover:no-underline [&>svg]:hidden">
+                      <div className="flex items-start gap-4">
+                        <div className="w-12 h-12 bg-indigo-100 rounded-xl flex items-center justify-center flex-shrink-0 group-hover:bg-indigo-200 transition-colors duration-300">
+                          <DollarSign className="w-6 h-6 text-indigo-600" />
+                        </div>
+                        <div className="flex-1 pt-2">
+                          <h3 className="text-lg font-bold text-gray-900 mb-1">Do you offer refunds?</h3>
+                        </div>
+                      </div>
+                    </AccordionTrigger>
+                    <AccordionContent className="text-gray-600 leading-relaxed pt-4 pl-16">
+                      We offer a 14-day money-back guarantee. If you're not satisfied with Premium within
+                      the first 14 days, just contact us and we'll issue a full refund, no questions asked.
+                    </AccordionContent>
+                  </div>
+                </AccordionItem>
+              </Accordion>
+            </motion.div>
+
+            {/* Question 7 */}
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ delay: 0.3 }}
+              className="group"
+            >
+              <Accordion type="single" collapsible>
+                <AccordionItem value="item-7" className="border-0">
+                  <div className="bg-white rounded-2xl p-6 border border-gray-200 hover:border-purple-300 hover:shadow-xl transition-all duration-300 group-hover:-translate-y-1">
+                    <AccordionTrigger className="text-left font-semibold text-gray-900 hover:no-underline [&>svg]:hidden">
+                      <div className="flex items-start gap-4">
+                        <div className="w-12 h-12 bg-teal-100 rounded-xl flex items-center justify-center flex-shrink-0 group-hover:bg-teal-200 transition-colors duration-300">
+                          <Upload className="w-6 h-6 text-teal-600" />
+                        </div>
+                        <div className="flex-1 pt-2">
+                          <h3 className="text-lg font-bold text-gray-900 mb-1">Can I import my existing job applications?</h3>
+                        </div>
+                      </div>
+                    </AccordionTrigger>
+                    <AccordionContent className="text-gray-600 leading-relaxed pt-4 pl-16">
+                      Yes! You can manually add jobs one by one (takes about 30 seconds each), or if you're
+                      upgrading from another tracker, contact our support team and we'll help you import your data.
+                    </AccordionContent>
+                  </div>
+                </AccordionItem>
+              </Accordion>
+            </motion.div>
+
+            {/* Question 8 */}
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ delay: 0.35 }}
+              className="group"
+            >
+              <Accordion type="single" collapsible>
+                <AccordionItem value="item-8" className="border-0">
+                  <div className="bg-white rounded-2xl p-6 border border-gray-200 hover:border-purple-300 hover:shadow-xl transition-all duration-300 group-hover:-translate-y-1">
+                    <AccordionTrigger className="text-left font-semibold text-gray-900 hover:no-underline [&>svg]:hidden">
+                      <div className="flex items-start gap-4">
+                        <div className="w-12 h-12 bg-purple-100 rounded-xl flex items-center justify-center flex-shrink-0 group-hover:bg-purple-200 transition-colors duration-300">
+                          <Zap className="w-6 h-6 text-purple-600" />
+                        </div>
+                        <div className="flex-1 pt-2">
+                          <h3 className="text-lg font-bold text-gray-900 mb-1">What makes Career Forward different?</h3>
+                        </div>
+                      </div>
+                    </AccordionTrigger>
+                    <AccordionContent className="text-gray-600 leading-relaxed pt-4 pl-16">
+                      We focus on simplicity and affordability. At $4.99/mo, we're significantly cheaper than
+                      competitors (Huntr is $30/mo, Teal is $29/mo), and our clean interface won't overwhelm you
+                      with features you don't need. We built this for real people, not data scientists.
+                    </AccordionContent>
+                  </div>
+                </AccordionItem>
+              </Accordion>
+            </motion.div>
+
+            {/* Question 9 - Browser Extension */}
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ delay: 0.4 }}
+              className="group"
+            >
+              <Accordion type="single" collapsible>
+                <AccordionItem value="item-9" className="border-0">
+                  <div className="bg-white rounded-2xl p-6 border border-gray-200 hover:border-purple-300 hover:shadow-xl transition-all duration-300 group-hover:-translate-y-1">
+                    <AccordionTrigger className="text-left font-semibold text-gray-900 hover:no-underline [&>svg]:hidden">
+                      <div className="flex items-start gap-4">
+                        <div className="w-12 h-12 bg-blue-100 rounded-xl flex items-center justify-center flex-shrink-0 group-hover:bg-blue-200 transition-colors duration-300">
+                          <Chrome className="w-6 h-6 text-blue-600" />
+                        </div>
+                        <div className="flex-1 pt-2">
+                          <h3 className="text-lg font-bold text-gray-900 mb-1">How does the browser extension work?</h3>
+                        </div>
+                      </div>
+                    </AccordionTrigger>
+                    <AccordionContent className="text-gray-600 leading-relaxed pt-4 pl-16">
+                      Our browser extension lets you save jobs with one click while browsing any job board.
+                      It automatically captures the job title, company, salary, location, and more. Free users
+                      get 3 auto-captures per day, while Premium users get unlimited captures.
+                    </AccordionContent>
+                  </div>
+                </AccordionItem>
+              </Accordion>
+            </motion.div>
+          </div>
+
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            className="mt-16 text-center"
+          >
+            <div className="bg-white rounded-3xl p-8 max-w-2xl mx-auto border border-gray-200 shadow-lg">
+              <div className="w-16 h-16 bg-gradient-to-br from-purple-100 to-pink-100 rounded-2xl flex items-center justify-center mx-auto mb-4">
+                <HelpCircle className="w-8 h-8 text-purple-600" />
+              </div>
+              <h3 className="text-xl font-bold text-gray-900 mb-2">Still have questions?</h3>
+              <p className="text-gray-600 mb-6">
+                Can't find the answer you're looking for? Our support team is here to help.
+              </p>
+              <Link href="/contact">
+                <Button size="lg" className="bg-gray-900 hover:bg-gray-800 text-white rounded-full px-8 shadow-lg shadow-gray-900/10 hover:shadow-xl hover:shadow-gray-900/20 transition-all duration-300 hover:scale-105">
+                  Contact Support
+                </Button>
+              </Link>
+            </div>
+          </motion.div>
+        </div>
+      </section>
+
+      {/* CTA Section */}
+      <section className="relative py-32 bg-gradient-to-br from-purple-50 via-white to-pink-50">
         <div className="max-w-4xl mx-auto px-8 text-center">
           <motion.div
-            initial={{ opacity: 0, y: 50 }}
+            initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
-            transition={{ duration: 0.8 }}
           >
-            <div className="inline-block bg-[#7C5FF5]/20 border border-[#7C5FF5]/30 rounded-full px-4 py-2 mb-8">
-              <span className="text-sm font-medium text-[#7C5FF5]">03 - AI Career Coach</span>
-            </div>
-            <h2 className="text-7xl font-bold mb-8 leading-tight text-gray-900">
-              Your personal
-              <br />
-              <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#7C5FF5] to-[#A78BFA]">
-                AI career coach
-              </span>
+            <h2 className="text-4xl md:text-5xl font-bold mb-6 text-gray-900">
+              Ready to organize your job search?
             </h2>
-            <p className="text-2xl text-gray-600 mb-12 max-w-2xl mx-auto leading-relaxed">
-              Meet Compass, your 24/7 AI career assistant. Get instant answers, personalized advice, and expert guidance whenever you need it.
+            <p className="text-xl text-gray-600 mb-10 max-w-2xl mx-auto leading-relaxed">
+              Join job seekers who stay organized and land more interviews with Career Forward.
             </p>
-
-            <div className="grid md:grid-cols-3 gap-6 max-w-4xl mx-auto mb-12">
-              <motion.div
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ delay: 0.1 }}
-                className="bg-white/80 backdrop-blur-xl border border-[#7C5FF5]/20 rounded-2xl p-6"
-              >
-                <div className="text-3xl mb-3">📝</div>
-                <div className="text-gray-900 font-semibold mb-2">Resume Help</div>
-                <div className="text-gray-600 text-sm">Get instant feedback on your resume and suggestions to improve your score</div>
-              </motion.div>
-
-              <motion.div
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ delay: 0.2 }}
-                className="bg-white/80 backdrop-blur-xl border border-[#7C5FF5]/20 rounded-2xl p-6"
-              >
-                <div className="text-3xl mb-3">💼</div>
-                <div className="text-gray-900 font-semibold mb-2">Interview Prep</div>
-                <div className="text-gray-600 text-sm">Practice common questions and get personalized tips for your specific role</div>
-              </motion.div>
-
-              <motion.div
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ delay: 0.3 }}
-                className="bg-white/80 backdrop-blur-xl border border-[#7C5FF5]/20 rounded-2xl p-6"
-              >
-                <div className="text-3xl mb-3">🎯</div>
-                <div className="text-gray-900 font-semibold mb-2">Career Strategy</div>
-                <div className="text-gray-600 text-sm">Develop your job search plan and get guidance on your career path</div>
-              </motion.div>
-            </div>
-
-            <Button
-              size="lg"
-              asChild
-              className="bg-[#7C5FF5] hover:bg-[#6B4FE4] text-white border border-[#7C5FF5]/20 rounded-full px-12 h-14 text-base shadow-lg"
-            >
-              <Link href="/demo">See how it works</Link>
-            </Button>
-          </motion.div>
-        </div>
-      </section>
-
-      {/* Stats - Subtle inline section */}
-      <section className="relative py-20 overflow-hidden bg-white">
-        <div className="max-w-[1600px] mx-auto px-8">
-          <div className="bg-gradient-to-br from-[#F3E8FF] to-white backdrop-blur-xl border border-[#7C5FF5]/20 rounded-3xl p-12">
-            <div className="grid md:grid-cols-3 gap-12 text-center">
-              <motion.div
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ delay: 0.1 }}
-              >
-                <div className="text-5xl font-bold text-gray-900 mb-3">70%</div>
-                <div className="text-gray-600">Average Placement Rate</div>
-                <div className="text-gray-500 text-sm mt-2">Based on user outcomes</div>
-              </motion.div>
-
-              <motion.div
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ delay: 0.2 }}
-              >
-                <div className="text-5xl font-bold text-gray-900 mb-3">3 wks</div>
-                <div className="text-gray-600">Average Time to Hire</div>
-                <div className="text-gray-500 text-sm mt-2">From first application to offer</div>
-              </motion.div>
-
-              <motion.div
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ delay: 0.3 }}
-              >
-                <div className="text-5xl font-bold text-[#7C5FF5] mb-3">Free</div>
-                <div className="text-gray-600">For All Job Seekers</div>
-                <div className="text-gray-500 text-sm mt-2">No hidden fees, ever</div>
-              </motion.div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* Final CTA - Full bleed purple */}
-      <section className="relative py-40 bg-gradient-to-br from-[#7C5FF5] to-[#A78BFA] overflow-hidden">
-        <div className="absolute inset-0 bg-[radial-gradient(circle_at_70%_30%,rgba(255,255,255,0.1),transparent_50%)]" />
-        <div className="max-w-5xl mx-auto px-8 text-center relative z-10">
-          <motion.div
-            initial={{ opacity: 0, y: 30 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.8 }}
-          >
-            <div className="inline-flex items-center gap-3 bg-white/10 border border-white/20 rounded-full px-5 py-2.5 mb-8 backdrop-blur-xl">
-              <div className="w-2 h-2 bg-white rounded-full animate-pulse" />
-              <span className="text-sm font-medium text-white">Launching Q2 2027</span>
-            </div>
-
-            <h2 className="text-7xl font-bold text-white mb-8 leading-tight">
-              Ready to accelerate
-              <br />
-              your job search?
-            </h2>
-            <p className="text-2xl text-white/90 mb-6 max-w-2xl mx-auto leading-relaxed">
-              Join thousands on the waitlist for exclusive early access to Career Forward.
-            </p>
-            <p className="text-lg text-white/70 mb-12 max-w-xl mx-auto">
-              Be among the first to experience the complete platform when we launch. No payment required.
-            </p>
-
-            <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
+            <div className="flex flex-col sm:flex-row items-center justify-center gap-4 mb-8">
               <Button
                 size="lg"
                 asChild
-                className="bg-white hover:bg-white/90 text-[#7C5FF5] rounded-full px-16 h-16 text-lg font-semibold shadow-2xl hover:scale-105 transition-all"
+                className="bg-gray-900 hover:bg-gray-800 text-white rounded-full px-12 h-14 text-lg shadow-lg shadow-gray-900/10 hover:shadow-xl hover:shadow-gray-900/20 transition-all duration-300 hover:scale-105"
               >
-                <Link href="/waitlist">
-                  Join the Waitlist
-                  <ArrowRight className="ml-2 h-6 w-6" />
+                <Link href="/register/seeker">
+                  Start free today
+                  <ArrowRight className="ml-2 h-5 w-5" />
                 </Link>
               </Button>
-
-              <Button
-                size="lg"
-                variant="outline"
-                asChild
-                className="rounded-full px-12 h-16 text-lg border-2 border-white/30 text-white hover:bg-white/10 backdrop-blur-xl"
-              >
-                <Link href="/demo">Watch Demo</Link>
-              </Button>
+            </div>
+            <div className="flex items-center justify-center gap-6 text-sm text-gray-500">
+              <div className="flex items-center gap-2">
+                <Check className="w-4 h-4 text-purple-600" />
+                <span>No credit card required</span>
+              </div>
+              <div className="flex items-center gap-2">
+                <Check className="w-4 h-4 text-purple-600" />
+                <span>Free up to 25 jobs</span>
+              </div>
+              <div className="flex items-center gap-2">
+                <Check className="w-4 h-4 text-purple-600" />
+                <span>Cancel anytime</span>
+              </div>
             </div>
           </motion.div>
         </div>
       </section>
 
-      {/* Minimal Footer */}
-      <footer className="border-t border-[#7C5FF5]/10 py-12 bg-white">
-        <div className="max-w-[1600px] mx-auto px-8">
-          <div className="flex flex-col md:flex-row items-center justify-between gap-8">
-            <Image
-              src="/branding/3.png"
-              alt="Career Forward"
-              width={40}
-              height={40}
-              className="opacity-60"
-            />
-            <div className="flex items-center gap-8 text-sm text-gray-500">
-              <Link href="/privacy" className="hover:text-[#7C5FF5] transition-colors">
-                Privacy
-              </Link>
-              <Link href="/terms" className="hover:text-[#7C5FF5] transition-colors">
-                Terms
-              </Link>
-              <Link href="/faq" className="hover:text-[#7C5FF5] transition-colors">
-                FAQ
-              </Link>
+      {/* Footer */}
+      <footer className="bg-white border-t border-gray-200 py-12">
+        <div className="max-w-7xl mx-auto px-8">
+          <div className="grid md:grid-cols-4 gap-8 mb-8">
+            <div>
+              <Image
+                src="/branding/career-forward-full.png"
+                alt="Career Forward - Your Path to Employment"
+                width={160}
+                height={48}
+                className="mb-4"
+              />
+              <p className="text-sm text-gray-600">
+                Job tracking CRM for job seekers.
+              </p>
             </div>
+            <div>
+              <h4 className="font-semibold mb-4 text-gray-900">Product</h4>
+              <ul className="space-y-2 text-sm">
+                <li><Link href="#features" className="text-gray-600 hover:text-gray-900 transition-colors">Features</Link></li>
+                <li><Link href="#demo" className="text-gray-600 hover:text-gray-900 transition-colors">Demo</Link></li>
+                <li><Link href="/register/seeker" className="text-gray-600 hover:text-gray-900 transition-colors">Pricing</Link></li>
+              </ul>
+            </div>
+            <div>
+              <h4 className="font-semibold mb-4 text-gray-900">Company</h4>
+              <ul className="space-y-2 text-sm">
+                <li><Link href="/about" className="text-gray-600 hover:text-gray-900 transition-colors">About</Link></li>
+                <li><Link href="/contact" className="text-gray-600 hover:text-gray-900 transition-colors">Contact</Link></li>
+                <li><Link href="/success-stories" className="text-gray-600 hover:text-gray-900 transition-colors">Success Stories</Link></li>
+              </ul>
+            </div>
+            <div>
+              <h4 className="font-semibold mb-4 text-gray-900">Legal</h4>
+              <ul className="space-y-2 text-sm">
+                <li><Link href="/privacy" className="text-gray-600 hover:text-gray-900 transition-colors">Privacy</Link></li>
+                <li><Link href="/terms" className="text-gray-600 hover:text-gray-900 transition-colors">Terms</Link></li>
+              </ul>
+            </div>
+          </div>
+          <div className="border-t border-gray-200 pt-8 text-center text-sm text-gray-600">
+            <p>&copy; {new Date().getFullYear()} Career Forward. All rights reserved.</p>
           </div>
         </div>
       </footer>
