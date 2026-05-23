@@ -52,6 +52,41 @@ export default function WaitlistPage() {
   const [waitlistCount, setWaitlistCount] = useState<number>(SEED_SIGNUPS.length);
   const [displaySignups, setDisplaySignups] = useState<Array<{ name: string; region: string; timeAgo: string }>>([]);
 
+  // Check if user is already registered (from localStorage)
+  useEffect(() => {
+    try {
+      const savedData = localStorage.getItem("careerforward_waitlist");
+      if (savedData) {
+        const parsed = JSON.parse(savedData);
+        if (parsed.registered && parsed.email) {
+          // Check if registration was within last 30 days
+          const registeredDate = new Date(parsed.timestamp);
+          const daysSince = (Date.now() - registeredDate.getTime()) / (1000 * 60 * 60 * 24);
+
+          if (daysSince < 30) {
+            // User is already registered, populate form and show they're registered
+            setFormData({
+              firstName: parsed.firstName || "",
+              lastName: "",
+              email: parsed.email || "",
+              region: "",
+            });
+            console.log("User already registered (from localStorage):", parsed.email);
+          }
+        }
+      }
+    } catch (err) {
+      console.error("Error reading localStorage:", err);
+    }
+
+    // Dynamic visitor counter
+    const storedCount = localStorage.getItem("waitlist_visitor_count");
+    const initialCount = storedCount ? parseInt(storedCount, 10) : 11;
+    const newCount = initialCount + 1;
+    localStorage.setItem("waitlist_visitor_count", newCount.toString());
+    setWaitlistCount(newCount);
+  }, []);
+
   // Format time ago
   const formatTimeAgo = (daysAgo: number): string => {
     if (daysAgo === 0) return "today";
@@ -90,7 +125,6 @@ export default function WaitlistPage() {
         }
 
         setDisplaySignups(combined.slice(0, 5));
-        setWaitlistCount(Math.max(data.count || 0, SEED_SIGNUPS.length) + (data.count || 0));
       })
       .catch(() => {
         // On error, show seed data
@@ -131,12 +165,29 @@ export default function WaitlistPage() {
       const data = await response.json();
 
       if (data.success) {
+        // Save to localStorage as backup
+        try {
+          localStorage.setItem("careerforward_waitlist", JSON.stringify({
+            registered: true,
+            email: formData.email,
+            firstName: formData.firstName,
+            referralCode: data.referralCode,
+            referralLink: data.referralLink,
+            timestamp: new Date().toISOString(),
+          }));
+        } catch (storageError) {
+          console.error("Failed to save to localStorage:", storageError);
+        }
         setIsSuccess(true);
       } else {
-        setError(data.message || "Something went wrong. Please try again.");
+        // Show specific error message from API
+        const errorMessage = data.message || "Something went wrong. Please try again.";
+        setError(errorMessage);
+        console.error("Waitlist registration error:", data);
       }
-    } catch {
-      setError("Network error. Please check your connection and try again.");
+    } catch (networkError) {
+      console.error("Network error during waitlist registration:", networkError);
+      setError("Network error. Please check your connection and try again. If this persists, contact support@martinbuiltstrategies.com");
     } finally {
       setIsSubmitting(false);
     }
@@ -193,11 +244,12 @@ export default function WaitlistPage() {
         <div className="max-w-6xl mx-auto px-6 py-4 flex items-center justify-between">
           <Link href="/" className="flex items-center">
             <Image
-              src="/career-forward-logo.png"
+              src="/branding/logo-transparent.png"
               alt="Career Forward"
-              width={360}
-              height={80}
-              className="h-16 w-auto"
+              width={184}
+              height={92}
+              className="h-[46px] w-auto"
+              priority
             />
           </Link>
           <Link href="/">
@@ -226,7 +278,7 @@ export default function WaitlistPage() {
                     initial={{ opacity: 0, scale: 0.9 }}
                     animate={{ opacity: 1, scale: 1 }}
                     transition={{ delay: 0.1 }}
-                    className="inline-flex items-center gap-2 px-4 py-2 bg-[#F59E0B]/10 rounded-full text-[#F59E0B] text-sm font-medium mb-8"
+                    className="inline-flex items-center gap-2 px-4 py-2 bg-[#7C5FF5]/10 rounded-full text-[#7C5FF5] text-sm font-medium mb-8"
                   >
                     <Sparkles className="w-4 h-4" />
                     Launching Soon
@@ -241,7 +293,7 @@ export default function WaitlistPage() {
                   >
                     Land your dream job
                     <br />
-                    <span className="text-[#F59E0B]">faster.</span>
+                    <span className="text-[#7C5FF5]">faster.</span>
                   </motion.h1>
 
                   {/* Subheadline */}
@@ -272,7 +324,7 @@ export default function WaitlistPage() {
                           value={formData.firstName}
                           onChange={(e) => setFormData({ ...formData, firstName: e.target.value })}
                           placeholder="First name"
-                          className="h-12 rounded-xl border-gray-200 focus:border-[#0D9488] focus:ring-[#0D9488]/20"
+                          className="h-12 rounded-xl border-gray-200 focus:border-[#7C5FF5] focus:ring-[#7C5FF5]/20 text-gray-900 placeholder:text-gray-400"
                         />
                         <Input
                           type="text"
@@ -280,7 +332,7 @@ export default function WaitlistPage() {
                           value={formData.lastName}
                           onChange={(e) => setFormData({ ...formData, lastName: e.target.value })}
                           placeholder="Last name"
-                          className="h-12 rounded-xl border-gray-200 focus:border-[#0D9488] focus:ring-[#0D9488]/20"
+                          className="h-12 rounded-xl border-gray-200 focus:border-[#7C5FF5] focus:ring-[#7C5FF5]/20 text-gray-900 placeholder:text-gray-400"
                         />
                       </div>
                       <Input
@@ -289,17 +341,17 @@ export default function WaitlistPage() {
                         value={formData.email}
                         onChange={(e) => setFormData({ ...formData, email: e.target.value })}
                         placeholder="Enter your email"
-                        className="h-12 rounded-xl border-gray-200 focus:border-[#0D9488] focus:ring-[#0D9488]/20"
+                        className="h-12 rounded-xl border-gray-200 focus:border-[#7C5FF5] focus:ring-[#7C5FF5]/20 text-gray-900 placeholder:text-gray-400"
                       />
                       <select
                         required
                         value={formData.region}
                         onChange={(e) => setFormData({ ...formData, region: e.target.value })}
-                        className="w-full h-12 px-4 rounded-xl border border-gray-200 bg-white text-[#0F172A] focus:outline-none focus:ring-2 focus:ring-[#0D9488]/20 focus:border-[#0D9488]"
+                        className="w-full h-12 px-4 rounded-xl border border-gray-200 bg-white text-gray-900 focus:outline-none focus:ring-2 focus:ring-[#7C5FF5]/20 focus:border-[#7C5FF5] [&>option]:text-gray-900"
                       >
-                        <option value="">Select your region</option>
+                        <option value="" className="text-gray-400">Select your region</option>
                         {US_REGIONS.map((region) => (
-                          <option key={region.value} value={region.value}>
+                          <option key={region.value} value={region.value} className="text-gray-900">
                             {region.label}
                           </option>
                         ))}
@@ -319,7 +371,7 @@ export default function WaitlistPage() {
                       <Button
                         type="submit"
                         disabled={isSubmitting}
-                        className="w-full h-12 bg-[#F59E0B] hover:bg-[#D97706] text-white rounded-xl font-medium text-base btn-3d-amber"
+                        className="w-full h-12 bg-[#7C5FF5] hover:bg-[#6B4FE4] text-white rounded-xl font-medium text-base shadow-lg shadow-[#7C5FF5]/30"
                       >
                         {isSubmitting ? (
                           <>
@@ -349,7 +401,7 @@ export default function WaitlistPage() {
                           {displaySignups.slice(0, 3).map((signup, i) => (
                             <div
                               key={i}
-                              className="w-8 h-8 rounded-full bg-gradient-to-br from-[#0F172A] to-[#0D9488] border-2 border-white flex items-center justify-center text-white text-xs font-medium"
+                              className="w-8 h-8 rounded-full bg-gradient-to-br from-[#7C5FF5] to-[#A78BFA] border-2 border-white flex items-center justify-center text-white text-xs font-medium"
                             >
                               {signup.name.charAt(0).toUpperCase()}
                             </div>
@@ -395,7 +447,7 @@ export default function WaitlistPage() {
                     </p>
                     <p className="text-sm">
                       Questions? Email us at{" "}
-                      <a href="mailto:support@martinbuiltstrategies.com" className="text-[#0D9488] hover:underline">
+                      <a href="mailto:support@martinbuiltstrategies.com" className="text-[#7C5FF5] hover:underline">
                         support@martinbuiltstrategies.com
                       </a>
                     </p>
@@ -418,7 +470,7 @@ export default function WaitlistPage() {
                       <Button
                         onClick={handleCopyLink}
                         className={`h-12 px-4 rounded-xl transition-colors ${
-                          copied ? "bg-green-500 hover:bg-green-600" : "bg-[#F59E0B] hover:bg-[#D97706]"
+                          copied ? "bg-green-500 hover:bg-green-600" : "bg-[#7C5FF5] hover:bg-[#6B4FE4]"
                         }`}
                       >
                         {copied ? <Check className="w-5 h-5" /> : <Copy className="w-5 h-5" />}
@@ -526,8 +578,8 @@ export default function WaitlistPage() {
                     transition={{ delay: index * 0.1 }}
                     className="bg-white rounded-2xl p-6 border border-gray-100"
                   >
-                    <div className="w-10 h-10 rounded-xl bg-[#F59E0B]/10 flex items-center justify-center mb-4">
-                      <CheckCircle2 className="w-5 h-5 text-[#F59E0B]" />
+                    <div className="w-10 h-10 rounded-xl bg-[#7C5FF5]/10 flex items-center justify-center mb-4">
+                      <CheckCircle2 className="w-5 h-5 text-[#7C5FF5]" />
                     </div>
                     <p className="font-medium text-[#0F172A]">{benefit}</p>
                   </motion.div>
@@ -539,88 +591,144 @@ export default function WaitlistPage() {
 
         {/* Product Preview */}
         {!isSuccess && (
-          <section className="py-20 px-6">
-            <div className="max-w-5xl mx-auto">
+          <section className="py-20 px-6 bg-gradient-to-br from-[#F3E8FF] via-white to-[#E9D5FF]">
+            <div className="max-w-6xl mx-auto">
               <motion.div
                 initial={{ opacity: 0, y: 20 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
-                className="text-center mb-12"
+                className="text-center mb-16"
               >
-                <h2 className="text-3xl font-bold text-[#0F172A] mb-3">
-                  Your job search, simplified
+                <div className="inline-flex items-center gap-2 bg-[#7C5FF5]/10 rounded-full px-4 py-2 mb-6">
+                  <Sparkles className="w-4 h-4 text-[#7C5FF5]" />
+                  <span className="text-sm font-semibold text-[#7C5FF5]">Everything You Need in One Place</span>
+                </div>
+                <h2 className="text-4xl md:text-5xl font-bold text-[#0F172A] mb-4">
+                  Stop juggling spreadsheets.
+                  <br />
+                  <span className="text-[#7C5FF5]">Start landing offers.</span>
                 </h2>
-                <p className="text-gray-600">
-                  One dashboard to track every application
+                <p className="text-xl text-gray-600 max-w-2xl mx-auto">
+                  Career Forward brings everything together—resumes, applications, coaching, and insights—so you can focus on what matters: getting hired.
                 </p>
               </motion.div>
 
+              {/* Feature Grid */}
+              <div className="grid md:grid-cols-3 gap-6 mb-12">
+                <motion.div
+                  initial={{ opacity: 0, y: 20 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true }}
+                  transition={{ delay: 0.1 }}
+                  className="bg-white rounded-2xl p-6 shadow-lg border border-[#7C5FF5]/10"
+                >
+                  <div className="w-12 h-12 rounded-xl bg-gradient-to-br from-[#7C5FF5] to-[#A78BFA] flex items-center justify-center mb-4">
+                    <CheckCircle2 className="w-6 h-6 text-white" />
+                  </div>
+                  <h3 className="text-xl font-bold text-[#0F172A] mb-2">100-Point Resume Scoring</h3>
+                  <p className="text-gray-600">
+                    Get instant feedback on your resume with our AI-powered scoring system. Know exactly what to improve before you apply.
+                  </p>
+                </motion.div>
+
+                <motion.div
+                  initial={{ opacity: 0, y: 20 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true }}
+                  transition={{ delay: 0.2 }}
+                  className="bg-white rounded-2xl p-6 shadow-lg border border-[#7C5FF5]/10"
+                >
+                  <div className="w-12 h-12 rounded-xl bg-gradient-to-br from-[#7C5FF5] to-[#A78BFA] flex items-center justify-center mb-4">
+                    <Briefcase className="w-6 h-6 text-white" />
+                  </div>
+                  <h3 className="text-xl font-bold text-[#0F172A] mb-2">Smart Application Tracker</h3>
+                  <p className="text-gray-600">
+                    Never lose track of an application again. Stoplight status tracking (Green/Yellow/Red) keeps you organized and focused.
+                  </p>
+                </motion.div>
+
+                <motion.div
+                  initial={{ opacity: 0, y: 20 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true }}
+                  transition={{ delay: 0.3 }}
+                  className="bg-white rounded-2xl p-6 shadow-lg border border-[#7C5FF5]/10"
+                >
+                  <div className="w-12 h-12 rounded-xl bg-gradient-to-br from-[#7C5FF5] to-[#A78BFA] flex items-center justify-center mb-4">
+                    <Sparkles className="w-6 h-6 text-white" />
+                  </div>
+                  <h3 className="text-xl font-bold text-[#0F172A] mb-2">AI Career Coach</h3>
+                  <p className="text-gray-600">
+                    Get personalized career guidance 24/7. From resume tips to interview prep, Compass has your back at every step.
+                  </p>
+                </motion.div>
+              </div>
+
+              {/* Platform Preview */}
               <motion.div
                 initial={{ opacity: 0, y: 30 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
+                className="relative"
               >
-                <div className="bg-[#0F172A] rounded-2xl p-2 shadow-2xl">
-                  <div className="flex items-center gap-2 px-4 py-3">
-                    <div className="flex gap-1.5">
-                      <div className="w-3 h-3 rounded-full bg-red-500" />
-                      <div className="w-3 h-3 rounded-full bg-yellow-500" />
-                      <div className="w-3 h-3 rounded-full bg-green-500" />
+                <div className="bg-gradient-to-br from-[#7C5FF5] to-[#A78BFA] rounded-3xl p-1 shadow-2xl">
+                  <div className="bg-white rounded-[22px] p-2">
+                    <div className="bg-gradient-to-br from-[#0F172A] via-[#1F2937] to-[#0F172A] rounded-2xl overflow-hidden p-12">
+                      <div className="text-center space-y-8">
+                        {/* Browser Chrome */}
+                        <div className="flex items-center justify-center gap-2 mb-8">
+                          <div className="flex gap-1.5">
+                            <div className="w-3 h-3 rounded-full bg-red-500" />
+                            <div className="w-3 h-3 rounded-full bg-yellow-500" />
+                            <div className="w-3 h-3 rounded-full bg-green-500" />
+                          </div>
+                          <div className="flex-1 text-center max-w-xs mx-auto bg-[#374151] rounded-lg px-4 py-2">
+                            <span className="text-gray-400 text-sm font-medium">careerforward.io/dashboard</span>
+                          </div>
+                        </div>
+
+                        {/* Dashboard Preview Content */}
+                        <div className="grid grid-cols-3 gap-4 mb-8">
+                          <div className="bg-white/10 backdrop-blur-sm rounded-xl p-6 border border-white/20">
+                            <div className="text-3xl mb-3">📊</div>
+                            <div className="text-2xl font-bold text-white mb-1">47</div>
+                            <div className="text-sm text-white/70">Applications</div>
+                          </div>
+                          <div className="bg-white/10 backdrop-blur-sm rounded-xl p-6 border border-white/20">
+                            <div className="text-3xl mb-3">✅</div>
+                            <div className="text-2xl font-bold text-green-400 mb-1">12</div>
+                            <div className="text-sm text-white/70">Interviews</div>
+                          </div>
+                          <div className="bg-white/10 backdrop-blur-sm rounded-xl p-6 border border-white/20">
+                            <div className="text-3xl mb-3">⭐</div>
+                            <div className="text-2xl font-bold text-[#A78BFA] mb-1">89</div>
+                            <div className="text-sm text-white/70">Resume Score</div>
+                          </div>
+                        </div>
+
+                        {/* Feature Highlights */}
+                        <div className="space-y-3">
+                          <div className="bg-white/5 border border-white/10 rounded-lg p-4 flex items-center gap-3">
+                            <CheckCircle2 className="w-5 h-5 text-green-400 flex-shrink-0" />
+                            <span className="text-white text-left text-sm">ATS-optimized resume builder with real-time scoring</span>
+                          </div>
+                          <div className="bg-white/5 border border-white/10 rounded-lg p-4 flex items-center gap-3">
+                            <CheckCircle2 className="w-5 h-5 text-green-400 flex-shrink-0" />
+                            <span className="text-white text-left text-sm">AI career coach available 24/7 for guidance</span>
+                          </div>
+                          <div className="bg-white/5 border border-white/10 rounded-lg p-4 flex items-center gap-3">
+                            <CheckCircle2 className="w-5 h-5 text-green-400 flex-shrink-0" />
+                            <span className="text-white text-left text-sm">Track every application with stoplight status system</span>
+                          </div>
+                        </div>
+                      </div>
                     </div>
-                    <div className="flex-1 text-center">
-                      <span className="text-gray-400 text-sm">careerforward.io</span>
-                    </div>
-                  </div>
-                  <div className="rounded-xl overflow-hidden">
-                    <video
-                      autoPlay
-                      muted
-                      loop
-                      playsInline
-                      className="w-full"
-                    >
-                      <source src="/hero-b2c.mp4" type="video/mp4" />
-                    </video>
                   </div>
                 </div>
 
-                {/* Stats Below Video */}
-                <div className="flex justify-center gap-4 mt-6">
-                  <motion.div
-                    initial={{ opacity: 0, y: 20 }}
-                    whileInView={{ opacity: 1, y: 0 }}
-                    viewport={{ once: true }}
-                    transition={{ delay: 0.3 }}
-                    className="bg-white rounded-xl px-5 py-4 shadow-lg border border-gray-100"
-                  >
-                    <div className="flex items-center gap-3">
-                      <div className="w-10 h-10 rounded-lg bg-[#0D9488] flex items-center justify-center">
-                        <Briefcase className="w-5 h-5 text-white" />
-                      </div>
-                      <div>
-                        <p className="text-2xl font-bold text-[#0F172A]">2,847</p>
-                        <p className="text-xs text-gray-500">Jobs Tracked</p>
-                      </div>
-                    </div>
-                  </motion.div>
-
-                  <motion.div
-                    initial={{ opacity: 0, y: 20 }}
-                    whileInView={{ opacity: 1, y: 0 }}
-                    viewport={{ once: true }}
-                    transition={{ delay: 0.4 }}
-                    className="bg-white rounded-xl px-5 py-4 shadow-lg border border-gray-100"
-                  >
-                    <div className="flex items-center gap-3">
-                      <div className="w-10 h-10 rounded-lg bg-green-500 flex items-center justify-center">
-                        <CheckCircle2 className="w-5 h-5 text-white" />
-                      </div>
-                      <div>
-                        <p className="text-2xl font-bold text-[#0F172A]">94%</p>
-                        <p className="text-xs text-gray-500">Success Rate</p>
-                      </div>
-                    </div>
-                  </motion.div>
+                {/* Floating Elements */}
+                <div className="absolute -top-4 -right-4 bg-[#7C5FF5] text-white rounded-full px-4 py-2 text-sm font-semibold shadow-lg">
+                  Coming Q2 2027
                 </div>
               </motion.div>
             </div>
@@ -629,26 +737,65 @@ export default function WaitlistPage() {
 
         {/* Final CTA */}
         {!isSuccess && (
-          <section className="py-20 px-6 bg-[#020617]">
-            <div className="max-w-2xl mx-auto text-center">
+          <section className="py-20 px-6 bg-gradient-to-br from-[#0F172A] via-[#1F2937] to-[#0F172A] relative overflow-hidden">
+            {/* Background Effects */}
+            <div className="absolute inset-0 bg-[radial-gradient(circle_at_30%_50%,rgba(124,95,245,0.15),transparent_50%)]" />
+            <div className="absolute inset-0 bg-[radial-gradient(circle_at_70%_50%,rgba(167,139,250,0.15),transparent_50%)]" />
+
+            <div className="max-w-4xl mx-auto text-center relative z-10">
               <motion.div
                 initial={{ opacity: 0, y: 20 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
               >
-                <h2 className="text-3xl font-bold text-white mb-4">
-                  Ready to transform your job search?
+                <div className="inline-flex items-center gap-2 bg-white/10 backdrop-blur-sm rounded-full px-4 py-2 mb-8">
+                  <div className="w-2 h-2 bg-green-400 rounded-full animate-pulse" />
+                  <span className="text-sm font-semibold text-white">Launching Q2 2027</span>
+                </div>
+
+                <h2 className="text-4xl md:text-5xl font-bold text-white mb-6">
+                  Your dream job is waiting.
+                  <br />
+                  <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#7C5FF5] to-[#A78BFA]">
+                    Don't miss early access.
+                  </span>
                 </h2>
-                <p className="text-white/70 mb-8">
-                  Join the waitlist and be the first to know when we launch.
+
+                <p className="text-xl text-white/80 mb-10 max-w-2xl mx-auto">
+                  Join <strong className="text-white">{waitlistCount.toLocaleString()}+ founding members</strong> who are getting 2 months free premium, an exclusive badge, and first access to the platform that's changing how people find work.
                 </p>
+
+                {/* Benefits Bar */}
+                <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mb-10 max-w-3xl mx-auto">
+                  <div className="bg-white/5 backdrop-blur-sm border border-white/10 rounded-xl p-4">
+                    <div className="text-3xl mb-2">🎁</div>
+                    <div className="text-sm font-medium text-white">2 Months Free</div>
+                    <div className="text-xs text-white/60">Premium Access</div>
+                  </div>
+                  <div className="bg-white/5 backdrop-blur-sm border border-white/10 rounded-xl p-4">
+                    <div className="text-3xl mb-2">⭐</div>
+                    <div className="text-sm font-medium text-white">Founding Member Badge</div>
+                    <div className="text-xs text-white/60">Exclusive Recognition</div>
+                  </div>
+                  <div className="bg-white/5 backdrop-blur-sm border border-white/10 rounded-xl p-4">
+                    <div className="text-3xl mb-2">🚀</div>
+                    <div className="text-sm font-medium text-white">Early Access</div>
+                    <div className="text-xs text-white/60">Beta Testing Invite</div>
+                  </div>
+                </div>
+
                 <Button
                   onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
-                  className="bg-[#F59E0B] text-white hover:bg-[#D97706] h-12 px-8 rounded-xl font-medium btn-3d-amber"
+                  size="lg"
+                  className="bg-gradient-to-r from-[#7C5FF5] to-[#A78BFA] hover:from-[#6B4FE4] hover:to-[#9370ED] text-white h-14 px-10 rounded-full font-semibold text-lg shadow-2xl shadow-[#7C5FF5]/50 hover:scale-105 transition-all"
                 >
-                  Join the Waitlist
-                  <ArrowRight className="w-4 h-4 ml-2" />
+                  Secure Your Spot Now
+                  <ArrowRight className="w-5 h-5 ml-2" />
                 </Button>
+
+                <p className="text-sm text-white/50 mt-6">
+                  No credit card required • Launch: April-June 2027
+                </p>
               </motion.div>
             </div>
           </section>
@@ -660,11 +807,11 @@ export default function WaitlistPage() {
         <div className="max-w-6xl mx-auto flex flex-col items-center gap-4">
           <Link href="/">
             <Image
-              src="/career-forward-logo.png"
+              src="/branding/logo-transparent.png"
               alt="Career Forward"
-              width={600}
-              height={140}
-              className="h-28 w-auto opacity-70 hover:opacity-100 transition-opacity"
+              width={192}
+              height={96}
+              className="h-12 w-auto opacity-70 hover:opacity-100 transition-opacity"
             />
           </Link>
           <p className="text-gray-400 text-sm">
