@@ -15,45 +15,9 @@ const profileUpdateSchema = z.object({
   profileCompleted: z.boolean().optional(),
 });
 
-// Resume content schema (stored in Resume model)
-const resumeContentSchema = z.object({
-  summary: z.string().optional(),
-  experience: z.array(z.object({
-    id: z.string(),
-    company: z.string(),
-    title: z.string(),
-    location: z.string().optional(),
-    startDate: z.string().optional(),
-    endDate: z.string().optional(),
-    current: z.boolean().optional(),
-    description: z.string().optional(),
-    highlights: z.array(z.string()).optional(),
-  })).optional(),
-  education: z.array(z.object({
-    id: z.string(),
-    institution: z.string(),
-    degree: z.string().optional(),
-    field: z.string().optional(),
-    location: z.string().optional(),
-    startDate: z.string().optional(),
-    endDate: z.string().optional(),
-    gpa: z.string().optional(),
-  })).optional(),
-  skills: z.array(z.string()).optional(),
-  certifications: z.array(z.object({
-    id: z.string(),
-    name: z.string(),
-    issuer: z.string().optional(),
-    dateObtained: z.string().optional(),
-    expirationDate: z.string().optional(),
-  })).optional(),
-});
-
 // Combined schema for the full onboarding update
 const onboardingUpdateSchema = z.object({
   profile: profileUpdateSchema,
-  resumeContent: resumeContentSchema.optional(),
-  resumeName: z.string().optional(),
 });
 
 export async function GET() {
@@ -83,19 +47,12 @@ export async function GET() {
       where: { userId: session.userId },
     });
 
-    // Get latest resume separately
-    const latestResume = await prisma.resume.findFirst({
-      where: { userId: session.userId },
-      orderBy: { updatedAt: "desc" },
-    });
-
     return NextResponse.json({
       success: true,
       profile: profile ? {
         ...profile,
         email: user.email,
       } : null,
-      latestResume: latestResume || null,
     });
   } catch (error) {
     console.error("Get profile error:", error);
@@ -133,7 +90,7 @@ export async function PUT(request: NextRequest) {
       );
     }
 
-    const { profile: profileData, resumeContent, resumeName } = validationResult.data;
+    const { profile: profileData } = validationResult.data;
 
     currentStep = "finding existing profile";
     let profile = await prisma.profile.findUnique({
@@ -172,40 +129,9 @@ export async function PUT(request: NextRequest) {
       });
     }
 
-    let resume = null;
-    if (resumeContent) {
-      currentStep = "finding existing resume";
-      const existingResume = await prisma.resume.findFirst({
-        where: { userId: session.userId },
-        orderBy: { updatedAt: "desc" },
-      });
-
-      if (existingResume) {
-        currentStep = "updating resume";
-        resume = await prisma.resume.update({
-          where: { id: existingResume.id },
-          data: {
-            name: resumeName || "My Resume",
-            content: resumeContent,
-          },
-        });
-      } else {
-        currentStep = "creating resume";
-        resume = await prisma.resume.create({
-          data: {
-            userId: session.userId,
-            name: resumeName || "My Resume",
-            templateId: "default",
-            content: resumeContent,
-          },
-        });
-      }
-    }
-
     return NextResponse.json({
       success: true,
       profile,
-      resume,
     });
   } catch (error: unknown) {
     console.error(`Profile update error at step "${currentStep}":`, error);

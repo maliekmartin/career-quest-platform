@@ -23,14 +23,6 @@ export async function POST(request: NextRequest) {
       where: { id: session.userId },
       include: {
         profile: true,
-        scores: {
-          orderBy: { calculatedAt: "desc" },
-          take: 1,
-        },
-        resumes: {
-          orderBy: { updatedAt: "desc" },
-          take: 1,
-        },
       },
     });
 
@@ -94,46 +86,13 @@ export async function POST(request: NextRequest) {
     }
 
     // Build context about the user
-    const latestScore = user.scores[0];
-    const latestResume = user.resumes[0];
-    const recommendations = latestScore?.recommendations as Array<{
-      title: string;
-      description: string;
-      priority: string;
-      potentialGain: number;
-    }> || [];
-
     const userContext = `
 ## User Profile
 - Name: ${user.profile?.firstName || "Unknown"} ${user.profile?.lastName || ""}
 - Industry: ${user.profile?.currentIndustry || "Not specified"}
 - Years of Experience: ${user.profile?.yearsInIndustry || "Not specified"}
 - Career Goal: ${user.profile?.careerGoal || "Not specified"}
-
-## Current Scores
-${latestScore ? `
-- Total Score: ${latestScore.totalScore}/100
-- Resume Quality Score: ${latestScore.resumeQualityTotal}/30
-  - Formatting & Structure: ${latestScore.formattingStructure}/10.5
-  - Spelling & Grammar: ${latestScore.spellingGrammar}/7.5
-  - Length & Brevity: ${latestScore.lengthBrevity}/6
-  - Relevance & Clarity: ${latestScore.relevanceClarity}/6
-- Job Seeker Score: ${latestScore.jobSeekerTotal}/70
-  - Education: ${latestScore.educationScore}/15
-  - Job Tenure: ${latestScore.tenureScore}/20
-  - Employment Gaps: ${latestScore.gapsScore}/15
-  - Market Match: ${latestScore.marketMatchScore}/20
-- Market Demand: ${latestScore.marketDemandLevel || "Unknown"}
-` : "No scores calculated yet."}
-
-## Active Recommendations
-${recommendations.length > 0
-  ? recommendations.map((r, i) => `${i + 1}. [${r.priority.toUpperCase()}] ${r.title}: ${r.description} (+${r.potentialGain} pts)`).join("\n")
-  : "No recommendations available."
-}
-
-## Resume Summary
-${latestResume?.content ? "Resume data available in system." : "No resume uploaded yet."}
+- Subscription: ${user.subscriptionTier === "PREMIUM" && user.subscriptionStatus === "active" ? "Premium" : "Free"}
 `;
 
     // Build conversation messages
@@ -181,11 +140,13 @@ How to communicate:
 - Keep responses focused - 2-3 short paragraphs unless they ask for more detail
 
 Topics you help with:
-- Understanding and improving their Career Forward scores
-- Resume improvements and job search strategies
+- Job search strategy and organization with the Job Tracker
+- Application tracking and follow-up timing
+- Resume writing tips and best practices
 - Interview prep and salary negotiation
 - Career transitions and goal setting
-- Implementing the specific recommendations from their score analysis`,
+- Networking and job search techniques
+- Managing the emotional side of job searching`,
         messages,
       }),
     });

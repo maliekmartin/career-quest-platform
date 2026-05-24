@@ -31,12 +31,54 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 import { useTheme } from "@/lib/theme-context";
-import type {
-  ParsedResume,
-  WorkExperience,
-  Education,
-  Certification,
-} from "@/lib/services/resume-parser";
+
+// Type definitions (resume parser was removed - these are stubs for now)
+interface WorkExperience {
+  id: string;
+  company: string;
+  title: string;
+  location?: string;
+  startDate?: string;
+  endDate?: string;
+  current?: boolean;
+  description?: string;
+  highlights?: string[];
+}
+
+interface Education {
+  id: string;
+  institution: string;
+  degree?: string;
+  field?: string;
+  location?: string;
+  startDate?: string;
+  endDate?: string;
+  gpa?: string;
+}
+
+interface Certification {
+  id: string;
+  name: string;
+  issuer?: string;
+  dateObtained?: string;
+  expirationDate?: string;
+}
+
+interface ParsedResume {
+  personalInfo: {
+    firstName: string;
+    lastName: string;
+    email: string;
+    phone: string;
+    location: string;
+    linkedIn: string;
+  };
+  summary: string;
+  experience: WorkExperience[];
+  education: Education[];
+  skills: string[];
+  certifications: Certification[];
+}
 
 type OnboardingStep =
   | "welcome"
