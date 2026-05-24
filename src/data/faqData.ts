@@ -187,7 +187,7 @@ export const faqData: FAQCategory[] = [
       {
         id: "ai-coach-overview",
         question: "What is the AI coach and how does it help?",
-        answer: "Your AI coach is an intelligent, always-available career advisor tailored to help you succeed at every stage of your job search. The AI coach can review your resume and provide improvement suggestions, help you practice answering interview questions, give feedback on your cover letters, suggest relevant skills to develop, recommend jobs based on your profile, answer career-related questions, and provide encouragement and guidance. Unlike a human coach with limited availability, your AI coach is here 24/7.",
+        answer: "Your AI coach is an intelligent, always-available career advisor that has full context about your career journey. The AI coach has access to your imported resume, resume scores, job tracker dashboard, application history, and career goals—allowing it to provide personalized, accurate guidance tailored specifically to you. The AI coach can review your resume and provide improvement suggestions, help you practice answering interview questions, give feedback on your cover letters, suggest relevant skills to develop, recommend jobs based on your profile and application history, answer career-related questions with context about your specific situation, and provide encouragement and strategic guidance. Unlike a human coach with limited availability, your AI coach is here 24/7 and always has your complete career picture in mind.",
         tags: ["ai-coach", "features"]
       },
       {
@@ -291,6 +291,12 @@ export const faqData: FAQCategory[] = [
         question: "Can Career Forward help me follow up with hiring managers? (Premium)",
         answer: "Yes! Premium users get access to AI-generated hiring manager email automation. When you save hiring manager contact information for a job application, you can use dropdown actions to generate professional follow-up emails or thank-you notes after interviews. The AI creates personalized, context-aware messages based on your application details and interview stage. You can review and edit these emails before sending to ensure they match your voice and add personal touches. This premium feature helps you maintain professional communication with hiring managers without the stress of crafting perfect messages from scratch.",
         tags: ["premium", "hiring-manager", "follow-up", "ai-coach", "email"]
+      },
+      {
+        id: "ai-cover-letter-generation-premium",
+        question: "Can I generate cover letters automatically? (Premium)",
+        answer: "Yes! Premium users can generate professional, job-matched cover letters using AI. Simply import your resume and paste the job description, and our AI will create a tailored cover letter that highlights your relevant experience and aligns with the role requirements. You'll be prompted to fill in any missing information (like specific examples or details not in your resume), then you can review and edit the draft to add your personal touch. Export your finished cover letter as a PDF or Word document ready to submit with your application. This feature saves hours of writing time while ensuring every cover letter is customized for each position.",
+        tags: ["premium", "cover-letter", "ai-coach", "export", "job-match"]
       },
       {
         id: "skill-gap-analysis",

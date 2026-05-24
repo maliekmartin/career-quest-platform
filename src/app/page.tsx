@@ -449,6 +449,10 @@ export default function LandingPage() {
                     </li>
                     <li className="flex items-start gap-3">
                       <Check className="w-5 h-5 text-white mt-0.5 flex-shrink-0" />
+                      <span className="text-white">AI cover letter generation (Word/PDF export)</span>
+                    </li>
+                    <li className="flex items-start gap-3">
+                      <Check className="w-5 h-5 text-white mt-0.5 flex-shrink-0" />
                       <span className="text-white">Smart duplicate detection</span>
                     </li>
                     <li className="flex items-start gap-3">
