@@ -19,6 +19,8 @@ import {
   Download,
   Calendar,
   MapPin,
+  DollarSign,
+  Briefcase,
 } from "lucide-react";
 
 interface WaitlistEntry {
@@ -44,29 +46,73 @@ interface WaitlistData {
   };
 }
 
+interface PlatformStats {
+  users: {
+    total: number;
+    today: number;
+    thisWeek: number;
+    thisMonth: number;
+    byRole: Record<string, number>;
+  };
+  jobApplications: {
+    total: number;
+    thisWeek: number;
+    byStatus: Record<string, number>;
+  };
+  contacts: {
+    total: number;
+    unresponded: number;
+    thisWeek: number;
+  };
+  pricingLeads: {
+    total: number;
+    thisWeek: number;
+  };
+  successStories: {
+    total: number;
+  };
+  waitlist: {
+    total: number;
+  };
+}
+
 export default function CFAdminDashboard() {
   const [waitlistData, setWaitlistData] = useState<WaitlistData | null>(null);
+  const [platformStats, setPlatformStats] = useState<PlatformStats | null>(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
 
   useEffect(() => {
-    fetchWaitlistData();
+    fetchAllData();
   }, []);
 
-  const fetchWaitlistData = async () => {
+  const fetchAllData = async () => {
     try {
       setLoading(true);
-      const response = await fetch("/api/cf-admin/waitlist");
-      const result = await response.json();
+      const [waitlistRes, statsRes] = await Promise.all([
+        fetch("/api/cf-admin/waitlist"),
+        fetch("/api/cf-admin/stats"),
+      ]);
 
-      if (result.success) {
-        setWaitlistData(result.data);
-      } else {
-        setError(result.error || "Failed to load data");
+      const [waitlistResult, statsResult] = await Promise.all([
+        waitlistRes.json(),
+        statsRes.json(),
+      ]);
+
+      if (waitlistResult.success) {
+        setWaitlistData(waitlistResult.data);
+      }
+
+      if (statsResult.success) {
+        setPlatformStats(statsResult.data);
+      }
+
+      if (!waitlistResult.success && !statsResult.success) {
+        setError("Failed to load dashboard data");
       }
     } catch (err) {
-      console.error("Error fetching waitlist data:", err);
-      setError("Failed to load waitlist data");
+      console.error("Error fetching dashboard data:", err);
+      setError("Failed to load dashboard data");
     } finally {
       setLoading(false);
     }
@@ -201,7 +247,79 @@ export default function CFAdminDashboard() {
               </div>
             </div>
 
-            {/* Stats Grid */}
+            {/* Platform Stats Grid */}
+            {platformStats && (
+              <div className="mb-8">
+                <h3 className="text-xl font-bold text-gray-900 mb-4">Platform Overview</h3>
+                <div className="grid md:grid-cols-4 gap-6 mb-8">
+                  <motion.div
+                    initial={{ opacity: 0, y: 20 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    className="bg-gradient-to-br from-blue-600 to-blue-400 rounded-2xl p-6 shadow-xl text-white"
+                  >
+                    <div className="flex items-center justify-between mb-4">
+                      <div className="w-12 h-12 bg-white/20 backdrop-blur-sm rounded-xl flex items-center justify-center">
+                        <Users className="w-6 h-6 text-white" />
+                      </div>
+                    </div>
+                    <p className="text-sm text-white/80 mb-1">Registered Users</p>
+                    <p className="text-3xl font-bold">{platformStats.users.total.toLocaleString()}</p>
+                    <p className="text-xs text-white/70 mt-2">+{platformStats.users.thisWeek} this week</p>
+                  </motion.div>
+
+                  <motion.div
+                    initial={{ opacity: 0, y: 20 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    transition={{ delay: 0.1 }}
+                    className="bg-gradient-to-br from-emerald-600 to-emerald-400 rounded-2xl p-6 shadow-xl text-white"
+                  >
+                    <div className="flex items-center justify-between mb-4">
+                      <div className="w-12 h-12 bg-white/20 backdrop-blur-sm rounded-xl flex items-center justify-center">
+                        <Briefcase className="w-6 h-6 text-white" />
+                      </div>
+                    </div>
+                    <p className="text-sm text-white/80 mb-1">Job Applications</p>
+                    <p className="text-3xl font-bold">{platformStats.jobApplications.total.toLocaleString()}</p>
+                    <p className="text-xs text-white/70 mt-2">+{platformStats.jobApplications.thisWeek} this week</p>
+                  </motion.div>
+
+                  <motion.div
+                    initial={{ opacity: 0, y: 20 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    transition={{ delay: 0.2 }}
+                    className="bg-gradient-to-br from-amber-600 to-amber-400 rounded-2xl p-6 shadow-xl text-white"
+                  >
+                    <div className="flex items-center justify-between mb-4">
+                      <div className="w-12 h-12 bg-white/20 backdrop-blur-sm rounded-xl flex items-center justify-center">
+                        <Mail className="w-6 h-6 text-white" />
+                      </div>
+                    </div>
+                    <p className="text-sm text-white/80 mb-1">Contact Messages</p>
+                    <p className="text-3xl font-bold">{platformStats.contacts.total.toLocaleString()}</p>
+                    <p className="text-xs text-white/70 mt-2">{platformStats.contacts.unresponded} pending</p>
+                  </motion.div>
+
+                  <motion.div
+                    initial={{ opacity: 0, y: 20 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    transition={{ delay: 0.3 }}
+                    className="bg-gradient-to-br from-rose-600 to-rose-400 rounded-2xl p-6 shadow-xl text-white"
+                  >
+                    <div className="flex items-center justify-between mb-4">
+                      <div className="w-12 h-12 bg-white/20 backdrop-blur-sm rounded-xl flex items-center justify-center">
+                        <DollarSign className="w-6 h-6 text-white" />
+                      </div>
+                    </div>
+                    <p className="text-sm text-white/80 mb-1">Pricing Leads</p>
+                    <p className="text-3xl font-bold">{platformStats.pricingLeads.total.toLocaleString()}</p>
+                    <p className="text-xs text-white/70 mt-2">+{platformStats.pricingLeads.thisWeek} this week</p>
+                  </motion.div>
+                </div>
+              </div>
+            )}
+
+            {/* Waitlist Stats Grid */}
+            <h3 className="text-xl font-bold text-gray-900 mb-4">Waitlist Details</h3>
             <div className="grid md:grid-cols-4 gap-6 mb-8">
               <motion.div
                 initial={{ opacity: 0, y: 20 }}
