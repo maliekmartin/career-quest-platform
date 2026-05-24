@@ -46,7 +46,7 @@ export function HeaderNav() {
                 alt="Career Forward"
                 width={240}
                 height={72}
-                className="h-48 w-auto"
+                className="h-56 w-auto"
                 priority
               />
             </Link>
