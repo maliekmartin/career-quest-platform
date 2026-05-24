@@ -351,10 +351,10 @@ export default function PrivacyPage() {
               FAQ
             </Link>
             <Link
-              href="/signin"
-              className="px-4 py-2 bg-[#0D9488] text-white text-sm font-medium rounded-lg hover:bg-[#237070] transition-colors"
+              href="/waitlist"
+              className="px-4 py-2 bg-gray-900 text-white text-sm font-medium rounded-lg hover:bg-gray-800 transition-colors"
             >
-              Sign In
+              Join Waitlist
             </Link>
           </div>
         </div>

@@ -20,9 +20,9 @@ export function HeaderNav() {
   }, []);
 
   const navLinks = [
-    { href: "#how-it-works", label: "How It Works" },
-    { href: "#features", label: "Features" },
-    { href: "#pricing", label: "Pricing" },
+    { href: "/about", label: "About" },
+    { href: "/careers", label: "Careers" },
+    { href: "/contact", label: "Contact" },
   ];
 
   return (
@@ -44,9 +44,10 @@ export function HeaderNav() {
               <Image
                 src="/branding/logo-full.png"
                 alt="Career Forward"
-                width={180}
-                height={50}
-                className="h-10 w-auto"
+                width={200}
+                height={60}
+                className="h-12 w-auto"
+                priority
               />
             </Link>
 

@@ -539,11 +539,11 @@ export default function WaitlistPage() {
                 viewport={{ once: true }}
                 className="text-center mb-12"
               >
-                <h2 className="text-3xl font-bold text-gray-900 mb-3">
-                  Your job search, simplified
+                <h2 className="text-4xl md:text-5xl font-bold text-gray-900 mb-4 tracking-tight">
+                  Your job search, <span className="text-purple-600">simplified</span>
                 </h2>
-                <p className="text-gray-600">
-                  One dashboard to track every application
+                <p className="text-lg text-gray-600 max-w-2xl mx-auto">
+                  One powerful dashboard to track every application, organize your pipeline, and land offers faster
                 </p>
               </motion.div>
 
@@ -654,9 +654,9 @@ export default function WaitlistPage() {
             <Image
               src="/branding/logo-full.png"
               alt="Career Forward"
-              width={180}
-              height={50}
-              className="h-12 w-auto"
+              width={200}
+              height={60}
+              className="h-14 w-auto"
               priority
             />
           </Link>
