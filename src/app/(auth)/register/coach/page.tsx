@@ -37,7 +37,7 @@ export default function CoachRegisterPage() {
           <div className="text-center mb-8">
             <Link href="/" className="inline-block mb-8">
               <Image
-                src="/branding/career-forward-full.png"
+                src="/branding/logo-full.png"
                 alt="Career Forward - Your Path to Employment"
                 width={220}
                 height={55}

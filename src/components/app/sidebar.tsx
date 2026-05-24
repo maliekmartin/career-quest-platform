@@ -89,7 +89,7 @@ export function Sidebar() {
           aria-label="Career Forward - Go to dashboard"
         >
           <Image
-            src="/branding/career-forward-full.png"
+            src="/branding/logo-full.png"
             alt="Career Forward - Your Path to Employment"
             width={180}
             height={45}

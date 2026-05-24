@@ -40,7 +40,7 @@ export function InteractiveDashboardDemo() {
           {/* Logo */}
           <div className="p-5 border-b border-gray-100">
             <Image
-              src="/branding/logo.svg"
+              src="/branding/logo-full.png"
               alt="Career Forward"
               width={140}
               height={35}

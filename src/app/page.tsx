@@ -21,7 +21,7 @@ export default function LandingPage() {
         <div className="max-w-7xl mx-auto flex h-20 items-center justify-between px-8">
           <Link href="/" className="flex items-center">
             <Image
-              src="/branding/career-forward-full.png"
+              src="/branding/logo-full.png"
               alt="Career Forward - Your Path to Employment"
               width={200}
               height={60}
@@ -1255,7 +1255,7 @@ export default function LandingPage() {
           <div className="grid md:grid-cols-4 gap-8 mb-8">
             <div>
               <Image
-                src="/branding/career-forward-full.png"
+                src="/branding/logo-full.png"
                 alt="Career Forward - Your Path to Employment"
                 width={160}
                 height={48}

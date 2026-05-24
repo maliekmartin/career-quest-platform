@@ -101,7 +101,7 @@ export default function FAQPage() {
         <div className="max-w-7xl mx-auto flex h-16 items-center justify-between px-6">
           <Link href="/">
             <Image
-              src="/branding/logo.svg"
+              src="/branding/logo-full.png"
               alt="Career Forward"
               width={180}
               height={45}

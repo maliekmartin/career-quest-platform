@@ -44,10 +44,10 @@ export function HeaderNav() {
             {/* Logo */}
             <Link href="/" className="flex items-center">
               <Image
-                src="/branding/logo-transparent.png"
+                src="/branding/logo-full.png"
                 alt="Career Forward"
-                width={184}
-                height={92}
+                width={180}
+                height={50}
                 className="h-[46px] w-auto"
               />
             </Link>

@@ -20,14 +20,14 @@ export const metadata: Metadata = {
   manifest: "/manifest.json",
   icons: {
     icon: [
-      { url: "/branding/logo-transparent.png", sizes: "any" },
-      { url: "/branding/logo-transparent.png", sizes: "32x32", type: "image/png" },
-      { url: "/branding/logo-transparent.png", sizes: "16x16", type: "image/png" },
+      { url: "/branding/logo-icon.png", sizes: "any" },
+      { url: "/branding/logo-icon.png", sizes: "32x32", type: "image/png" },
+      { url: "/branding/logo-icon.png", sizes: "16x16", type: "image/png" },
     ],
     apple: [
-      { url: "/branding/logo-transparent.png", sizes: "180x180", type: "image/png" },
+      { url: "/branding/logo-icon.png", sizes: "180x180", type: "image/png" },
     ],
-    shortcut: "/branding/logo-transparent.png",
+    shortcut: "/branding/logo-icon.png",
   },
   appleWebApp: {
     capable: true,
