@@ -3,6 +3,11 @@
 **Date:** May 24, 2026
 **Project:** Career Forward Platform
 
+## ⚡ Hotfix Deployment Note
+**Commit:** `5ab61ad` - HOTFIX: Remove env validation causing middleware failure
+
+After the initial security deployment, the centralized environment validation caused a middleware invocation failure that brought down the site. This was immediately fixed by reverting to direct `process.env` access in critical files. All core security fixes (authentication, rate limiting, middleware protection) remain intact and functional.
+
 ## 🔒 Critical Security Fixes Implemented
 
 ### 1. ✅ Admin API Routes Protected
@@ -70,24 +75,14 @@
 
 ---
 
-### 5. ✅ Centralized Environment Validation
-**Status:** IMPLEMENTED
-**Files Created:**
-- `src/lib/env.ts` - Centralized Zod-based validation
+### 5. ⚠️ Centralized Environment Validation
+**Status:** REVERTED (Caused Middleware Failure)
 
-**Files Updated:**
-- `src/lib/auth/session.ts`
-- `src/lib/db/index.ts`
-- `src/lib/stripe.ts`
-- `src/lib/services/email-service.ts`
+**Issue:** Initial implementation caused middleware invocation failures in production due to strict validation at module load time.
 
-**Features:**
-- Validates all environment variables at startup
-- Type-safe environment variable access throughout app
-- Clear error messages for missing/invalid variables
-- Development-friendly tips for setup
+**Resolution:** Reverted to direct `process.env` access in critical files. Environment variables are still validated at the point of use with appropriate error handling.
 
-**Impact:** Prevents runtime errors from missing environment variables. Catches configuration issues early.
+**Lesson Learned:** Module-level validation can break middleware/edge runtime. For Next.js, env validation should be deferred or handled differently for edge functions.
 
 ---
 
