@@ -1413,6 +1413,7 @@ export default function LandingPage() {
                   width={240}
                   height={72}
                   className="h-56 w-auto"
+                  priority
                 />
               </Link>
               <p className="text-sm text-gray-500 leading-relaxed mb-4">
