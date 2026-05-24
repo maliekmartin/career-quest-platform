@@ -219,7 +219,7 @@ export default function CFAdminDashboard() {
             <h3 className="text-lg font-bold text-red-900 mb-2">Error Loading Data</h3>
             <p className="text-red-700">{error}</p>
             <button
-              onClick={fetchWaitlistData}
+              onClick={fetchAllData}
               className="mt-4 px-6 py-2 bg-red-600 text-white rounded-lg hover:bg-red-700 transition-colors"
             >
               Retry
