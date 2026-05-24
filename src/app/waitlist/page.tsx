@@ -662,7 +662,7 @@ export default function WaitlistPage() {
               alt="Career Forward"
               width={240}
               height={72}
-              className="h-16 w-auto"
+              className="h-24 w-auto"
               priority
             />
           </Link>

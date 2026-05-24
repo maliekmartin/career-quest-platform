@@ -287,6 +287,12 @@ export const faqData: FAQCategory[] = [
         tags: ["cover-letter", "ai-coach", "writing"]
       },
       {
+        id: "hiring-manager-emails-premium",
+        question: "Can Career Forward help me follow up with hiring managers? (Premium)",
+        answer: "Yes! Premium users get access to AI-generated hiring manager email automation. When you save hiring manager contact information for a job application, you can use dropdown actions to generate professional follow-up emails or thank-you notes after interviews. The AI creates personalized, context-aware messages based on your application details and interview stage. You can review and edit these emails before sending to ensure they match your voice and add personal touches. This premium feature helps you maintain professional communication with hiring managers without the stress of crafting perfect messages from scratch.",
+        tags: ["premium", "hiring-manager", "follow-up", "ai-coach", "email"]
+      },
+      {
         id: "skill-gap-analysis",
         question: "Can Career Forward help me identify skill gaps for my target jobs?",
         answer: "Yes! Our career assessment tools help you identify both your current strengths and areas for development. When you view jobs on our board, we show you which skills you already have and which skills the employer is seeking that you might want to develop. Your AI coach can recommend training resources, certifications, or experiences to help you build those missing skills and become a stronger candidate.",

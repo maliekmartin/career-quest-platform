@@ -445,6 +445,10 @@ export default function LandingPage() {
                     </li>
                     <li className="flex items-start gap-3">
                       <Check className="w-5 h-5 text-white mt-0.5 flex-shrink-0" />
+                      <span className="text-white">AI-generated hiring manager emails</span>
+                    </li>
+                    <li className="flex items-start gap-3">
+                      <Check className="w-5 h-5 text-white mt-0.5 flex-shrink-0" />
                       <span className="text-white">Smart duplicate detection</span>
                     </li>
                     <li className="flex items-start gap-3">
@@ -1372,7 +1376,7 @@ export default function LandingPage() {
                   alt="Career Forward"
                   width={240}
                   height={72}
-                  className="h-16 w-auto"
+                  className="h-24 w-auto"
                 />
               </Link>
               <p className="text-sm text-gray-500 leading-relaxed">
