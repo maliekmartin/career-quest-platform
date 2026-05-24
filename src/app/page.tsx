@@ -204,6 +204,165 @@ export default function LandingPage() {
         </div>
       </div>
 
+      {/* Browser Extension Showcase */}
+      <section className="relative py-32 bg-white">
+        <div className="max-w-7xl mx-auto px-8">
+          <div className="grid lg:grid-cols-2 gap-16 items-center">
+            {/* Left Column - Extension Visual */}
+            <motion.div
+              initial={{ opacity: 0, x: -20 }}
+              whileInView={{ opacity: 1, x: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.6 }}
+            >
+              <div className="relative">
+                {/* Badge */}
+                <div className="inline-flex items-center gap-2 bg-blue-100/60 border border-blue-200/60 rounded-full px-5 py-2.5 mb-6">
+                  <Chrome className="w-4 h-4 text-blue-600" />
+                  <span className="text-sm font-semibold text-blue-900">Browser Extension</span>
+                </div>
+
+                <h2 className="text-4xl md:text-5xl font-bold mb-6 text-gray-900">
+                  Save jobs with one click
+                </h2>
+                <p className="text-xl text-gray-600 mb-8 leading-relaxed">
+                  Browse any job board and capture opportunities instantly. The extension syncs directly with your dashboard, keeping everything organized in one place.
+                </p>
+
+                {/* Extension Preview Card */}
+                <div className="bg-gradient-to-br from-gray-50 to-white rounded-2xl p-6 border border-gray-200 shadow-lg">
+                  <div className="flex items-center gap-3 mb-4">
+                    <div className="w-12 h-12 bg-blue-100 rounded-xl flex items-center justify-center">
+                      <Chrome className="w-6 h-6 text-blue-600" />
+                    </div>
+                    <div>
+                      <div className="font-semibold text-gray-900">Career Forward</div>
+                      <div className="text-xs text-gray-600">Chrome Extension</div>
+                    </div>
+                  </div>
+
+                  <div className="space-y-3 mb-4">
+                    <div className="bg-white rounded-lg p-3 border border-gray-200">
+                      <div className="text-xs text-gray-500 mb-1">Job detected on this page</div>
+                      <div className="font-semibold text-gray-900 text-sm">Senior Product Manager</div>
+                      <div className="text-xs text-gray-600">TechCorp • Seattle, WA</div>
+                    </div>
+                  </div>
+
+                  <button className="w-full bg-blue-600 hover:bg-blue-700 text-white rounded-full py-3 px-6 font-semibold transition-all duration-300 hover:scale-105 shadow-md shadow-blue-600/20">
+                    Save to Job Tracker
+                  </button>
+
+                  <div className="mt-3 text-center text-xs text-gray-500">
+                    ⚡ Syncs instantly with your dashboard
+                  </div>
+                </div>
+              </div>
+            </motion.div>
+
+            {/* Right Column - Free vs Premium Comparison */}
+            <motion.div
+              initial={{ opacity: 0, x: 20 }}
+              whileInView={{ opacity: 1, x: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.6, delay: 0.2 }}
+            >
+              <div className="space-y-6">
+                <div>
+                  <h3 className="text-2xl font-bold text-gray-900 mb-2">Works with every job board</h3>
+                  <p className="text-gray-600">LinkedIn, Indeed, Glassdoor, ZipRecruiter, and more.</p>
+                </div>
+
+                {/* Free Tier */}
+                <div className="bg-gradient-to-br from-gray-50 to-white rounded-2xl p-6 border-2 border-gray-200">
+                  <div className="flex items-center justify-between mb-4">
+                    <div>
+                      <div className="text-sm font-semibold text-gray-500 uppercase tracking-wide">Free</div>
+                      <div className="text-2xl font-bold text-gray-900">3 captures per day</div>
+                    </div>
+                    <div className="px-3 py-1 bg-gray-100 rounded-full text-xs font-semibold text-gray-700">
+                      Basic
+                    </div>
+                  </div>
+                  <ul className="space-y-3">
+                    <li className="flex items-start gap-3">
+                      <Check className="w-5 h-5 text-gray-600 mt-0.5 flex-shrink-0" />
+                      <span className="text-gray-700">One-click job capture</span>
+                    </li>
+                    <li className="flex items-start gap-3">
+                      <Check className="w-5 h-5 text-gray-600 mt-0.5 flex-shrink-0" />
+                      <span className="text-gray-700">Auto-fill job details</span>
+                    </li>
+                    <li className="flex items-start gap-3">
+                      <Check className="w-5 h-5 text-gray-600 mt-0.5 flex-shrink-0" />
+                      <span className="text-gray-700">Instant dashboard sync</span>
+                    </li>
+                    <li className="flex items-start gap-3">
+                      <div className="w-5 h-5 flex items-center justify-center mt-0.5">
+                        <div className="w-3 h-0.5 bg-gray-300"></div>
+                      </div>
+                      <span className="text-gray-400 line-through">Priority support</span>
+                    </li>
+                  </ul>
+                </div>
+
+                {/* Premium Tier */}
+                <div className="bg-gradient-to-br from-purple-600 to-purple-700 rounded-2xl p-6 border-2 border-purple-600 shadow-xl shadow-purple-600/20 relative">
+                  <div className="absolute -top-3 -right-3">
+                    <div className="bg-amber-400 text-gray-900 px-3 py-1 rounded-full text-xs font-bold shadow-md">
+                      Premium
+                    </div>
+                  </div>
+                  <div className="flex items-center justify-between mb-4">
+                    <div>
+                      <div className="text-sm font-semibold text-purple-200 uppercase tracking-wide">Premium</div>
+                      <div className="text-2xl font-bold text-white">Unlimited captures</div>
+                    </div>
+                    <div className="px-3 py-1 bg-white/20 rounded-full text-xs font-semibold text-white">
+                      $4.99/mo
+                    </div>
+                  </div>
+                  <ul className="space-y-3">
+                    <li className="flex items-start gap-3">
+                      <Check className="w-5 h-5 text-white mt-0.5 flex-shrink-0" />
+                      <span className="text-white font-medium">Everything in Free, plus:</span>
+                    </li>
+                    <li className="flex items-start gap-3">
+                      <Check className="w-5 h-5 text-white mt-0.5 flex-shrink-0" />
+                      <span className="text-white">Unlimited job captures</span>
+                    </li>
+                    <li className="flex items-start gap-3">
+                      <Check className="w-5 h-5 text-white mt-0.5 flex-shrink-0" />
+                      <span className="text-white">Smart duplicate detection</span>
+                    </li>
+                    <li className="flex items-start gap-3">
+                      <Check className="w-5 h-5 text-white mt-0.5 flex-shrink-0" />
+                      <span className="text-white">Bulk import from any source</span>
+                    </li>
+                    <li className="flex items-start gap-3">
+                      <Check className="w-5 h-5 text-white mt-0.5 flex-shrink-0" />
+                      <span className="text-white">Priority support</span>
+                    </li>
+                  </ul>
+                  <Button
+                    asChild
+                    className="w-full mt-6 bg-white hover:bg-gray-50 text-purple-600 rounded-full h-12 font-semibold shadow-lg shadow-white/20 hover:shadow-xl hover:shadow-white/30 transition-all duration-300 hover:scale-105"
+                  >
+                    <Link href="/register/seeker">Upgrade to Premium</Link>
+                  </Button>
+                </div>
+
+                <div className="text-center pt-4">
+                  <p className="text-sm text-gray-500">
+                    🔗 Extension pairs perfectly with your job tracker dashboard
+                  </p>
+                </div>
+              </div>
+            </motion.div>
+          </div>
+        </div>
+      </section>
+
       {/* How It Works Section */}
       <section className="relative py-32 bg-gradient-to-b from-white to-purple-50/30">
         <div className="max-w-7xl mx-auto px-8">
