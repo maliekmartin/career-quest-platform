@@ -332,8 +332,9 @@ export default function PrivacyPage() {
             <Image
               src="/branding/logo-full.png"
               alt="Career Forward"
-              width={180}
-              height={45}
+              width={240}
+              height={72}
+              className="h-16 w-auto"
               priority
             />
           </Link>

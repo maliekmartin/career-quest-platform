@@ -103,8 +103,9 @@ export default function FAQPage() {
             <Image
               src="/branding/logo-full.png"
               alt="Career Forward"
-              width={180}
-              height={45}
+              width={240}
+              height={72}
+              className="h-16 w-auto"
               priority
             />
           </Link>
@@ -176,7 +177,7 @@ export default function FAQPage() {
                 setSelectedCategory(null);
               }}
               placeholder="Search for answers..."
-              className="w-full pl-12 pr-12 py-4 bg-white border border-gray-200 rounded-2xl text-[#0F172A] placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-purple-600/20 focus:border-purple-600 shadow-lg shadow-gray-200/50 transition-all"
+              className="w-full pl-12 pr-12 py-4 bg-white border border-gray-200 rounded-2xl text-gray-900 placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-purple-600/20 focus:border-purple-600 shadow-lg shadow-gray-200/50 transition-all"
             />
             {searchQuery && (
               <button

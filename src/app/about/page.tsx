@@ -304,9 +304,9 @@ export default function AboutPage() {
               <Image
                 src="/branding/logo-full.png"
                 alt="Career Forward"
-                width={210}
-                height={60}
-                className="mb-4"
+                width={240}
+                height={72}
+                className="h-16 w-auto mb-4"
               />
               <p className="text-purple-600 font-semibold text-lg mb-3">
                 Your Path to Employment
