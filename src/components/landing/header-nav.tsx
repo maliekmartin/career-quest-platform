@@ -31,7 +31,7 @@ export function HeaderNav() {
         initial={{ y: -100 }}
         animate={{ y: 0 }}
         transition={{ duration: 0.5 }}
-        className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
+        className={`fixed top-0 left-0 right-0 z-30 transition-all duration-300 ${
           isScrolled
             ? "bg-white/80 backdrop-blur-md border-b border-gray-100"
             : "bg-transparent"
@@ -105,7 +105,7 @@ export function HeaderNav() {
             initial={{ opacity: 0, height: 0 }}
             animate={{ opacity: 1, height: "auto" }}
             exit={{ opacity: 0, height: 0 }}
-            className="fixed top-[calc(100%)] left-0 right-0 z-40 lg:hidden bg-white/95 backdrop-blur-md border-b border-gray-100"
+            className="fixed top-[calc(100%)] left-0 right-0 z-20 lg:hidden bg-white/95 backdrop-blur-md border-b border-gray-100"
           >
             <nav className="max-w-7xl mx-auto px-6 py-6">
               <div className="flex flex-col gap-1">
