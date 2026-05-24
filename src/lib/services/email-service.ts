@@ -10,7 +10,7 @@ function getResend(): Resend {
   return resend;
 }
 
-const FROM_EMAIL = process.env.EMAIL_FROM || "Career Forward <noreply@careerforward.com>";
+const FROM_EMAIL = process.env.EMAIL_FROM || "Career Forward <noreply@martinbuiltstrategies.com>";
 const APP_URL = process.env.NEXT_PUBLIC_APP_URL || "http://localhost:3000";
 
 interface SendEmailResult {
