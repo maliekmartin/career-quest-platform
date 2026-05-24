@@ -334,7 +334,7 @@ export default function PrivacyPage() {
               alt="Career Forward"
               width={240}
               height={72}
-              className="h-20 w-auto"
+              className="h-48 w-auto"
               priority
             />
           </Link>
