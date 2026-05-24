@@ -54,6 +54,12 @@ export default function WaitlistPage() {
   const [waitlistCount, setWaitlistCount] = useState<number>(SEED_SIGNUPS.length);
   const [displaySignups, setDisplaySignups] = useState<Array<{ name: string; region: string; timeAgo: string }>>([]);
 
+  // Force light mode on this public page
+  useEffect(() => {
+    document.documentElement.classList.remove("dark");
+    document.documentElement.classList.add("light");
+  }, []);
+
   // Dynamic visitor counter
   useEffect(() => {
     const storedCount = localStorage.getItem("waitlist_visitor_count");
