@@ -265,7 +265,7 @@ export default function WaitlistPage() {
                           value={formData.firstName}
                           onChange={(e) => setFormData({ ...formData, firstName: e.target.value })}
                           placeholder="First name"
-                          className="h-12 rounded-xl border-gray-200 focus:border-purple-600 focus:ring-purple-600/20"
+                          className="h-12 rounded-xl border-gray-200 focus:border-purple-600 focus:ring-purple-600/20 bg-white text-gray-900 placeholder:text-gray-500"
                         />
                         <Input
                           type="text"
@@ -273,7 +273,7 @@ export default function WaitlistPage() {
                           value={formData.lastName}
                           onChange={(e) => setFormData({ ...formData, lastName: e.target.value })}
                           placeholder="Last name"
-                          className="h-12 rounded-xl border-gray-200 focus:border-purple-600 focus:ring-purple-600/20"
+                          className="h-12 rounded-xl border-gray-200 focus:border-purple-600 focus:ring-purple-600/20 bg-white text-gray-900 placeholder:text-gray-500"
                         />
                       </div>
                       <Input
@@ -282,7 +282,7 @@ export default function WaitlistPage() {
                         value={formData.email}
                         onChange={(e) => setFormData({ ...formData, email: e.target.value })}
                         placeholder="Enter your email"
-                        className="h-12 rounded-xl border-gray-200 focus:border-purple-600 focus:ring-purple-600/20"
+                        className="h-12 rounded-xl border-gray-200 focus:border-purple-600 focus:ring-purple-600/20 bg-white text-gray-900 placeholder:text-gray-500"
                       />
                       {/* International Checkbox */}
                       <label className="flex items-center gap-3 cursor-pointer group">
