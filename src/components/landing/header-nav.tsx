@@ -23,6 +23,7 @@ export function HeaderNav() {
     { href: "/#features", label: "Features" },
     { href: "/#pricing", label: "Pricing" },
     { href: "/faq", label: "FAQ" },
+    { href: "/waitlist", label: "Waitlist" },
   ];
 
   return (
