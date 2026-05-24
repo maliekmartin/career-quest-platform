@@ -4,7 +4,6 @@ import { PrismaPg } from "@prisma/adapter-pg";
 import { neonConfig } from "@neondatabase/serverless";
 import { Pool } from "pg";
 import ws from "ws";
-import { env } from "@/lib/env";
 
 // Configure WebSocket for Node.js runtime (required for Vercel serverless functions)
 neonConfig.webSocketConstructor = ws;
@@ -21,8 +20,12 @@ function isNeonDatabase(url: string): boolean {
 // Lazy initialization function for Prisma client
 function getPrismaClient(): PrismaClient {
   if (!globalForPrisma.prisma) {
-    const dbUrl = env.DATABASE_URL;
-    const logConfig = env.NODE_ENV === "development"
+    if (!process.env.DATABASE_URL) {
+      throw new Error("DATABASE_URL environment variable is not set");
+    }
+
+    const dbUrl = process.env.DATABASE_URL;
+    const logConfig = process.env.NODE_ENV === "development"
       ? ["query", "error", "warn"]
       : ["error"];
 

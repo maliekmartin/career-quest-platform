@@ -1,18 +1,17 @@
 import { Resend } from "resend";
-import { env } from "@/lib/env";
 
 // Lazy initialization to avoid issues at import time
 let resend: Resend | null = null;
 
 function getResend(): Resend {
   if (!resend) {
-    resend = new Resend(env.RESEND_API_KEY);
+    resend = new Resend(process.env.RESEND_API_KEY);
   }
   return resend;
 }
 
-const FROM_EMAIL = env.EMAIL_FROM || "Career Forward <noreply@martinbuiltstrategies.com>";
-const APP_URL = env.NEXT_PUBLIC_APP_URL;
+const FROM_EMAIL = process.env.EMAIL_FROM || "Career Forward <noreply@martinbuiltstrategies.com>";
+const APP_URL = process.env.NEXT_PUBLIC_APP_URL || "http://localhost:3000";
 
 interface SendEmailResult {
   success: boolean;
