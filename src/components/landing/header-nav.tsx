@@ -20,9 +20,9 @@ export function HeaderNav() {
   }, []);
 
   const navLinks = [
-    { href: "/about", label: "About" },
-    { href: "/careers", label: "Careers" },
-    { href: "/contact", label: "Contact" },
+    { href: "/#features", label: "Features" },
+    { href: "/#pricing", label: "Pricing" },
+    { href: "/faq", label: "FAQ" },
   ];
 
   return (

@@ -1213,8 +1213,8 @@ export default function LandingPage() {
                   <div className="bg-white rounded-2xl p-6 border border-gray-200 hover:border-purple-300 hover:shadow-xl transition-all duration-300 group-hover:-translate-y-1">
                     <AccordionTrigger className="text-left font-semibold text-gray-900 hover:no-underline [&>svg]:hidden">
                       <div className="flex items-start gap-4">
-                        <div className="w-12 h-12 bg-teal-100 rounded-xl flex items-center justify-center flex-shrink-0 group-hover:bg-teal-200 transition-colors duration-300">
-                          <Upload className="w-6 h-6 text-teal-600" />
+                        <div className="w-12 h-12 bg-purple-100 rounded-xl flex items-center justify-center flex-shrink-0 group-hover:bg-purple-200 transition-colors duration-300">
+                          <Upload className="w-6 h-6 text-purple-600" />
                         </div>
                         <div className="flex-1 pt-2">
                           <h3 className="text-lg font-bold text-gray-900 mb-1">Can I import my existing job applications?</h3>
