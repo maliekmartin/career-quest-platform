@@ -38,7 +38,7 @@ export function HeaderNav() {
         }`}
       >
         <div className="max-w-7xl mx-auto px-6 lg:px-8">
-          <div className="flex items-center justify-between h-auto py-4">
+          <div className="flex items-center justify-between py-3">
             {/* Logo - Left */}
             <Link href="/" className="flex items-center z-10">
               <Image
