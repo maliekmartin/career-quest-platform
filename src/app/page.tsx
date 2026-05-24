@@ -34,8 +34,8 @@ export default function LandingPage() {
             <Link href="#features" className="text-sm font-medium text-gray-600 hover:text-gray-900 transition-colors">
               Features
             </Link>
-            <Link href="#demo" className="text-sm font-medium text-gray-600 hover:text-gray-900 transition-colors">
-              See it in action
+            <Link href="#pricing" className="text-sm font-medium text-gray-600 hover:text-gray-900 transition-colors">
+              Pricing
             </Link>
             <Link href="/about" className="text-sm font-medium text-gray-600 hover:text-gray-900 transition-colors">
               About
@@ -66,17 +66,19 @@ export default function LandingPage() {
         </div>
       </nav>
 
-      {/* Hero Section */}
+      {/* Hero Section - Dual Column */}
       <section className="relative pt-40 pb-24 px-8 overflow-hidden">
         {/* Subtle gradient background */}
         <div className="absolute inset-0 bg-gradient-to-b from-purple-50/30 via-white to-white" />
 
         <div className="relative z-10 max-w-7xl mx-auto">
-          <div className="text-center max-w-4xl mx-auto mb-20">
+          <div className="grid lg:grid-cols-2 gap-12 items-center">
+            {/* Left Column - Hero Text & CTA */}
             <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
+              initial={{ opacity: 0, x: -20 }}
+              animate={{ opacity: 1, x: 0 }}
               transition={{ duration: 0.6 }}
+              className="lg:pr-8"
             >
               {/* Badge */}
               <div className="inline-flex items-center gap-2 bg-purple-100/60 border border-purple-200/60 rounded-full px-5 py-2.5 mb-8 backdrop-blur-sm">
@@ -91,12 +93,12 @@ export default function LandingPage() {
               </h1>
 
               {/* Supporting copy */}
-              <p className="text-xl md:text-2xl text-gray-600 mb-12 leading-relaxed max-w-3xl mx-auto">
+              <p className="text-xl md:text-2xl text-gray-600 mb-12 leading-relaxed">
                 Stop losing track of applications. See exactly where every opportunity stands with our simple, visual tracker.
               </p>
 
               {/* CTAs */}
-              <div className="flex flex-col sm:flex-row items-center justify-center gap-4 mb-12">
+              <div className="flex flex-col sm:flex-row items-start gap-4 mb-12">
                 <Button
                   size="lg"
                   asChild
@@ -113,14 +115,14 @@ export default function LandingPage() {
                   variant="outline"
                   className="bg-white hover:bg-gray-50 border-2 border-gray-200 hover:border-gray-300 text-gray-700 hover:text-gray-900 rounded-full px-12 h-14 text-lg transition-all duration-300"
                 >
-                  <Link href="#demo">
-                    See how it works
+                  <Link href="#features">
+                    See features
                   </Link>
                 </Button>
               </div>
 
               {/* Trust signals */}
-              <div className="flex items-center justify-center gap-8 text-sm text-gray-500">
+              <div className="flex flex-col sm:flex-row items-start sm:items-center gap-4 sm:gap-8 text-sm text-gray-500">
                 <div className="flex items-center gap-2">
                   <Check className="w-4 h-4 text-purple-600" />
                   <span>Free up to 25 jobs</span>
@@ -135,18 +137,18 @@ export default function LandingPage() {
                 </div>
               </div>
             </motion.div>
-          </div>
 
-          {/* Interactive Demo */}
-          <motion.div
-            initial={{ opacity: 0, y: 40 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, delay: 0.3 }}
-            id="demo"
-            className="scroll-mt-24"
-          >
-            <JobTrackerDemo />
-          </motion.div>
+            {/* Right Column - Interactive Demo */}
+            <motion.div
+              initial={{ opacity: 0, x: 20 }}
+              animate={{ opacity: 1, x: 0 }}
+              transition={{ duration: 0.8, delay: 0.2 }}
+              id="demo"
+              className="scroll-mt-24"
+            >
+              <JobTrackerDemo />
+            </motion.div>
+          </div>
         </div>
       </section>
 
@@ -472,7 +474,7 @@ export default function LandingPage() {
       </section>
 
       {/* Pricing Comparison */}
-      <section className="relative py-32 bg-gradient-to-br from-purple-50/50 to-pink-50/50">
+      <section id="pricing" className="relative py-32 bg-gradient-to-br from-purple-50/50 to-pink-50/50 scroll-mt-24">
         <div className="max-w-5xl mx-auto px-8">
           <div className="text-center mb-16">
             <motion.div
