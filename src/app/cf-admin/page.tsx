@@ -2,6 +2,7 @@
 
 import { motion } from "framer-motion";
 import Link from "next/link";
+import { useEffect, useState } from "react";
 import {
   Users,
   UserCheck,
@@ -15,17 +16,115 @@ import {
   TrendingUp,
   Clock,
   AlertCircle,
+  Download,
+  Calendar,
+  MapPin,
 } from "lucide-react";
 
+interface WaitlistEntry {
+  id: string;
+  email: string;
+  firstName: string;
+  lastName: string;
+  region: string;
+  referralCode: string;
+  referredBy: string | null;
+  status: string;
+  createdAt: string;
+}
+
+interface WaitlistData {
+  entries: WaitlistEntry[];
+  stats: {
+    total: number;
+    today: number;
+    last7Days: number;
+    referrals: number;
+    byStatus: Record<string, number>;
+  };
+}
+
 export default function CFAdminDashboard() {
-  // Mock stats - replace with actual data from your backend
-  const stats = {
-    totalUsers: 1247,
-    waitlistUsers: 423,
-    activeCoaches: 15,
-    totalJobs: 8932,
-    newSignupsToday: 34,
-    activeApplications: 567,
+  const [waitlistData, setWaitlistData] = useState<WaitlistData | null>(null);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState<string | null>(null);
+
+  useEffect(() => {
+    fetchWaitlistData();
+  }, []);
+
+  const fetchWaitlistData = async () => {
+    try {
+      setLoading(true);
+      const response = await fetch("/api/cf-admin/waitlist");
+      const result = await response.json();
+
+      if (result.success) {
+        setWaitlistData(result.data);
+      } else {
+        setError(result.error || "Failed to load data");
+      }
+    } catch (err) {
+      console.error("Error fetching waitlist data:", err);
+      setError("Failed to load waitlist data");
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  const exportToCSV = () => {
+    if (!waitlistData) return;
+
+    const headers = ["First Name", "Last Name", "Email", "Region", "Referral Code", "Referred By", "Status", "Created At"];
+    const rows = waitlistData.entries.map((entry) => [
+      entry.firstName,
+      entry.lastName,
+      entry.email,
+      entry.region,
+      entry.referralCode,
+      entry.referredBy || "Direct",
+      entry.status,
+      new Date(entry.createdAt).toLocaleString(),
+    ]);
+
+    const csvContent = [
+      headers.join(","),
+      ...rows.map((row) => row.map((cell) => `"${cell}"`).join(",")),
+    ].join("\n");
+
+    const blob = new Blob([csvContent], { type: "text/csv" });
+    const url = window.URL.createObjectURL(blob);
+    const link = document.createElement("a");
+    link.href = url;
+    link.download = `waitlist-export-${new Date().toISOString().split("T")[0]}.csv`;
+    link.click();
+  };
+
+  const formatRegion = (region: string) => {
+    const regionMap: Record<string, string> = {
+      northeast: "Northeast",
+      southeast: "Southeast",
+      midwest: "Midwest",
+      southwest: "Southwest",
+      northwest: "Northwest",
+      south: "South",
+      mountain: "Mountain",
+      pacific: "Pacific",
+    };
+    return regionMap[region] || region;
+  };
+
+  const getStatusColor = (status: string) => {
+    switch (status) {
+      case "PENDING":
+        return "bg-amber-100 text-amber-700";
+      case "APPROVED":
+        return "bg-green-100 text-green-700";
+      case "CONTACTED":
+        return "bg-blue-100 text-blue-700";
+      default:
+        return "bg-gray-100 text-gray-700";
+    }
   };
 
   return (
@@ -54,219 +153,209 @@ export default function CFAdminDashboard() {
       </header>
 
       <main className="max-w-7xl mx-auto px-6 py-8">
-        {/* Stats Overview */}
-        <div className="mb-8">
-          <h2 className="text-3xl font-bold text-gray-900 mb-2">Dashboard Overview</h2>
-          <p className="text-gray-600">Welcome back! Here's what's happening today.</p>
-        </div>
+        {/* Loading State */}
+        {loading && (
+          <div className="flex items-center justify-center py-20">
+            <div className="text-center">
+              <div className="w-16 h-16 border-4 border-purple-600 border-t-transparent rounded-full animate-spin mx-auto mb-4" />
+              <p className="text-gray-600">Loading waitlist data...</p>
+            </div>
+          </div>
+        )}
 
-        {/* Stats Grid */}
-        <div className="grid md:grid-cols-3 lg:grid-cols-4 gap-6 mb-8">
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            className="bg-white rounded-2xl p-6 shadow-lg border border-gray-100 hover:shadow-xl transition-all"
-          >
-            <div className="flex items-center justify-between mb-4">
-              <div className="w-12 h-12 bg-blue-100 rounded-xl flex items-center justify-center">
-                <Users className="w-6 h-6 text-blue-600" />
-              </div>
-              <TrendingUp className="w-5 h-5 text-green-500" />
-            </div>
-            <p className="text-sm text-gray-600 mb-1">Total Users</p>
-            <p className="text-3xl font-bold text-gray-900">{stats.totalUsers.toLocaleString()}</p>
-          </motion.div>
-
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.1 }}
-            className="bg-white rounded-2xl p-6 shadow-lg border border-gray-100 hover:shadow-xl transition-all"
-          >
-            <div className="flex items-center justify-between mb-4">
-              <div className="w-12 h-12 bg-purple-100 rounded-xl flex items-center justify-center">
-                <Mail className="w-6 h-6 text-purple-600" />
-              </div>
-              <Clock className="w-5 h-5 text-amber-500" />
-            </div>
-            <p className="text-sm text-gray-600 mb-1">Waitlist Users</p>
-            <p className="text-3xl font-bold text-gray-900">{stats.waitlistUsers.toLocaleString()}</p>
-          </motion.div>
-
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.2 }}
-            className="bg-white rounded-2xl p-6 shadow-lg border border-gray-100 hover:shadow-xl transition-all"
-          >
-            <div className="flex items-center justify-between mb-4">
-              <div className="w-12 h-12 bg-emerald-100 rounded-xl flex items-center justify-center">
-                <UserCheck className="w-6 h-6 text-emerald-600" />
-              </div>
-              <Activity className="w-5 h-5 text-emerald-500" />
-            </div>
-            <p className="text-sm text-gray-600 mb-1">Active Coaches</p>
-            <p className="text-3xl font-bold text-gray-900">{stats.activeCoaches}</p>
-          </motion.div>
-
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.3 }}
-            className="bg-white rounded-2xl p-6 shadow-lg border border-gray-100 hover:shadow-xl transition-all"
-          >
-            <div className="flex items-center justify-between mb-4">
-              <div className="w-12 h-12 bg-rose-100 rounded-xl flex items-center justify-center">
-                <AlertCircle className="w-6 h-6 text-rose-600" />
-              </div>
-              <TrendingUp className="w-5 h-5 text-green-500" />
-            </div>
-            <p className="text-sm text-gray-600 mb-1">New Signups Today</p>
-            <p className="text-3xl font-bold text-gray-900">{stats.newSignupsToday}</p>
-          </motion.div>
-        </div>
-
-        {/* Admin Sections */}
-        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
-          {/* Waitlist Management */}
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.4 }}
-            className="bg-gradient-to-br from-purple-600 to-purple-400 rounded-2xl p-8 shadow-xl hover:shadow-2xl transition-all cursor-pointer group"
-          >
-            <div className="w-14 h-14 bg-white/20 backdrop-blur-sm rounded-xl flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
-              <Mail className="w-7 h-7 text-white" />
-            </div>
-            <h3 className="text-2xl font-bold text-white mb-2">Waitlist Management</h3>
-            <p className="text-white/90 mb-6">
-              View, export, and manage {stats.waitlistUsers} waitlist signups
-            </p>
-            <div className="flex items-center gap-2 text-white font-semibold">
-              <span>Manage Waitlist</span>
-              <TrendingUp className="w-5 h-5" />
-            </div>
-          </motion.div>
-
-          {/* User Management */}
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.5 }}
-            className="bg-white rounded-2xl p-8 shadow-lg border border-gray-100 hover:shadow-xl transition-all cursor-pointer group"
-          >
-            <div className="w-14 h-14 bg-blue-100 rounded-xl flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
-              <Users className="w-7 h-7 text-blue-600" />
-            </div>
-            <h3 className="text-2xl font-bold text-gray-900 mb-2">User Management</h3>
-            <p className="text-gray-600 mb-6">
-              Manage job seekers, coaches, and admin accounts
-            </p>
-            <div className="flex items-center gap-2 text-blue-600 font-semibold">
-              <span>View Users</span>
-              <TrendingUp className="w-5 h-5" />
-            </div>
-          </motion.div>
-
-          {/* Content Management */}
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.6 }}
-            className="bg-white rounded-2xl p-8 shadow-lg border border-gray-100 hover:shadow-xl transition-all cursor-pointer group"
-          >
-            <div className="w-14 h-14 bg-emerald-100 rounded-xl flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
-              <FileText className="w-7 h-7 text-emerald-600" />
-            </div>
-            <h3 className="text-2xl font-bold text-gray-900 mb-2">Content Management</h3>
-            <p className="text-gray-600 mb-6">
-              Edit FAQs, blog posts, and platform content
-            </p>
-            <div className="flex items-center gap-2 text-emerald-600 font-semibold">
-              <span>Manage Content</span>
-              <TrendingUp className="w-5 h-5" />
-            </div>
-          </motion.div>
-
-          {/* Analytics */}
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.7 }}
-            className="bg-gradient-to-br from-blue-600 to-indigo-600 rounded-2xl p-8 shadow-xl hover:shadow-2xl transition-all cursor-pointer group"
-          >
-            <div className="w-14 h-14 bg-white/20 backdrop-blur-sm rounded-xl flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
-              <BarChart3 className="w-7 h-7 text-white" />
-            </div>
-            <h3 className="text-2xl font-bold text-white mb-2">Analytics & Reports</h3>
-            <p className="text-white/90 mb-6">
-              View platform metrics, user engagement, and growth
-            </p>
-            <div className="flex items-center gap-2 text-white font-semibold">
-              <span>View Analytics</span>
-              <TrendingUp className="w-5 h-5" />
-            </div>
-          </motion.div>
-
-          {/* Database */}
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.8 }}
-            className="bg-white rounded-2xl p-8 shadow-lg border border-gray-100 hover:shadow-xl transition-all cursor-pointer group"
-          >
-            <div className="w-14 h-14 bg-amber-100 rounded-xl flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
-              <Database className="w-7 h-7 text-amber-600" />
-            </div>
-            <h3 className="text-2xl font-bold text-gray-900 mb-2">Database Management</h3>
-            <p className="text-gray-600 mb-6">
-              View and manage platform data and backups
-            </p>
-            <div className="flex items-center gap-2 text-amber-600 font-semibold">
-              <span>Manage Data</span>
-              <TrendingUp className="w-5 h-5" />
-            </div>
-          </motion.div>
-
-          {/* Settings */}
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.9 }}
-            className="bg-white rounded-2xl p-8 shadow-lg border border-gray-100 hover:shadow-xl transition-all cursor-pointer group"
-          >
-            <div className="w-14 h-14 bg-gray-100 rounded-xl flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
-              <Settings className="w-7 h-7 text-gray-600" />
-            </div>
-            <h3 className="text-2xl font-bold text-gray-900 mb-2">System Settings</h3>
-            <p className="text-gray-600 mb-6">
-              Configure platform settings and integrations
-            </p>
-            <div className="flex items-center gap-2 text-gray-600 font-semibold">
-              <span>View Settings</span>
-              <TrendingUp className="w-5 h-5" />
-            </div>
-          </motion.div>
-        </div>
-
-        {/* Quick Actions */}
-        <div className="mt-8 bg-white rounded-2xl p-6 shadow-lg border border-gray-100">
-          <h3 className="text-xl font-bold text-gray-900 mb-4">Quick Actions</h3>
-          <div className="flex flex-wrap gap-3">
-            <button className="px-4 py-2 bg-purple-600 text-white rounded-lg hover:bg-purple-700 transition-colors font-medium">
-              Export Waitlist
-            </button>
-            <button className="px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-colors font-medium">
-              Add New User
-            </button>
-            <button className="px-4 py-2 bg-emerald-600 text-white rounded-lg hover:bg-emerald-700 transition-colors font-medium">
-              Send Announcement
-            </button>
-            <button className="px-4 py-2 bg-gray-100 text-gray-700 rounded-lg hover:bg-gray-200 transition-colors font-medium">
-              View Logs
+        {/* Error State */}
+        {error && !loading && (
+          <div className="bg-red-50 border border-red-200 rounded-2xl p-6 text-center">
+            <AlertCircle className="w-12 h-12 text-red-600 mx-auto mb-4" />
+            <h3 className="text-lg font-bold text-red-900 mb-2">Error Loading Data</h3>
+            <p className="text-red-700">{error}</p>
+            <button
+              onClick={fetchWaitlistData}
+              className="mt-4 px-6 py-2 bg-red-600 text-white rounded-lg hover:bg-red-700 transition-colors"
+            >
+              Retry
             </button>
           </div>
-        </div>
+        )}
+
+        {/* Dashboard Content */}
+        {!loading && !error && waitlistData && (
+          <>
+            {/* Stats Overview */}
+            <div className="mb-8">
+              <div className="flex items-center justify-between mb-4">
+                <div>
+                  <h2 className="text-3xl font-bold text-gray-900 mb-2">Waitlist Dashboard</h2>
+                  <p className="text-gray-600">Real-time registrant information</p>
+                </div>
+                <button
+                  onClick={exportToCSV}
+                  className="flex items-center gap-2 px-6 py-3 bg-purple-600 text-white rounded-xl hover:bg-purple-700 transition-colors font-semibold shadow-lg"
+                >
+                  <Download className="w-5 h-5" />
+                  Export CSV
+                </button>
+              </div>
+            </div>
+
+            {/* Stats Grid */}
+            <div className="grid md:grid-cols-4 gap-6 mb-8">
+              <motion.div
+                initial={{ opacity: 0, y: 20 }}
+                animate={{ opacity: 1, y: 0 }}
+                className="bg-white rounded-2xl p-6 shadow-lg border border-gray-100"
+              >
+                <div className="flex items-center justify-between mb-4">
+                  <div className="w-12 h-12 bg-blue-100 rounded-xl flex items-center justify-center">
+                    <Users className="w-6 h-6 text-blue-600" />
+                  </div>
+                  <TrendingUp className="w-5 h-5 text-green-500" />
+                </div>
+                <p className="text-sm text-gray-600 mb-1">Total Registrations</p>
+                <p className="text-3xl font-bold text-gray-900">{waitlistData.stats.total.toLocaleString()}</p>
+              </motion.div>
+
+              <motion.div
+                initial={{ opacity: 0, y: 20 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ delay: 0.1 }}
+                className="bg-white rounded-2xl p-6 shadow-lg border border-gray-100"
+              >
+                <div className="flex items-center justify-between mb-4">
+                  <div className="w-12 h-12 bg-green-100 rounded-xl flex items-center justify-center">
+                    <Calendar className="w-6 h-6 text-green-600" />
+                  </div>
+                  <Clock className="w-5 h-5 text-amber-500" />
+                </div>
+                <p className="text-sm text-gray-600 mb-1">New Today</p>
+                <p className="text-3xl font-bold text-gray-900">{waitlistData.stats.today}</p>
+              </motion.div>
+
+              <motion.div
+                initial={{ opacity: 0, y: 20 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ delay: 0.2 }}
+                className="bg-white rounded-2xl p-6 shadow-lg border border-gray-100"
+              >
+                <div className="flex items-center justify-between mb-4">
+                  <div className="w-12 h-12 bg-purple-100 rounded-xl flex items-center justify-center">
+                    <Activity className="w-6 h-6 text-purple-600" />
+                  </div>
+                  <TrendingUp className="w-5 h-5 text-green-500" />
+                </div>
+                <p className="text-sm text-gray-600 mb-1">Last 7 Days</p>
+                <p className="text-3xl font-bold text-gray-900">{waitlistData.stats.last7Days}</p>
+              </motion.div>
+
+              <motion.div
+                initial={{ opacity: 0, y: 20 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ delay: 0.3 }}
+                className="bg-white rounded-2xl p-6 shadow-lg border border-gray-100"
+              >
+                <div className="flex items-center justify-between mb-4">
+                  <div className="w-12 h-12 bg-rose-100 rounded-xl flex items-center justify-center">
+                    <UserCheck className="w-6 h-6 text-rose-600" />
+                  </div>
+                  <TrendingUp className="w-5 h-5 text-green-500" />
+                </div>
+                <p className="text-sm text-gray-600 mb-1">Via Referral</p>
+                <p className="text-3xl font-bold text-gray-900">{waitlistData.stats.referrals}</p>
+              </motion.div>
+            </div>
+
+            {/* Waitlist Table */}
+            <div className="bg-white rounded-2xl shadow-xl border border-gray-100 overflow-hidden">
+              <div className="p-6 border-b border-gray-200">
+                <h3 className="text-2xl font-bold text-gray-900">All Registrations</h3>
+                <p className="text-gray-600 mt-1">{waitlistData.entries.length} total entries</p>
+              </div>
+
+              <div className="overflow-x-auto">
+                <table className="w-full">
+                  <thead className="bg-gray-50">
+                    <tr>
+                      <th className="px-6 py-4 text-left text-xs font-semibold text-gray-700 uppercase tracking-wider">
+                        Name
+                      </th>
+                      <th className="px-6 py-4 text-left text-xs font-semibold text-gray-700 uppercase tracking-wider">
+                        Email
+                      </th>
+                      <th className="px-6 py-4 text-left text-xs font-semibold text-gray-700 uppercase tracking-wider">
+                        Region
+                      </th>
+                      <th className="px-6 py-4 text-left text-xs font-semibold text-gray-700 uppercase tracking-wider">
+                        Referral Code
+                      </th>
+                      <th className="px-6 py-4 text-left text-xs font-semibold text-gray-700 uppercase tracking-wider">
+                        Referred By
+                      </th>
+                      <th className="px-6 py-4 text-left text-xs font-semibold text-gray-700 uppercase tracking-wider">
+                        Status
+                      </th>
+                      <th className="px-6 py-4 text-left text-xs font-semibold text-gray-700 uppercase tracking-wider">
+                        Registered
+                      </th>
+                    </tr>
+                  </thead>
+                  <tbody className="divide-y divide-gray-200">
+                    {waitlistData.entries.map((entry, index) => (
+                      <tr key={entry.id} className="hover:bg-gray-50 transition-colors">
+                        <td className="px-6 py-4 whitespace-nowrap">
+                          <div className="font-medium text-gray-900">
+                            {entry.firstName} {entry.lastName}
+                          </div>
+                        </td>
+                        <td className="px-6 py-4 whitespace-nowrap">
+                          <a
+                            href={`mailto:${entry.email}`}
+                            className="text-blue-600 hover:text-blue-800 hover:underline"
+                          >
+                            {entry.email}
+                          </a>
+                        </td>
+                        <td className="px-6 py-4 whitespace-nowrap">
+                          <div className="flex items-center gap-2 text-gray-700">
+                            <MapPin className="w-4 h-4 text-gray-400" />
+                            {formatRegion(entry.region)}
+                          </div>
+                        </td>
+                        <td className="px-6 py-4 whitespace-nowrap">
+                          <code className="px-2 py-1 bg-gray-100 text-gray-800 rounded text-sm font-mono">
+                            {entry.referralCode}
+                          </code>
+                        </td>
+                        <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-600">
+                          {entry.referredBy ? (
+                            <code className="px-2 py-1 bg-blue-50 text-blue-700 rounded text-xs font-mono">
+                              {entry.referredBy}
+                            </code>
+                          ) : (
+                            <span className="text-gray-400">Direct</span>
+                          )}
+                        </td>
+                        <td className="px-6 py-4 whitespace-nowrap">
+                          <span className={`px-3 py-1 rounded-full text-xs font-semibold ${getStatusColor(entry.status)}`}>
+                            {entry.status}
+                          </span>
+                        </td>
+                        <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-600">
+                          {new Date(entry.createdAt).toLocaleDateString("en-US", {
+                            month: "short",
+                            day: "numeric",
+                            year: "numeric",
+                            hour: "2-digit",
+                            minute: "2-digit",
+                          })}
+                        </td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </>
+        )}
       </main>
     </div>
   );
