@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from "next/server";
 import { getCurrentSession } from "@/lib/auth/session";
 import { quickAddJobSchema } from "@/lib/validations/jobs";
 import { prisma } from "@/lib/db";
+import { checkRateLimit, RATE_LIMITS } from "@/lib/rate-limit";
 
 export async function POST(request: NextRequest) {
   try {
@@ -22,6 +23,29 @@ export async function POST(request: NextRequest) {
 
     const userId = session.userId;
     console.log(`[QUICK-ADD-JOB] User ${userId} attempting to add job`);
+
+    // Rate limiting by user ID
+    const rateLimitResult = checkRateLimit(`job-quick-add:${userId}`, RATE_LIMITS.JOB_QUICK_ADD);
+
+    if (!rateLimitResult.success) {
+      const resetInMinutes = Math.ceil((rateLimitResult.resetAt - Date.now()) / 60000);
+      console.warn(`[QUICK-ADD-JOB] Rate limit exceeded for user ${userId}`);
+      return NextResponse.json(
+        {
+          success: false,
+          error: true,
+          code: "RATE_LIMIT_EXCEEDED",
+          message: `You've reached the hourly limit for adding jobs. Please try again in ${resetInMinutes} minutes.`,
+        },
+        {
+          status: 429,
+          headers: {
+            "X-RateLimit-Remaining": rateLimitResult.remaining.toString(),
+            "X-RateLimit-Reset": rateLimitResult.resetAt.toString(),
+          }
+        }
+      );
+    }
 
     // Parse and validate request body
     const body = await request.json();

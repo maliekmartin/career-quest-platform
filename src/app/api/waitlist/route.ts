@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from "next/server";
 import prisma from "@/lib/db";
 import { waitlistSchema } from "@/lib/validations/waitlist";
 import { sendWaitlistConfirmationEmail } from "@/lib/services/email-service";
+import { checkRateLimit, RATE_LIMITS, getClientIp } from "@/lib/rate-limit";
 import crypto from "crypto";
 
 const APP_URL = process.env.NEXT_PUBLIC_APP_URL || "http://localhost:3000";
@@ -18,6 +19,29 @@ function generateReferralCode(firstName: string): string {
 
 export async function POST(request: NextRequest) {
   try {
+    // Rate limiting by IP address
+    const clientIp = getClientIp(request);
+    const rateLimitResult = checkRateLimit(`waitlist:${clientIp}`, RATE_LIMITS.WAITLIST);
+
+    if (!rateLimitResult.success) {
+      const resetInMinutes = Math.ceil((rateLimitResult.resetAt - Date.now()) / 60000);
+      return NextResponse.json(
+        {
+          success: false,
+          error: true,
+          code: "RATE_LIMIT_EXCEEDED",
+          message: `Too many waitlist submissions. Please try again in ${resetInMinutes} minutes.`,
+        },
+        {
+          status: 429,
+          headers: {
+            "X-RateLimit-Remaining": rateLimitResult.remaining.toString(),
+            "X-RateLimit-Reset": rateLimitResult.resetAt.toString(),
+          }
+        }
+      );
+    }
+
     const body = await request.json();
 
     // Validate input

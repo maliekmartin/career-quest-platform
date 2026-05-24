@@ -2,9 +2,33 @@ import { NextRequest, NextResponse } from "next/server";
 import { contactSchema } from "@/lib/validations/contact";
 import { prisma } from "@/lib/db";
 import { sendContactFormNotification } from "@/lib/services/email-service";
+import { checkRateLimit, RATE_LIMITS, getClientIp } from "@/lib/rate-limit";
 
 export async function POST(request: NextRequest) {
   try {
+    // Rate limiting by IP address
+    const clientIp = getClientIp(request);
+    const rateLimitResult = checkRateLimit(`contact:${clientIp}`, RATE_LIMITS.CONTACT);
+
+    if (!rateLimitResult.success) {
+      const resetInMinutes = Math.ceil((rateLimitResult.resetAt - Date.now()) / 60000);
+      return NextResponse.json(
+        {
+          success: false,
+          error: true,
+          code: "RATE_LIMIT_EXCEEDED",
+          message: `Too many contact submissions. Please try again in ${resetInMinutes} minutes.`,
+        },
+        {
+          status: 429,
+          headers: {
+            "X-RateLimit-Remaining": rateLimitResult.remaining.toString(),
+            "X-RateLimit-Reset": rateLimitResult.resetAt.toString(),
+          }
+        }
+      );
+    }
+
     // Parse and validate request body
     const body = await request.json();
     const validationResult = contactSchema.safeParse(body);

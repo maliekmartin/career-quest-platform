@@ -96,6 +96,11 @@ export const RATE_LIMITS = {
   AI_ENHANCE: { maxRequests: 30, windowMs: 60 * 60 * 1000 }, // 30 per hour
   AI_PARSE: { maxRequests: 10, windowMs: 60 * 60 * 1000 }, // 10 per hour
 
+  // Public endpoints (prevent abuse)
+  WAITLIST: { maxRequests: 5, windowMs: 60 * 60 * 1000 }, // 5 per hour per IP
+  CONTACT: { maxRequests: 3, windowMs: 60 * 60 * 1000 }, // 3 per hour per IP
+  JOB_QUICK_ADD: { maxRequests: 100, windowMs: 60 * 60 * 1000 }, // 100 per hour per user
+
   // General API
   GENERAL: { maxRequests: 100, windowMs: 60 * 1000 }, // 100 per minute
 } as const;
@@ -109,4 +114,31 @@ export function createRateLimitKey(
   ip?: string
 ): string {
   return `${prefix}:${userId}${ip ? `:${ip}` : ""}`;
+}
+
+/**
+ * Extract client IP address from request headers
+ */
+export function getClientIp(request: Request): string {
+  // Check various headers where IP might be stored
+  const headers = request.headers;
+  const forwarded = headers.get("x-forwarded-for");
+  const realIp = headers.get("x-real-ip");
+  const cfConnectingIp = headers.get("cf-connecting-ip"); // Cloudflare
+
+  if (forwarded) {
+    // x-forwarded-for can contain multiple IPs, take the first one
+    return forwarded.split(",")[0].trim();
+  }
+
+  if (realIp) {
+    return realIp;
+  }
+
+  if (cfConnectingIp) {
+    return cfConnectingIp;
+  }
+
+  // Fallback
+  return "unknown";
 }

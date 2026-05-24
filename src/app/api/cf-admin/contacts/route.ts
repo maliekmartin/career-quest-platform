@@ -1,11 +1,34 @@
 import { NextResponse } from "next/server";
 import prisma from "@/lib/db";
+import { getCurrentSession } from "@/lib/auth/session";
 
 /**
  * GET endpoint to fetch all contact form submissions
+ * PROTECTED: Admin access only
  */
 export async function GET() {
   try {
+    // Verify authentication
+    const session = await getCurrentSession();
+    if (!session) {
+      return NextResponse.json(
+        { success: false, error: "Authentication required" },
+        { status: 401 }
+      );
+    }
+
+    // Verify admin role
+    const user = await prisma.user.findUnique({
+      where: { id: session.userId },
+      select: { role: true },
+    });
+
+    if (!user || user.role !== "ADMIN") {
+      return NextResponse.json(
+        { success: false, error: "Forbidden - Admin access required" },
+        { status: 403 }
+      );
+    }
     const submissions = await prisma.contactSubmission.findMany({
       orderBy: { createdAt: "desc" },
       take: 100, // Limit to most recent 100
@@ -29,9 +52,32 @@ export async function GET() {
 
 /**
  * PATCH endpoint to mark a contact as responded
+ * PROTECTED: Admin access only
  */
 export async function PATCH(request: Request) {
   try {
+    // Verify authentication
+    const session = await getCurrentSession();
+    if (!session) {
+      return NextResponse.json(
+        { success: false, error: "Authentication required" },
+        { status: 401 }
+      );
+    }
+
+    // Verify admin role
+    const user = await prisma.user.findUnique({
+      where: { id: session.userId },
+      select: { role: true },
+    });
+
+    if (!user || user.role !== "ADMIN") {
+      return NextResponse.json(
+        { success: false, error: "Forbidden - Admin access required" },
+        { status: 403 }
+      );
+    }
+
     const { id, responded } = await request.json();
 
     const updated = await prisma.contactSubmission.update({

@@ -1,17 +1,18 @@
 import Stripe from "stripe";
+import { env } from "@/lib/env";
 
-if (!process.env.STRIPE_SECRET_KEY) {
+if (!env.STRIPE_SECRET_KEY) {
   console.warn("STRIPE_SECRET_KEY is not set - Stripe functionality will be disabled");
 }
 
-export const stripe = process.env.STRIPE_SECRET_KEY
-  ? new Stripe(process.env.STRIPE_SECRET_KEY, {
+export const stripe = env.STRIPE_SECRET_KEY
+  ? new Stripe(env.STRIPE_SECRET_KEY, {
       apiVersion: "2025-12-15.clover",
       typescript: true,
     })
   : null;
 
-export const PREMIUM_PRICE_ID = process.env.STRIPE_PRICE_ID || "";
+export const PREMIUM_PRICE_ID = env.STRIPE_PRICE_ID || "";
 
 export const SUBSCRIPTION_PLANS = {
   PREMIUM: {

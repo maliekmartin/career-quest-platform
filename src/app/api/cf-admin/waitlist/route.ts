@@ -1,11 +1,34 @@
 import { NextResponse } from "next/server";
 import prisma from "@/lib/db";
+import { getCurrentSession } from "@/lib/auth/session";
 
 /**
  * GET endpoint to fetch all waitlist entries for admin dashboard
+ * PROTECTED: Admin access only
  */
 export async function GET() {
   try {
+    // Verify authentication
+    const session = await getCurrentSession();
+    if (!session) {
+      return NextResponse.json(
+        { success: false, error: "Authentication required" },
+        { status: 401 }
+      );
+    }
+
+    // Verify admin role
+    const user = await prisma.user.findUnique({
+      where: { id: session.userId },
+      select: { role: true },
+    });
+
+    if (!user || user.role !== "ADMIN") {
+      return NextResponse.json(
+        { success: false, error: "Forbidden - Admin access required" },
+        { status: 403 }
+      );
+    }
     // Fetch all waitlist entries with full details
     const entries = await prisma.waitlistEntry.findMany({
       orderBy: { createdAt: "desc" },
