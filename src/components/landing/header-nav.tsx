@@ -70,13 +70,13 @@ export function HeaderNav() {
                 variant="ghost"
                 className="text-gray-700 hover:text-gray-900 hover:bg-gray-100 rounded-full font-medium"
               >
-                <Link href="/signin">Sign in</Link>
+                <Link href="/waitlist">Sign in</Link>
               </Button>
               <Button
                 asChild
                 className="bg-gray-900 hover:bg-gray-800 text-white rounded-full px-6 font-medium"
               >
-                <Link href="/register/seeker">Get started</Link>
+                <Link href="/waitlist">Get started free</Link>
               </Button>
             </div>
 
@@ -123,7 +123,7 @@ export function HeaderNav() {
                     variant="ghost"
                     className="justify-start text-gray-700 hover:bg-gray-50"
                   >
-                    <Link href="/signin" onClick={() => setIsMobileMenuOpen(false)}>
+                    <Link href="/waitlist" onClick={() => setIsMobileMenuOpen(false)}>
                       Sign in
                     </Link>
                   </Button>
@@ -131,8 +131,8 @@ export function HeaderNav() {
                     asChild
                     className="bg-gray-900 hover:bg-gray-800 text-white"
                   >
-                    <Link href="/register/seeker" onClick={() => setIsMobileMenuOpen(false)}>
-                      Get started
+                    <Link href="/waitlist" onClick={() => setIsMobileMenuOpen(false)}>
+                      Get started free
                     </Link>
                   </Button>
                 </div>

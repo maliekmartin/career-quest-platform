@@ -53,14 +53,14 @@ export default function LandingPage() {
               asChild
               className="hidden sm:flex text-gray-600 hover:text-gray-900 hover:bg-gray-100 rounded-full transition-all duration-300"
             >
-              <Link href="/signin">Sign In</Link>
+              <Link href="/waitlist">Sign In</Link>
             </Button>
             <Button
               size="sm"
               asChild
               className="bg-gray-900 hover:bg-gray-800 text-white rounded-full px-8 h-11 shadow-md shadow-gray-900/10 hover:shadow-lg hover:shadow-gray-900/20 transition-all duration-300 hover:scale-105"
             >
-              <Link href="/register/seeker">Get Started Free</Link>
+              <Link href="/waitlist">Get Started Free</Link>
             </Button>
           </div>
         </div>
@@ -104,7 +104,7 @@ export default function LandingPage() {
                   asChild
                   className="bg-gray-900 hover:bg-gray-800 text-white rounded-full px-12 h-14 text-lg shadow-lg shadow-gray-900/10 hover:shadow-xl hover:shadow-gray-900/20 transition-all duration-300 hover:scale-105"
                 >
-                  <Link href="/register/seeker">
+                  <Link href="/waitlist">
                     Start tracking free
                     <ArrowRight className="ml-2 h-5 w-5" />
                   </Link>
@@ -348,7 +348,7 @@ export default function LandingPage() {
                     asChild
                     className="w-full mt-6 bg-white hover:bg-gray-50 text-purple-600 rounded-full h-12 font-semibold shadow-lg shadow-white/20 hover:shadow-xl hover:shadow-white/30 transition-all duration-300 hover:scale-105"
                   >
-                    <Link href="/register/seeker">Upgrade to Premium</Link>
+                    <Link href="/waitlist">Upgrade to Premium</Link>
                   </Button>
                 </div>
 
@@ -695,7 +695,7 @@ export default function LandingPage() {
                 className="w-full bg-white hover:bg-gray-50 text-gray-900 border-2 border-gray-900 hover:border-gray-800 rounded-full h-12 font-semibold transition-all duration-300 hover:scale-105"
                 size="lg"
               >
-                <Link href="/register/seeker">Get Started Free</Link>
+                <Link href="/waitlist">Get Started Free</Link>
               </Button>
             </motion.div>
 
@@ -754,7 +754,7 @@ export default function LandingPage() {
                 className="w-full bg-white hover:bg-gray-50 text-purple-600 rounded-full h-12 font-semibold shadow-lg shadow-white/20 hover:shadow-xl hover:shadow-white/30 transition-all duration-300 hover:scale-105"
                 size="lg"
               >
-                <Link href="/register/seeker">Start Free Trial</Link>
+                <Link href="/waitlist">Start Free Trial</Link>
               </Button>
             </motion.div>
           </div>
@@ -1225,7 +1225,7 @@ export default function LandingPage() {
                 asChild
                 className="bg-gray-900 hover:bg-gray-800 text-white rounded-full px-12 h-14 text-lg shadow-lg shadow-gray-900/10 hover:shadow-xl hover:shadow-gray-900/20 transition-all duration-300 hover:scale-105"
               >
-                <Link href="/register/seeker">
+                <Link href="/waitlist">
                   Start free today
                   <ArrowRight className="ml-2 h-5 w-5" />
                 </Link>
@@ -1273,7 +1273,7 @@ export default function LandingPage() {
               <ul className="space-y-3">
                 <li><Link href="#features" className="text-sm text-gray-600 hover:text-gray-900 transition-colors">Features</Link></li>
                 <li><Link href="#pricing" className="text-sm text-gray-600 hover:text-gray-900 transition-colors">Pricing</Link></li>
-                <li><Link href="/register/seeker" className="text-sm text-gray-600 hover:text-gray-900 transition-colors">Get started</Link></li>
+                <li><Link href="/waitlist" className="text-sm text-gray-600 hover:text-gray-900 transition-colors">Get started</Link></li>
               </ul>
             </div>
 

@@ -6,6 +6,7 @@ import Image from "next/image";
 import { motion, AnimatePresence } from "framer-motion";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
+import { HeaderNav } from "@/components/landing/header-nav";
 import {
   ArrowRight,
   CheckCircle2,
@@ -195,26 +196,9 @@ export default function WaitlistPage() {
   };
 
   return (
-    <div className="min-h-screen bg-white">
-      {/* Header */}
-      <header className="fixed top-0 left-0 right-0 z-50 bg-white/90 backdrop-blur-sm border-b border-gray-100">
-        <div className="max-w-6xl mx-auto px-6 py-4 flex items-center justify-between">
-          <Link href="/" className="flex items-center">
-            <Image
-              src="/branding/logo-full.png"
-              alt="Career Forward"
-              width={180}
-              height={50}
-              className="h-12 w-auto"
-            />
-          </Link>
-          <Link href="/">
-            <Button variant="ghost" size="sm" className="text-gray-600">
-              Back to Home
-            </Button>
-          </Link>
-        </div>
-      </header>
+    <div className="min-h-screen bg-[#FAFAF9]">
+      {/* Header - Same as landing page */}
+      <HeaderNav />
 
       <main className="pt-28">
         {/* Hero Section */}
@@ -234,7 +218,7 @@ export default function WaitlistPage() {
                     initial={{ opacity: 0, scale: 0.9 }}
                     animate={{ opacity: 1, scale: 1 }}
                     transition={{ delay: 0.1 }}
-                    className="inline-flex items-center gap-2 px-4 py-2 bg-[#7C5FF5]/10 rounded-full text-[#7C5FF5] text-sm font-medium mb-8"
+                    className="inline-flex items-center gap-2 px-4 py-2 bg-purple-100/60 rounded-full text-purple-900 text-sm font-medium mb-8"
                   >
                     <Sparkles className="w-4 h-4" />
                     Launching Soon
@@ -245,11 +229,11 @@ export default function WaitlistPage() {
                     initial={{ opacity: 0, y: 20 }}
                     animate={{ opacity: 1, y: 0 }}
                     transition={{ delay: 0.2 }}
-                    className="text-5xl md:text-6xl lg:text-7xl font-bold text-[#0F172A] tracking-tight mb-6"
+                    className="text-5xl md:text-6xl lg:text-7xl font-bold text-gray-900 tracking-tight mb-6"
                   >
                     Land your dream job
                     <br />
-                    <span className="text-[#7C5FF5]">faster.</span>
+                    <span className="text-purple-600">faster.</span>
                   </motion.h1>
 
                   {/* Subheadline */}
@@ -280,7 +264,7 @@ export default function WaitlistPage() {
                           value={formData.firstName}
                           onChange={(e) => setFormData({ ...formData, firstName: e.target.value })}
                           placeholder="First name"
-                          className="h-12 rounded-xl border-gray-200 focus:border-[#7C5FF5] focus:ring-[#7C5FF5]/20"
+                          className="h-12 rounded-xl border-gray-200 focus:border-purple-600 focus:ring-purple-600/20"
                         />
                         <Input
                           type="text"
@@ -288,7 +272,7 @@ export default function WaitlistPage() {
                           value={formData.lastName}
                           onChange={(e) => setFormData({ ...formData, lastName: e.target.value })}
                           placeholder="Last name"
-                          className="h-12 rounded-xl border-gray-200 focus:border-[#7C5FF5] focus:ring-[#7C5FF5]/20"
+                          className="h-12 rounded-xl border-gray-200 focus:border-purple-600 focus:ring-purple-600/20"
                         />
                       </div>
                       <Input
@@ -297,13 +281,13 @@ export default function WaitlistPage() {
                         value={formData.email}
                         onChange={(e) => setFormData({ ...formData, email: e.target.value })}
                         placeholder="Enter your email"
-                        className="h-12 rounded-xl border-gray-200 focus:border-[#0D9488] focus:ring-[#0D9488]/20"
+                        className="h-12 rounded-xl border-gray-200 focus:border-purple-600 focus:ring-purple-600/20"
                       />
                       <select
                         required
                         value={formData.region}
                         onChange={(e) => setFormData({ ...formData, region: e.target.value })}
-                        className="w-full h-12 px-4 rounded-xl border border-gray-200 bg-white text-[#0F172A] focus:outline-none focus:ring-2 focus:ring-[#7C5FF5]/20 focus:border-[#7C5FF5]"
+                        className="w-full h-12 px-4 rounded-xl border border-gray-200 bg-white text-gray-900 focus:outline-none focus:ring-2 focus:ring-purple-600/20 focus:border-purple-600"
                       >
                         <option value="">Select your region</option>
                         {US_REGIONS.map((region) => (
@@ -327,7 +311,7 @@ export default function WaitlistPage() {
                       <Button
                         type="submit"
                         disabled={isSubmitting}
-                        className="w-full h-12 bg-[#7C5FF5] hover:bg-[#6B4FE4] text-white rounded-xl font-medium text-base shadow-lg shadow-[#7C5FF5]/30"
+                        className="w-full h-12 bg-gray-900 hover:bg-gray-800 text-white rounded-xl font-medium text-base shadow-lg shadow-gray-900/20"
                       >
                         {isSubmitting ? (
                           <>
@@ -357,14 +341,14 @@ export default function WaitlistPage() {
                           {displaySignups.slice(0, 3).map((signup, i) => (
                             <div
                               key={i}
-                              className="w-8 h-8 rounded-full bg-gradient-to-br from-[#7C5FF5] to-[#A78BFA] border-2 border-white flex items-center justify-center text-white text-xs font-medium"
+                              className="w-8 h-8 rounded-full bg-gradient-to-br from-purple-600 to-purple-400 border-2 border-white flex items-center justify-center text-white text-xs font-medium"
                             >
                               {signup.name.charAt(0).toUpperCase()}
                             </div>
                           ))}
                         </div>
                         <span className="text-sm">
-                          <strong className="text-[#0F172A]">{waitlistCount.toLocaleString()}</strong> people already joined
+                          <strong className="text-gray-900">{waitlistCount.toLocaleString()}</strong> people already joined
                         </span>
                       </div>
                     )}
@@ -387,7 +371,7 @@ export default function WaitlistPage() {
                     <CheckCircle2 className="w-10 h-10 text-green-600" />
                   </motion.div>
 
-                  <h2 className="text-3xl font-bold text-[#0F172A] mb-4">
+                  <h2 className="text-3xl font-bold text-gray-900 mb-4">
                     You're officially registered!
                   </h2>
 
@@ -396,14 +380,14 @@ export default function WaitlistPage() {
                       Thank you for joining the Career Forward waitlist! We're working hard to build the ultimate job search platform.
                     </p>
                     <p>
-                      <strong className="text-[#0F172A]">Our official launch is scheduled for Q2 2027</strong> (April-June). As we get closer to launch, we'll be selecting waitlist members for exclusive early access and beta testing opportunities.
+                      <strong className="text-gray-900">Our official launch is scheduled for Q2 2027</strong> (April-June). As we get closer to launch, we'll be selecting waitlist members for exclusive early access and beta testing opportunities.
                     </p>
                     <p>
                       Keep an eye on your inbox—you'll be among the first to know when Career Forward goes live.
                     </p>
                     <p className="text-sm">
                       Questions? Email us at{" "}
-                      <a href="mailto:support@martinbuiltstrategies.com" className="text-[#7C5FF5] hover:underline">
+                      <a href="mailto:support@martinbuiltstrategies.com" className="text-purple-600 hover:underline">
                         support@martinbuiltstrategies.com
                       </a>
                     </p>
@@ -411,7 +395,7 @@ export default function WaitlistPage() {
 
                   {/* Share Section */}
                   <div className="bg-gray-50 rounded-2xl p-6 mb-6">
-                    <p className="text-sm font-medium text-[#0F172A] mb-4">
+                    <p className="text-sm font-medium text-gray-900 mb-4">
                       Know someone who's job searching? Share the opportunity:
                     </p>
 
@@ -426,7 +410,7 @@ export default function WaitlistPage() {
                       <Button
                         onClick={handleCopyLink}
                         className={`h-12 px-4 rounded-xl transition-colors ${
-                          copied ? "bg-green-500 hover:bg-green-600" : "bg-[#7C5FF5] hover:bg-[#6B4FE4]"
+                          copied ? "bg-green-500 hover:bg-green-600" : "bg-gray-900 hover:bg-gray-800"
                         }`}
                       >
                         {copied ? <Check className="w-5 h-5" /> : <Copy className="w-5 h-5" />}
@@ -516,7 +500,7 @@ export default function WaitlistPage() {
                 viewport={{ once: true }}
                 className="text-center mb-12"
               >
-                <h2 className="text-3xl font-bold text-[#0F172A] mb-3">
+                <h2 className="text-3xl font-bold text-gray-900 mb-3">
                   Founding member perks
                 </h2>
                 <p className="text-gray-600">
@@ -534,10 +518,10 @@ export default function WaitlistPage() {
                     transition={{ delay: index * 0.1 }}
                     className="bg-white rounded-2xl p-6 border border-gray-100"
                   >
-                    <div className="w-10 h-10 rounded-xl bg-[#7C5FF5]/10 flex items-center justify-center mb-4">
-                      <CheckCircle2 className="w-5 h-5 text-[#7C5FF5]" />
+                    <div className="w-10 h-10 rounded-xl bg-purple-600/10 flex items-center justify-center mb-4">
+                      <CheckCircle2 className="w-5 h-5 text-purple-600" />
                     </div>
-                    <p className="font-medium text-[#0F172A]">{benefit}</p>
+                    <p className="font-medium text-gray-900">{benefit}</p>
                   </motion.div>
                 ))}
               </div>
@@ -555,7 +539,7 @@ export default function WaitlistPage() {
                 viewport={{ once: true }}
                 className="text-center mb-12"
               >
-                <h2 className="text-3xl font-bold text-[#0F172A] mb-3">
+                <h2 className="text-3xl font-bold text-gray-900 mb-3">
                   Your job search, simplified
                 </h2>
                 <p className="text-gray-600">
@@ -568,7 +552,7 @@ export default function WaitlistPage() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
               >
-                <div className="bg-[#0F172A] rounded-2xl p-2 shadow-2xl">
+                <div className="bg-gray-900 rounded-2xl p-2 shadow-2xl">
                   <div className="flex items-center gap-2 px-4 py-3">
                     <div className="flex gap-1.5">
                       <div className="w-3 h-3 rounded-full bg-red-500" />
@@ -602,11 +586,11 @@ export default function WaitlistPage() {
                     className="bg-white rounded-xl px-5 py-4 shadow-lg border border-gray-100"
                   >
                     <div className="flex items-center gap-3">
-                      <div className="w-10 h-10 rounded-lg bg-[#7C5FF5] flex items-center justify-center">
+                      <div className="w-10 h-10 rounded-lg bg-purple-600 flex items-center justify-center">
                         <Briefcase className="w-5 h-5 text-white" />
                       </div>
                       <div>
-                        <p className="text-2xl font-bold text-[#0F172A]">2,847</p>
+                        <p className="text-2xl font-bold text-gray-900">2,847</p>
                         <p className="text-xs text-gray-500">Jobs Tracked</p>
                       </div>
                     </div>
@@ -624,7 +608,7 @@ export default function WaitlistPage() {
                         <CheckCircle2 className="w-5 h-5 text-white" />
                       </div>
                       <div>
-                        <p className="text-2xl font-bold text-[#0F172A]">94%</p>
+                        <p className="text-2xl font-bold text-gray-900">94%</p>
                         <p className="text-xs text-gray-500">Success Rate</p>
                       </div>
                     </div>
@@ -652,7 +636,7 @@ export default function WaitlistPage() {
                 </p>
                 <Button
                   onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
-                  className="bg-[#7C5FF5] text-white hover:bg-[#6B4FE4] h-12 px-8 rounded-xl font-medium shadow-lg shadow-[#7C5FF5]/30"
+                  className="bg-gray-900 text-white hover:bg-gray-800 h-12 px-8 rounded-xl font-medium shadow-lg shadow-gray-900/20"
                 >
                   Join the Waitlist
                   <ArrowRight className="w-4 h-4 ml-2" />

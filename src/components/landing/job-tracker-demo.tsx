@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import Link from "next/link";
 import { motion, AnimatePresence } from "framer-motion";
 import { TrendingUp, Clock, MapPin, DollarSign } from "lucide-react";
 
@@ -127,7 +128,7 @@ export function JobTrackerDemo() {
         </div>
 
         {/* Job list */}
-        <div className="divide-y divide-gray-100">
+        <div className="divide-y divide-gray-100 min-h-[540px]">
           <AnimatePresence mode="popLayout">
             {filteredJobs.map((job) => (
               <motion.div
@@ -203,9 +204,9 @@ export function JobTrackerDemo() {
             <p className="text-sm text-gray-600">
               Track up to <span className="font-semibold text-gray-900">25 jobs free</span>
             </p>
-            <button className="px-4 py-2 bg-gray-900 hover:bg-gray-800 text-white text-sm font-medium rounded-lg transition-colors">
+            <Link href="/waitlist" className="px-4 py-2 bg-gray-900 hover:bg-gray-800 text-white text-sm font-medium rounded-lg transition-colors inline-block">
               Start tracking
-            </button>
+            </Link>
           </div>
         </div>
       </div>

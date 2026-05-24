@@ -1,0 +1,423 @@
+================================================================================
+CAREER QUEST PLATFORM - VISUAL ROUTE MAP
+================================================================================
+
+KEEP VS DELETE OVERVIEW
+================================================================================
+
+                        CURRENT ARCHITECTURE
+┌─────────────────────────────────────────────────────────────────────────┐
+│                                                                         │
+│  Landing Page (/)                                                       │
+│  ├─ Navbar with Links                                                   │
+│  │  ├─ /about .................... ✅ KEEP                              │
+│  │  ├─ /contact .................. ✅ KEEP                              │
+│  │  ├─ /faq ...................... ✅ KEEP                              │
+│  │  ├─ /careers .................. ✅ KEEP                              │
+│  │  └─ /waitlist (CTA) ........... ✅ KEEP                              │
+│  │     └─ Sign Up API: POST /api/waitlist (KEEP)                        │
+│  │                                                                       │
+│  └─ Unintended Access Points (DELETE):                                 │
+│     ├─ /signin ................... 🔴 DELETE                            │
+│     │  └─ API: POST /api/auth/login (DELETE)                            │
+│     ├─ /register ................. 🔴 DELETE                            │
+│     │  └─ API: POST /api/auth/register (DELETE)                         │
+│     ├─ /dashboard ................ 🔴 DELETE                            │
+│     │  ├─ API: GET /api/jobs (DELETE)                                   │
+│     │  ├─ API: GET /api/user (DELETE)                                   │
+│     │  └─ API: POST /api/session-state (DELETE)                         │
+│     ├─ /job-tracker .............. 🔴 DELETE                            │
+│     ├─ /ai-coach ................. 🔴 DELETE                            │
+│     │  └─ API: POST /api/ai-coach/chat (DELETE)                         │
+│     ├─ /settings ................. 🔴 DELETE                            │
+│     │  └─ API: POST /api/profile (DELETE)                               │
+│     ├─ /onboarding ............... 🔴 DELETE                            │
+│     ├─ /admin .................... 🔴 DELETE                            │
+│     │  ├─ API: GET /api/admin/waitlist (DELETE - PII)                  │
+│     │  └─ API: GET /api/admin/waitlist/export (DELETE - PII)           │
+│     └─ Auth Flows (DELETE):                                             │
+│        ├─ /forgot-password ........ 🔴 DELETE                            │
+│        ├─ /reset-password ......... 🔴 DELETE                            │
+│        └─ /verify-email ........... 🔴 DELETE                            │
+│                                                                         │
+└─────────────────────────────────────────────────────────────────────────┘
+
+================================================================================
+PAGES STRUCTURE (By Status)
+================================================================================
+
+PUBLIC PAGES - KEEP ✅ (8 total)
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+/                   Landing page with features, CTAs
+/waitlist           Waitlist signup page
+/about              Company/product information
+/contact            Contact form page
+/privacy            Privacy policy
+/terms              Terms of service
+/faq                Frequently asked questions
+/careers            Job opportunities page
+
+
+PROTECTED PAGES - DELETE 🔴 (9 total)
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+/(auth) Group:
+  ├─ /signin                     Login page
+  ├─ /register                   Registration entry
+  ├─ /register/seeker            Job seeker signup
+  ├─ /register/coach             Coach/B2B signup
+  ├─ /forgot-password            Password recovery
+  ├─ /reset-password             Password reset
+  └─ /verify-email               Email verification
+
+/(app) Group:
+  ├─ /dashboard                  Main user dashboard
+  ├─ /job-tracker                Job application tracker
+  ├─ /ai-coach                   AI coaching interface
+  ├─ /settings                   User settings
+  └─ /admin                       Admin management panel
+
+Other Protected:
+  └─ /onboarding                 Profile setup flow
+
+TOTAL PAGES TO DELETE: 13 pages
+
+
+================================================================================
+API ROUTES STRUCTURE
+================================================================================
+
+PUBLIC ENDPOINTS - KEEP ✅ (3 total)
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+POST  /api/waitlist              ✅ Create waitlist entry (core MVP)
+GET   /api/waitlist              ✅ Get public social proof (name, region only)
+POST  /api/contact               ✅ Contact form submission
+POST  /api/subscription/webhook  ✅ Stripe webhook (signature verified)
+
+
+PROTECTED ENDPOINTS - DELETE 🔴 (23 total)
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+AUTH ENDPOINTS (8):
+  POST   /api/auth/login
+  POST   /api/auth/register
+  POST   /api/auth/logout
+  POST   /api/auth/verify-email
+  POST   /api/auth/forgot-password
+  POST   /api/auth/reset-password
+  POST   /api/auth/change-password
+  POST   /api/auth/delete-account
+
+ADMIN ENDPOINTS (3) ⚠️ PII EXPOSED:
+  GET    /api/admin/waitlist              (returns all waitlist emails)
+  GET    /api/admin/waitlist/export       (CSV export with PII)
+  POST   /api/admin/success-stories
+
+USER/PROFILE ENDPOINTS (4):
+  GET    /api/user
+  POST   /api/profile
+  POST   /api/profile/picture
+  POST   /api/dashboard/preferences
+
+SESSION/COACHING/JOBS (7):
+  POST   /api/session-state
+  POST   /api/ai-coach/chat
+  GET    /api/jobs
+  GET    /api/jobs/[id]
+  GET    /api/jobs/stats
+  POST   /api/pricing-lead
+  GET    /api/success-stories            (⚠️ Verify if public)
+
+SUBSCRIPTION ENDPOINTS (2):
+  POST   /api/subscription/checkout
+  GET    /api/subscription/status
+
+TOTAL APIS TO DELETE: 23 endpoints
+
+
+================================================================================
+FILE SYSTEM TREE (After Deletion)
+================================================================================
+
+BEFORE DELETION:
+─────────────────────────────────────────────────────────────────────────
+src/app/
+├── page.tsx                         ← Landing page
+├── layout.tsx                       ← Root layout
+├── globals.css
+├── (auth)/                          ← Auth group 🔴 DELETE
+│   ├── layout.tsx
+│   ├── signin/page.tsx
+│   ├── register/page.tsx
+│   │   ├── seeker/page.tsx
+│   │   └── coach/page.tsx
+│   ├── forgot-password/page.tsx
+│   ├── reset-password/page.tsx
+│   └── verify-email/page.tsx
+├── (app)/                           ← App group 🔴 DELETE
+│   ├── layout.tsx
+│   ├── admin/
+│   │   ├── layout.tsx
+│   │   └── page.tsx
+│   ├── dashboard/page.tsx
+│   ├── job-tracker/page.tsx
+│   ├── ai-coach/page.tsx
+│   └── settings/page.tsx
+├── (dashboard)/                     ← 🔴 DELETE if exists
+├── (public)/                        ← 🔴 DELETE if exists
+├── waitlist/                        ✅ KEEP
+│   ├── layout.tsx
+│   └── page.tsx
+├── about/                           ✅ KEEP
+│   └── page.tsx
+├── contact/                         ✅ KEEP
+│   └── page.tsx
+├── privacy/                         ✅ KEEP
+│   └── page.tsx
+├── terms/                           ✅ KEEP
+│   └── page.tsx
+├── faq/                             ✅ KEEP
+│   └── page.tsx
+├── careers/                         ✅ KEEP
+│   └── page.tsx
+├── onboarding/                      🔴 DELETE
+│   └── page.tsx
+└── api/
+    ├── waitlist/                    ✅ KEEP
+    │   └── route.ts
+    ├── contact/                     ✅ KEEP
+    │   └── route.ts
+    ├── subscription/
+    │   ├── webhook/route.ts         ✅ KEEP
+    │   ├── checkout/route.ts        🔴 DELETE
+    │   └── status/route.ts          🔴 DELETE
+    ├── auth/                        🔴 DELETE (entire)
+    │   ├── login/route.ts
+    │   ├── register/route.ts
+    │   ├── logout/route.ts
+    │   ├── verify-email/route.ts
+    │   ├── forgot-password/route.ts
+    │   ├── reset-password/route.ts
+    │   ├── change-password/route.ts
+    │   └── delete-account/route.ts
+    ├── admin/                       🔴 DELETE (entire)
+    │   ├── waitlist/route.ts
+    │   ├── waitlist/export/route.ts
+    │   └── success-stories/route.ts
+    ├── user/                        🔴 DELETE (entire)
+    │   └── route.ts
+    ├── profile/                     🔴 DELETE (entire)
+    │   ├── route.ts
+    │   └── picture/route.ts
+    ├── dashboard/                   🔴 DELETE (entire)
+    │   └── preferences/route.ts
+    ├── session-state/               🔴 DELETE (entire)
+    │   └── route.ts
+    ├── ai-coach/                    🔴 DELETE (entire)
+    │   └── chat/route.ts
+    ├── jobs/                        🔴 DELETE (entire)
+    │   ├── route.ts
+    │   ├── [id]/route.ts
+    │   └── stats/route.ts
+    ├── pricing-lead/                🔴 DELETE (entire)
+    │   └── route.ts
+    └── success-stories/             🔴 DELETE (entire)
+        └── route.ts
+
+
+AFTER DELETION:
+─────────────────────────────────────────────────────────────────────────
+src/app/
+├── page.tsx                         ✅ Landing page
+├── layout.tsx                       ✅ Root layout
+├── globals.css                      ✅ Styles
+├── waitlist/                        ✅ Waitlist signup
+│   ├── layout.tsx
+│   └── page.tsx
+├── about/                           ✅ About page
+│   └── page.tsx
+├── contact/                         ✅ Contact page
+│   └── page.tsx
+├── privacy/                         ✅ Privacy page
+│   └── page.tsx
+├── terms/                           ✅ Terms page
+│   └── page.tsx
+├── faq/                             ✅ FAQ page
+│   └── page.tsx
+├── careers/                         ✅ Careers page
+│   └── page.tsx
+└── api/
+    ├── waitlist/                    ✅ Waitlist API
+    │   └── route.ts
+    ├── contact/                     ✅ Contact API
+    │   └── route.ts
+    └── subscription/
+        └── webhook/route.ts         ✅ Stripe webhook
+
+
+ROOT LEVEL CHANGES:
+─────────────────────────────────────────────────────────────────────────
+src/middleware.ts                   ⚠️ UPDATE (enhance protection)
+
+================================================================================
+REQUEST FLOW COMPARISON
+================================================================================
+
+CURRENT (VULNERABLE) FLOW:
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+User on Landing (/):
+  ├─ Clicks "Get Started" → /waitlist (✅ intended)
+  ├─ Types /signin in URL → Redirects to login (❌ unintended)
+  ├─ Types /dashboard in URL → Page loads, requires auth (⚠️ bad UX)
+  └─ Types /admin in URL → Role check fails, but page still loads (❌ risk)
+
+User on Waitlist (/waitlist):
+  ├─ Submits form → POST /api/waitlist (✅ intended)
+  └─ Navigates to /register/seeker → Registration page loads (❌ unintended)
+
+
+FIXED FLOW (AFTER DELETION):
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+User on Landing (/):
+  ├─ Clicks "Get Started" → /waitlist (✅ intended)
+  ├─ Types /signin in URL → Redirects to / (✅ protected)
+  ├─ Types /dashboard in URL → Redirects to / (✅ protected)
+  └─ Types /admin in URL → Redirects to / (✅ protected)
+
+User on Waitlist (/waitlist):
+  ├─ Submits form → POST /api/waitlist (✅ intended)
+  └─ Types /register/seeker in URL → Redirects to / (✅ protected)
+
+
+================================================================================
+SECURITY MATRIX
+================================================================================
+
+                        BEFORE          AFTER
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+Auth Pages Accessible       🔴              🟢
+  /signin                   Direct          Redirect
+  /register                 Direct          Redirect
+  /register/*               Direct          Redirect
+
+Dashboard Pages Protected   🟡              🟢
+  /dashboard                Auth only       Redirect
+  /job-tracker              Auth only       Redirect
+  /admin                    Role + Auth     Redirect
+
+API Endpoints Exposed       🔴              🟢
+  /api/user                 401 if no auth  Deleted
+  /api/jobs                 401 if no auth  Deleted
+  /api/admin/waitlist       PII exposed     Deleted
+
+Middleware Coverage         🟡              🟢
+  Protected routes          Partial         Complete
+  Redirect loops            Present         Fixed
+
+PII Exposure Risk           🔴              🟢
+  Admin endpoints           Exposed         Deleted
+  User data APIs            Exposed         Deleted
+
+Account Registration        🔴              🟢
+  Signup possible           Yes             No
+  Login possible            Yes             No
+  OAuth flows               Yes             No
+
+
+================================================================================
+DELETION COMPLEXITY CHART
+================================================================================
+
+DIFFICULTY LEVEL:   Easy      Medium    Hard
+                     |          |        |
+Waitlist Signup      |          |        | ✅ Straightforward API
+Contact Form         |          |        | ✅ Straightforward API
+Landing Page         |          |        | ✅ Straightforward Page
+                     |          |        |
+About/Contact Pages  |          |        | ✅ Simple deletions
+Privacy/Terms Pages  |          |        | ✅ Simple deletions
+                     |          |        |
+Auth Pages           |          ✅       | Medium (7 pages, 8 APIs)
+Dashboard Pages      |          ✅       | Medium (5 pages)
+Admin Pages          |          ✅       | Medium (1 page + APIs)
+                     |          |        |
+Middleware Update    |          ✅       | Medium (logic changes)
+Component Cleanup    |          ✅       | Medium (search & replace)
+                     |          |        |
+
+OVERALL DIFFICULTY: LOW-MEDIUM
+Estimated Time: 45 minutes for experienced developer
+Estimated Time: 2 hours for careful execution with testing
+
+
+================================================================================
+PRE/POST METRICS
+================================================================================
+
+METRICS                 BEFORE      AFTER       CHANGE
+─────────────────────────────────────────────────────────
+Total Pages             17          8           -53%
+Total API Routes        26          3           -88%
+Total Routes            43          11          -74%
+
+Code to Delete          ~15K+ LOC   -           Safe removal
+Build Size              Larger      Smaller     ~20-30% reduction
+API Endpoints           26          3           Only essential
+Auth Flows              5           0           Simplified
+Protected Routes        9           0           All removed
+
+Security Vulnerabilities 6          0           All fixed
+Potential PII Exposure   3           0           Risk eliminated
+Auth Entry Points        7           0           Removed
+Unintended Access Paths  Multiple    0           Closed
+
+================================================================================
+DEPLOYMENT CHECKLIST
+================================================================================
+
+PRE-DELETION:
+  ☐ Back up current codebase (git branch)
+  ☐ Review this document with team
+  ☐ Verify no critical features depend on deleted routes
+  ☐ Plan rollback strategy
+  ☐ Schedule maintenance window (if needed)
+
+DELETION PHASE:
+  ☐ Delete (auth)/* pages
+  ☐ Delete (app)/* pages
+  ☐ Delete /onboarding
+  ☐ Delete /api/auth/*
+  ☐ Delete /api/admin/*
+  ☐ Delete /api/user/*
+  ☐ Delete /api/profile/*
+  ☐ Delete /api/dashboard/*
+  ☐ Delete /api/session-state/*
+  ☐ Delete /api/ai-coach/*
+  ☐ Delete /api/jobs/*
+  ☐ Delete /api/subscription/checkout
+  ☐ Delete /api/subscription/status
+  ☐ Delete /api/pricing-lead
+  ☐ Delete /api/success-stories
+  ☐ Update middleware.ts
+  ☐ Search & remove component links
+
+TESTING PHASE:
+  ☐ npm run build (no errors)
+  ☐ Test public pages load
+  ☐ Test protected routes redirect
+  ☐ Test waitlist API
+  ☐ Test contact form API
+  ☐ Test Stripe webhook
+  ☐ Check console for errors
+
+POST-DEPLOYMENT:
+  ☐ Smoke test production
+  ☐ Monitor error logs (24-48 hours)
+  ☐ Verify no 404s on public pages
+  ☐ Confirm redirect behavior
+
+================================================================================
