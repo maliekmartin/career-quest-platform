@@ -204,6 +204,164 @@ export default function LandingPage() {
         </div>
       </div>
 
+      {/* Value Proposition - Time Savings */}
+      <section className="relative py-24 bg-gradient-to-b from-white to-gray-50">
+        <div className="max-w-5xl mx-auto px-8">
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.6 }}
+            className="text-center mb-16"
+          >
+            <h2 className="text-4xl md:text-5xl font-bold mb-6 text-gray-900">
+              See how much time you get back
+            </h2>
+            <p className="text-xl text-gray-600 max-w-2xl mx-auto">
+              The average job seeker spends <span className="font-semibold text-gray-900">6.6 months</span> searching for a job. Most of that time is wasted on disorganization.
+            </p>
+          </motion.div>
+
+          <div className="grid md:grid-cols-2 gap-12 mb-12">
+            {/* Without Career Forward */}
+            <motion.div
+              initial={{ opacity: 0, x: -20 }}
+              whileInView={{ opacity: 1, x: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.6, delay: 0.2 }}
+              className="bg-white rounded-2xl p-8 border-2 border-gray-200"
+            >
+              <div className="flex items-center gap-3 mb-6">
+                <div className="w-10 h-10 bg-red-100 rounded-lg flex items-center justify-center">
+                  <svg className="w-5 h-5 text-red-600" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
+                  </svg>
+                </div>
+                <h3 className="text-lg font-semibold text-gray-900">Without Career Forward</h3>
+              </div>
+
+              <div className="space-y-4 mb-6">
+                <div className="flex items-start gap-3">
+                  <div className="w-1.5 h-1.5 rounded-full bg-gray-400 mt-2 flex-shrink-0" />
+                  <p className="text-gray-600 text-sm">Manually copying job details into spreadsheets</p>
+                </div>
+                <div className="flex items-start gap-3">
+                  <div className="w-1.5 h-1.5 rounded-full bg-gray-400 mt-2 flex-shrink-0" />
+                  <p className="text-gray-600 text-sm">Losing track of where you applied</p>
+                </div>
+                <div className="flex items-start gap-3">
+                  <div className="w-1.5 h-1.5 rounded-full bg-gray-400 mt-2 flex-shrink-0" />
+                  <p className="text-gray-600 text-sm">Searching through email for recruiter contacts</p>
+                </div>
+                <div className="flex items-start gap-3">
+                  <div className="w-1.5 h-1.5 rounded-full bg-gray-400 mt-2 flex-shrink-0" />
+                  <p className="text-gray-600 text-sm">Missing follow-up deadlines</p>
+                </div>
+              </div>
+
+              <div className="pt-6 border-t border-gray-200">
+                <div className="text-sm text-gray-500 mb-2">Time spent organizing per week</div>
+                <div className="text-4xl font-bold text-red-600">8.5 hrs</div>
+                <div className="text-sm text-gray-500 mt-1">~442 hours over 6 months</div>
+              </div>
+            </motion.div>
+
+            {/* With Career Forward */}
+            <motion.div
+              initial={{ opacity: 0, x: 20 }}
+              whileInView={{ opacity: 1, x: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.6, delay: 0.4 }}
+              className="bg-gradient-to-br from-purple-50 to-white rounded-2xl p-8 border-2 border-purple-200 relative overflow-hidden"
+            >
+              {/* Accent badge */}
+              <div className="absolute top-4 right-4">
+                <div className="bg-purple-600 text-white text-xs font-semibold px-3 py-1 rounded-full">
+                  Recommended
+                </div>
+              </div>
+
+              <div className="flex items-center gap-3 mb-6">
+                <div className="w-10 h-10 bg-purple-600 rounded-lg flex items-center justify-center">
+                  <Check className="w-5 h-5 text-white" />
+                </div>
+                <h3 className="text-lg font-semibold text-gray-900">With Career Forward</h3>
+              </div>
+
+              <div className="space-y-4 mb-6">
+                <div className="flex items-start gap-3">
+                  <Check className="w-5 h-5 text-purple-600 flex-shrink-0" />
+                  <p className="text-gray-700 text-sm font-medium">One-click job tracking (no manual entry)</p>
+                </div>
+                <div className="flex items-start gap-3">
+                  <Check className="w-5 h-5 text-purple-600 flex-shrink-0" />
+                  <p className="text-gray-700 text-sm font-medium">Visual dashboard shows every application</p>
+                </div>
+                <div className="flex items-start gap-3">
+                  <Check className="w-5 h-5 text-purple-600 flex-shrink-0" />
+                  <p className="text-gray-700 text-sm font-medium">Automatic reminders for follow-ups</p>
+                </div>
+                <div className="flex items-start gap-3">
+                  <Check className="w-5 h-5 text-purple-600 flex-shrink-0" />
+                  <p className="text-gray-700 text-sm font-medium">Everything synced across devices</p>
+                </div>
+              </div>
+
+              <div className="pt-6 border-t border-purple-200">
+                <div className="text-sm text-gray-600 mb-2">Time spent organizing per week</div>
+                <div className="text-4xl font-bold text-purple-600">30 min</div>
+                <div className="text-sm text-gray-600 mt-1">~26 hours over 6 months</div>
+              </div>
+            </motion.div>
+          </div>
+
+          {/* Bottom stats */}
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.6, delay: 0.6 }}
+            className="bg-gradient-to-r from-purple-600 to-purple-700 rounded-2xl p-8 md:p-12 text-center text-white"
+          >
+            <div className="max-w-3xl mx-auto">
+              <div className="text-6xl md:text-7xl font-bold mb-4">
+                416 hours
+              </div>
+              <div className="text-xl md:text-2xl mb-6 text-purple-100">
+                saved over your job search
+              </div>
+              <p className="text-lg text-purple-50 mb-8">
+                That's <span className="font-semibold text-white">10+ full work weeks</span> you can spend on what actually matters: applying to jobs, preparing for interviews, and landing offers.
+              </p>
+              <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
+                <Button
+                  size="lg"
+                  asChild
+                  className="bg-white hover:bg-gray-100 text-purple-600 rounded-full px-12 h-14 text-lg font-semibold shadow-lg hover:shadow-xl transition-all duration-300 hover:scale-105"
+                >
+                  <Link href="/waitlist">
+                    Start saving time free
+                    <ArrowRight className="ml-2 h-5 w-5" />
+                  </Link>
+                </Button>
+                <div className="text-sm text-purple-100">
+                  Free up to 25 jobs • Only $4.99/mo for unlimited
+                </div>
+              </div>
+            </div>
+          </motion.div>
+
+          {/* Disclaimer */}
+          <div className="mt-8 text-center">
+            <p className="text-xs text-gray-500">
+              * Time savings based on average job seeker applying to 62.6 jobs over 6.6 months (
+              <a href="https://unitedwaynca.org/blog/how-long-does-it-take-to-find-a-job-2026-survey/" className="underline hover:text-gray-700" target="_blank" rel="noopener noreferrer">source</a>
+              ), spending 15 min per manual job entry vs. 30 sec with one-click tracking.
+            </p>
+          </div>
+        </div>
+      </section>
+
       {/* Browser Extension Showcase */}
       <section className="relative py-32 bg-white">
         <div className="max-w-7xl mx-auto px-8">
