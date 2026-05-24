@@ -82,8 +82,8 @@ function SignInForm() {
         <div className="max-w-7xl mx-auto flex h-16 items-center justify-between px-6">
           <Link href="/">
             <Image
-              src="/career-forward-logo.png"
-              alt="Career Forward"
+              src="/branding/career-forward-full.png"
+              alt="Career Forward - Your Path to Employment"
               width={180}
               height={45}
               priority
@@ -153,8 +153,8 @@ function SignInForm() {
                 <div className="lg:hidden text-center mb-6">
                   <Link href="/">
                     <Image
-                      src="/career-forward-logo.png"
-                      alt="Career Forward"
+                      src="/branding/career-forward-full.png"
+                      alt="Career Forward - Your Path to Employment"
                       width={180}
                       height={45}
                       className="mx-auto"

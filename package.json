@@ -7,7 +7,8 @@
     "build": "prisma generate && next build",
     "start": "next start",
     "lint": "eslint",
-    "postinstall": "prisma generate"
+    "postinstall": "prisma generate",
+    "import-lightcast": "tsx scripts/import-lightcast.ts"
   },
   "dependencies": {
     "@anthropic-ai/sdk": "^0.80.0",

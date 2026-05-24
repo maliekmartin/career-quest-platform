@@ -189,8 +189,8 @@ export default function SeekerRegisterPage() {
           {/* Logo */}
           <Link href="/" className="inline-block mb-8">
             <Image
-              src="/career-forward-logo.png"
-              alt="Career Forward"
+              src="/branding/career-forward-full.png"
+              alt="Career Forward - Your Path to Employment"
               width={220}
               height={55}
               priority

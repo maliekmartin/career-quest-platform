@@ -94,8 +94,8 @@ function VerifyEmailContent() {
         <div className="text-center mb-8">
           <Link href="/" className="inline-block mb-8">
             <Image
-              src="/career-forward-logo.png"
-              alt="Career Forward"
+              src="/branding/career-forward-full.png"
+              alt="Career Forward - Your Path to Employment"
               width={200}
               height={50}
               priority

@@ -1,33 +1,36 @@
-import { NextResponse } from "next/server";
-import { getJobStats } from "@/lib/services/job-sync";
+import { NextRequest, NextResponse } from 'next/server'
+import { getSession } from '@/lib/auth'
+import { JobTrackerService } from '@/lib/services/job-tracker-service'
 
 /**
  * GET /api/jobs/stats
- * Get job listing statistics for dashboard
- * Public endpoint (no authentication required)
+ * Get job tracker statistics for current user
  */
-export async function GET() {
+export async function GET(req: NextRequest) {
   try {
-    const stats = await getJobStats();
+    const session = await getSession(req)
+    if (!session) {
+      return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
+    }
+
+    const stats = await JobTrackerService.getStats(session.userId)
 
     return NextResponse.json({
       success: true,
       ...stats,
-    });
+    })
   } catch (error) {
-    console.error("[API] Job stats error:", error);
+    console.error('[API] Job stats error:', error)
     return NextResponse.json(
       {
         success: false,
-        error: "Failed to fetch job statistics",
+        error: 'Failed to fetch job statistics',
         totalJobs: 0,
-        activeJobs: 0,
-        jobsByType: {},
-        jobsByWorkMode: {},
-        jobsBySource: {},
-        lastSyncTime: null,
+        jobsByStatus: { green: 0, yellow: 0, red: 0 },
+        thisWeekJobs: 0,
+        responseRate: 0,
       },
       { status: 500 }
-    );
+    )
   }
 }

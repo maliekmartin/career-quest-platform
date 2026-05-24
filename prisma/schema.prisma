@@ -1,5 +1,6 @@
-// Career Quest Platform - Prisma Schema
+// Career Forward Platform - Refactored Schema
 // Database: PostgreSQL
+// Focus: Job Seeker CRM + AI Coach
 
 generator client {
   provider = "prisma-client-js"
@@ -12,15 +13,15 @@ datasource db {
 // ==================== USER & AUTHENTICATION ====================
 
 model User {
-  id              String    @id @default(cuid())
-  email           String    @unique
-  passwordHash    String    @map("password_hash")
-  emailVerified   DateTime? @map("email_verified")
-  role            Role      @default(CLIENT)
-  isActive        Boolean   @default(true) @map("is_active")
-  createdAt       DateTime  @default(now()) @map("created_at")
-  updatedAt       DateTime  @updatedAt @map("updated_at")
-  lastLogin       DateTime? @map("last_login")
+  id            String    @id @default(cuid())
+  email         String    @unique
+  passwordHash  String    @map("password_hash")
+  emailVerified DateTime? @map("email_verified")
+  role          Role      @default(CLIENT)
+  isActive      Boolean   @default(true) @map("is_active")
+  createdAt     DateTime  @default(now()) @map("created_at")
+  updatedAt     DateTime  @updatedAt @map("updated_at")
+  lastLogin     DateTime? @map("last_login")
 
   // Subscription
   subscriptionTier      SubscriptionTier @default(FREE) @map("subscription_tier")
@@ -30,53 +31,52 @@ model User {
   subscriptionStartDate DateTime?        @map("subscription_start_date")
   subscriptionEndDate   DateTime?        @map("subscription_end_date")
 
+  // Email Notification Preferences
+  emailNotificationsEnabled Boolean @default(true) @map("email_notifications_enabled")
+  emailFrequency            String  @default("WEEKLY") @map("email_frequency") // DAILY, WEEKLY, MONTHLY
+  emailFollowUpReminders    Boolean @default(true) @map("email_follow_up_reminders")
+  emailWeeklySummary        Boolean @default(true) @map("email_weekly_summary")
+  emailInactivityReminders  Boolean @default(true) @map("email_inactivity_reminders")
+
   // Relations
-  profile               Profile?
-  resumes               Resume[]
-  coverLetters          CoverLetter[]
-  jobApplications       JobApplication[]
-  documents             Document[]
-  notifications         Notification[]
-  videoProgress         VideoProgress[]
-  assessmentCompletions AssessmentCompletion[]
-  userProgress          UserProgress[]
-  achievements          UserAchievement[]
-  sessions              Session[]
-  scores                JobSeekerScore[]
-  sessionState          UserSessionState?
-  aiMessageUsage        AIMessageUsage[]
-  successStories        SuccessStory[]
-
-  // Coach relationships
-  coachClients    CoachClient[]  @relation("Coach")
-  clientCoaches   CoachClient[]  @relation("Client")
-  coachNotes      CoachNote[]    @relation("CoachNotes")
-  clientNotes     CoachNote[]    @relation("ClientNotes")
-
-  // Audit
-  auditLogs AuditLog[]
+  profile         Profile?
+  jobApplications JobApplication[]
+  sessions        Session[]
+  sessionState    UserSessionState?
+  aiMessageUsage  AIMessageUsage[]
+  successStories  SuccessStory[]
+  auditLogs       AuditLog[]
 
   @@map("users")
 }
 
 model Profile {
-  id                String   @id @default(cuid())
-  userId            String   @unique @map("user_id")
-  firstName         String?  @map("first_name")
-  lastName          String?  @map("last_name")
+  id                String      @id @default(cuid())
+  userId            String      @unique @map("user_id")
+  firstName         String?     @map("first_name")
+  lastName          String?     @map("last_name")
   phone             String?
   gender            Gender?
-  yearsInIndustry   Int?     @map("years_in_industry")
-  currentIndustry   String?  @map("current_industry")
+  yearsInIndustry   Int?        @map("years_in_industry")
+  currentIndustry   String?     @map("current_industry")
   careerGoal        CareerGoal? @map("career_goal")
-  profilePhotoUrl   String?  @map("profile_photo_url")
-  preferredLanguage String   @default("en") @map("preferred_language")
-  profileCompleted  Boolean  @default(false) @map("profile_completed")
-  welcomeTourDone   Boolean  @default(false) @map("welcome_tour_done")
-  dashboardPreferences    Json?   @map("dashboard_preferences") // Premium: customizable dashboard config
-  resumeExperienceLevel   String? @map("resume_experience_level") // "beginner" | "expert"
-  createdAt               DateTime @default(now()) @map("created_at")
-  updatedAt               DateTime @updatedAt @map("updated_at")
+  profilePhotoUrl   String?     @map("profile_photo_url")
+  preferredLanguage String      @default("en") @map("preferred_language")
+  profileCompleted  Boolean     @default(false) @map("profile_completed")
+  welcomeTourDone   Boolean     @default(false) @map("welcome_tour_done")
+
+  // Job Search Context (NEW)
+  jobSearchStartDate      DateTime? @map("job_search_start_date") @db.Date
+  currentEmploymentStatus String?   @map("current_employment_status") // EMPLOYED, UNEMPLOYED, UNDEREMPLOYED
+  weeklyApplicationGoal   Int?      @default(10) @map("weekly_application_goal")
+  targetJobTitles         String?   @map("target_job_titles") // Comma-separated or JSON
+
+  // Dashboard Preferences
+  preferredJobView     String? @default("KANBAN") @map("preferred_job_view") // KANBAN, LIST, CALENDAR
+  dashboardPreferences Json?   @map("dashboard_preferences")
+
+  createdAt DateTime @default(now()) @map("created_at")
+  updatedAt DateTime @updatedAt @map("updated_at")
 
   // Relations
   user User @relation(fields: [userId], references: [id], onDelete: Cascade)
@@ -85,13 +85,13 @@ model Profile {
 }
 
 model Session {
-  id           String   @id @default(cuid())
-  userId       String   @map("user_id")
-  tokenHash    String   @map("token_hash")
-  expiresAt    DateTime @map("expires_at")
-  deviceInfo   String?  @map("device_info")
-  rememberMe   Boolean  @default(false) @map("remember_me")
-  createdAt    DateTime @default(now()) @map("created_at")
+  id         String   @id @default(cuid())
+  userId     String   @map("user_id")
+  tokenHash  String   @map("token_hash")
+  expiresAt  DateTime @map("expires_at")
+  deviceInfo String?  @map("device_info")
+  rememberMe Boolean  @default(false) @map("remember_me")
+  createdAt  DateTime @default(now()) @map("created_at")
 
   // Relations
   user User @relation(fields: [userId], references: [id], onDelete: Cascade)
@@ -100,19 +100,19 @@ model Session {
 }
 
 model UserSessionState {
-  id            String   @id @default(cuid())
-  userId        String   @unique @map("user_id")
+  id     String @id @default(cuid())
+  userId String @unique @map("user_id")
 
   // Last location tracking
-  lastPath      String   @map("last_path")           // e.g., "/resume-builder"
-  lastPathName  String   @map("last_path_name")      // e.g., "Resume Builder"
+  lastPath      String   @map("last_path") // e.g., "/job-tracker"
+  lastPathName  String   @map("last_path_name") // e.g., "Job Tracker"
   lastVisitedAt DateTime @default(now()) @map("last_visited_at")
 
   // Draft form data (JSON blob for the current page)
-  draftData     Json?    @map("draft_data")
+  draftData Json? @map("draft_data")
 
-  createdAt     DateTime @default(now()) @map("created_at")
-  updatedAt     DateTime @updatedAt @map("updated_at")
+  createdAt DateTime @default(now()) @map("created_at")
+  updatedAt DateTime @updatedAt @map("updated_at")
 
   // Relations
   user User @relation(fields: [userId], references: [id], onDelete: Cascade)
@@ -121,19 +121,19 @@ model UserSessionState {
 }
 
 model AIMessageUsage {
-  id            String   @id @default(cuid())
-  userId        String   @map("user_id")
+  id     String @id @default(cuid())
+  userId String @map("user_id")
 
   // Monthly tracking
-  monthYear     String   @map("month_year")  // Format: "2024-01" for easy querying
-  messageCount  Int      @default(0) @map("message_count")
+  monthYear    String @map("month_year") // Format: "2024-01" for easy querying
+  messageCount Int    @default(0) @map("message_count")
 
   // Cost tracking (optional, for analytics)
-  totalTokensIn  Int     @default(0) @map("total_tokens_in")
-  totalTokensOut Int     @default(0) @map("total_tokens_out")
+  totalTokensIn  Int @default(0) @map("total_tokens_in")
+  totalTokensOut Int @default(0) @map("total_tokens_out")
 
-  createdAt     DateTime @default(now()) @map("created_at")
-  updatedAt     DateTime @updatedAt @map("updated_at")
+  createdAt DateTime @default(now()) @map("created_at")
+  updatedAt DateTime @updatedAt @map("updated_at")
 
   // Relations
   user User @relation(fields: [userId], references: [id], onDelete: Cascade)
@@ -144,364 +144,95 @@ model AIMessageUsage {
 }
 
 model VerificationToken {
-  id        String   @id @default(cuid())
+  id        String    @id @default(cuid())
   email     String
-  token     String   @unique
+  token     String    @unique
   type      TokenType
-  expiresAt DateTime @map("expires_at")
-  createdAt DateTime @default(now()) @map("created_at")
+  expiresAt DateTime  @map("expires_at")
+  createdAt DateTime  @default(now()) @map("created_at")
 
   @@map("verification_tokens")
 }
 
-// ==================== RESUME & COVER LETTER ====================
+// ==================== JOB TRACKING (PRIMARY FEATURE) ====================
 
-model Resume {
-  id         String   @id @default(cuid())
-  userId     String   @map("user_id")
-  name       String
-  templateId String   @map("template_id")
-  content    Json     // Structured resume data
-  createdAt  DateTime @default(now()) @map("created_at")
-  updatedAt  DateTime @updatedAt @map("updated_at")
+model JobApplication {
+  id     String @id @default(cuid())
+  userId String @map("user_id")
 
-  // Relations
-  user            User              @relation(fields: [userId], references: [id], onDelete: Cascade)
-  coverLetters    CoverLetter[]
-  versions        ResumeVersion[]
-  tailoredResumes TailoredResume[]
+  // Core Fields
+  company     String // Company name
+  jobTitle    String            @map("job_title")
+  jobUrl      String?           @map("job_url")
+  status      ApplicationStatus @default(GREEN)
+  dateApplied DateTime?         @map("date_applied") @db.Date
+  dateSaved   DateTime          @default(now()) @map("date_saved")
 
-  @@map("resumes")
-}
+  // Job Details
+  salary         String? // e.g., "$80k-$100k" or "$95,000"
+  location       String?
+  jobDescription String?              @db.Text // CRITICAL: Auto-save before listings disappear
+  priority       Priority             @default(MEDIUM)
+  industry       String?
+  platform       ApplicationPlatform?
 
-model ResumeVersion {
-  id                String   @id @default(cuid())
-  resumeId          String   @map("resume_id")
-  content           Json     // Snapshot of resume data at this version
-  templateId        String   @map("template_id")
-  versionNumber     Int      @map("version_number")
-  versionLabel      String?  @map("version_label")
-  changeDescription String?  @map("change_description") @db.Text
-  createdAt         DateTime @default(now()) @map("created_at")
+  // Contact Tracking (NEW)
+  recruiterName     String?   @map("recruiter_name")
+  recruiterEmail    String?   @map("recruiter_email")
+  recruiterLinkedIn String?   @map("recruiter_linkedin")
+  recruiterPhone    String?   @map("recruiter_phone")
+  hiringManager     String?   @map("hiring_manager")
+  referralSource    String?   @map("referral_source") // e.g., "LinkedIn", "Referral from John"
+  lastContactDate   DateTime? @map("last_contact_date") @db.Date
 
-  // Relations
-  resume Resume @relation(fields: [resumeId], references: [id], onDelete: Cascade)
+  // Interview & Follow-up Tracking (NEW)
+  interviewDates   Json?     @default("[]") @map("interview_dates") // Array of { date, type, notes }
+  nextFollowUpDate DateTime? @map("next_follow_up_date") @db.Date
+  nextAction       String?   @map("next_action") // e.g., "Follow up via email"
 
-  @@index([resumeId, versionNumber])
-  @@map("resume_versions")
-}
+  // Application Metadata (NEW)
+  applicationSource String? @default("MANUAL") @map("application_source") // MANUAL, EXTENSION, IMPORT
+  coverLetterUsed   String? @map("cover_letter_used") // Text or link
+  thankYouNoteSent  Boolean @default(false) @map("thank_you_note_sent")
 
-model TailoredResume {
-  id              String   @id @default(cuid())
-  masterResumeId  String   @map("master_resume_id")
-  name            String
-  targetJobTitle  String   @map("target_job_title")
-  targetCompany   String   @map("target_company")
-  jobDescription  String?  @map("job_description") @db.Text
-  matchScore      Int?     @map("match_score")
-  content         Json     // Tailored resume data
-  templateId      String   @map("template_id")
-  createdAt       DateTime @default(now()) @map("created_at")
-  updatedAt       DateTime @updatedAt @map("updated_at")
+  // Legacy fields (keep for backward compatibility)
+  notes          String? @db.Text
+  alignmentScore Int?    @map("alignment_score") // Optional: can remove if not used
+  isArchived     Boolean @default(false) @map("is_archived")
+  externalJobId  String? @map("external_job_id") // If synced from job board
 
-  // Relations
-  masterResume Resume @relation(fields: [masterResumeId], references: [id], onDelete: Cascade)
-
-  @@index([masterResumeId])
-  @@map("tailored_resumes")
-}
-
-model CoverLetter {
-  id        String   @id @default(cuid())
-  userId    String   @map("user_id")
-  resumeId  String?  @map("resume_id")
-  name      String?
-  jobTitle  String?  @map("job_title")
-  company   String?
-  content   String   @db.Text
   createdAt DateTime @default(now()) @map("created_at")
   updatedAt DateTime @updatedAt @map("updated_at")
 
   // Relations
-  user   User    @relation(fields: [userId], references: [id], onDelete: Cascade)
-  resume Resume? @relation(fields: [resumeId], references: [id], onDelete: SetNull)
+  user       User          @relation(fields: [userId], references: [id], onDelete: Cascade)
+  activities JobActivity[]
 
-  @@map("cover_letters")
-}
-
-model ResumeTemplate {
-  id           String   @id @default(cuid())
-  name         String
-  category     TemplateCategory
-  thumbnailUrl String?  @map("thumbnail_url")
-  templateData Json     @map("template_data")
-  sortOrder    Int      @default(0) @map("sort_order")
-  isActive     Boolean  @default(true) @map("is_active")
-  createdAt    DateTime @default(now()) @map("created_at")
-  updatedAt    DateTime @updatedAt @map("updated_at")
-
-  @@map("resume_templates")
-}
-
-// ==================== JOB APPLICATIONS ====================
-
-model JobApplication {
-  id             String            @id @default(cuid())
-  userId         String            @map("user_id")
-  companyName    String            @map("company_name")
-  jobTitle       String?           @map("job_title")
-  industry       String?
-  platform       ApplicationPlatform
-  appliedDate    DateTime          @map("applied_date") @db.Date
-  alignmentScore Int?              @map("alignment_score")
-  status         ApplicationStatus @default(YELLOW)
-  notes          String?           @db.Text
-  isArchived     Boolean           @default(false) @map("is_archived")
-  externalJobId  String?           @map("external_job_id")
-  createdAt      DateTime          @default(now()) @map("created_at")
-  updatedAt      DateTime          @updatedAt @map("updated_at")
-
-  // Relations
-  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
-
+  @@index([userId])
+  @@index([status])
+  @@index([dateApplied])
+  @@index([dateSaved])
   @@map("job_applications")
 }
 
-// ==================== TRAINING & PROGRESS ====================
+// NEW: Activity Timeline for Job Applications
+model JobActivity {
+  id    String @id @default(cuid())
+  jobId String @map("job_id")
 
-model TrainingTopic {
-  id          String   @id @default(cuid())
-  slug        String   @unique
-  title       String
-  description String?  @db.Text
-  iconName    String?  @map("icon_name")
-  sortOrder   Int      @default(0) @map("sort_order")
-  isActive    Boolean  @default(true) @map("is_active")
-  createdAt   DateTime @default(now()) @map("created_at")
-  updatedAt   DateTime @updatedAt @map("updated_at")
+  type        String // STATUS_CHANGE, NOTE_ADDED, INTERVIEW_SCHEDULED, FOLLOW_UP_SENT, etc.
+  description String @db.Text
+  metadata    Json? // Flexible field for additional data
 
-  // Relations
-  videos    TrainingVideo[]
-  resources TrainingResource[]
-
-  @@map("training_topics")
-}
-
-model TrainingVideo {
-  id              String   @id @default(cuid())
-  topicId         String   @map("topic_id")
-  title           String
-  description     String?  @db.Text
-  youtubeUrl      String   @map("youtube_url")
-  durationMinutes Int?     @map("duration_minutes")
-  sortOrder       Int      @default(0) @map("sort_order")
-  isActive        Boolean  @default(true) @map("is_active")
-  createdAt       DateTime @default(now()) @map("created_at")
-  updatedAt       DateTime @updatedAt @map("updated_at")
-
-  // Relations
-  topic         TrainingTopic   @relation(fields: [topicId], references: [id], onDelete: Cascade)
-  videoProgress VideoProgress[]
-
-  @@map("training_videos")
-}
-
-model TrainingResource {
-  id          String   @id @default(cuid())
-  topicId     String   @map("topic_id")
-  title       String
-  description String?  @db.Text
-  fileUrl     String?  @map("file_url")
-  externalUrl String?  @map("external_url")
-  sortOrder   Int      @default(0) @map("sort_order")
-  isActive    Boolean  @default(true) @map("is_active")
-  createdAt   DateTime @default(now()) @map("created_at")
-  updatedAt   DateTime @updatedAt @map("updated_at")
-
-  // Relations
-  topic TrainingTopic @relation(fields: [topicId], references: [id], onDelete: Cascade)
-
-  @@map("training_resources")
-}
-
-model VideoProgress {
-  id         String    @id @default(cuid())
-  userId     String    @map("user_id")
-  videoId    String    @map("video_id")
-  watched    Boolean   @default(false)
-  watchedAt  DateTime? @map("watched_at")
-  bookmarked Boolean   @default(false)
-  createdAt  DateTime  @default(now()) @map("created_at")
-
-  // Relations
-  user  User          @relation(fields: [userId], references: [id], onDelete: Cascade)
-  video TrainingVideo @relation(fields: [videoId], references: [id], onDelete: Cascade)
-
-  @@unique([userId, videoId])
-  @@map("video_progress")
-}
-
-// ==================== ASSESSMENTS ====================
-
-model Assessment {
-  id          String             @id @default(cuid())
-  name        String
-  provider    String?
-  description String?            @db.Text
-  externalUrl String             @map("external_url")
-  category    AssessmentCategory
-  sortOrder   Int                @default(0) @map("sort_order")
-  isActive    Boolean            @default(true) @map("is_active")
-  createdAt   DateTime           @default(now()) @map("created_at")
-  updatedAt   DateTime           @updatedAt @map("updated_at")
-
-  // Relations
-  completions AssessmentCompletion[]
-
-  @@map("assessments")
-}
-
-model AssessmentCompletion {
-  id           String    @id @default(cuid())
-  userId       String    @map("user_id")
-  assessmentId String    @map("assessment_id")
-  completedAt  DateTime  @default(now()) @map("completed_at")
-  notes        String?   @db.Text
-
-  // Relations
-  user       User       @relation(fields: [userId], references: [id], onDelete: Cascade)
-  assessment Assessment @relation(fields: [assessmentId], references: [id], onDelete: Cascade)
-
-  @@unique([userId, assessmentId])
-  @@map("assessment_completions")
-}
-
-// ==================== CAREER QUEST PROGRESS ====================
-
-model UserProgress {
-  id          String    @id @default(cuid())
-  userId      String    @map("user_id")
-  stage       Int
-  itemKey     String    @map("item_key")
-  completed   Boolean   @default(false)
-  completedAt DateTime? @map("completed_at")
-  createdAt   DateTime  @default(now()) @map("created_at")
-
-  // Relations
-  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
-
-  @@unique([userId, stage, itemKey])
-  @@map("user_progress")
-}
-
-model UserAchievement {
-  id       String   @id @default(cuid())
-  userId   String   @map("user_id")
-  badgeId  String   @map("badge_id")
-  earnedAt DateTime @default(now()) @map("earned_at")
-
-  // Relations
-  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
-
-  @@unique([userId, badgeId])
-  @@map("user_achievements")
-}
-
-// ==================== COACH PORTAL ====================
-
-model CoachClient {
-  id          String            @id @default(cuid())
-  coachId     String            @map("coach_id")
-  clientId    String            @map("client_id")
-  status      ConnectionStatus  @default(PENDING)
-  connectedAt DateTime?         @map("connected_at")
-  createdAt   DateTime          @default(now()) @map("created_at")
-
-  // Relations
-  coach  User @relation("Coach", fields: [coachId], references: [id], onDelete: Cascade)
-  client User @relation("Client", fields: [clientId], references: [id], onDelete: Cascade)
-
-  @@unique([coachId, clientId])
-  @@map("coach_clients")
-}
-
-model CoachNote {
-  id        String   @id @default(cuid())
-  coachId   String   @map("coach_id")
-  clientId  String   @map("client_id")
-  content   String   @db.Text
-  createdAt DateTime @default(now()) @map("created_at")
-  updatedAt DateTime @updatedAt @map("updated_at")
-
-  // Relations
-  coach  User @relation("CoachNotes", fields: [coachId], references: [id], onDelete: Cascade)
-  client User @relation("ClientNotes", fields: [clientId], references: [id], onDelete: Cascade)
-
-  @@map("coach_notes")
-}
-
-// ==================== DOCUMENTS ====================
-
-model Document {
-  id        String       @id @default(cuid())
-  userId    String       @map("user_id")
-  type      DocumentType
-  filename  String
-  fileUrl   String       @map("file_url")
-  fileSize  Int?         @map("file_size")
-  mimeType  String?      @map("mime_type")
-  createdAt DateTime     @default(now()) @map("created_at")
-
-  // Relations
-  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
-
-  @@map("documents")
-}
-
-// ==================== NOTIFICATIONS ====================
-
-model Notification {
-  id        String   @id @default(cuid())
-  userId    String   @map("user_id")
-  type      String
-  title     String
-  message   String?  @db.Text
-  read      Boolean  @default(false)
-  readAt    DateTime? @map("read_at")
+  createdBy String   @map("created_by") // userId or "SYSTEM" for auto-logged
   createdAt DateTime @default(now()) @map("created_at")
 
   // Relations
-  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+  job JobApplication @relation(fields: [jobId], references: [id], onDelete: Cascade)
 
-  @@map("notifications")
-}
-
-// ==================== JOB BOARD ====================
-
-model JobListing {
-  id          String    @id @default(cuid())
-  externalId  String    @unique @map("external_id")
-  source      String    // "jsearch" or "usajobs"
-  title       String
-  company     String?
-  location    String?
-  description String?   @db.Text
-  jobType     String?   @map("job_type")      // "full-time", "part-time", "contract"
-  workMode    String?   @map("work_mode")     // "remote", "hybrid", "on-site"
-  industry    String?
-  salaryRange String?   @map("salary_range")
-  salaryMin   Float?    @map("salary_min")
-  salaryMax   Float?    @map("salary_max")
-  externalUrl String    @map("external_url")
-  postedDate  DateTime? @map("posted_date") @db.Date
-  fetchedAt   DateTime  @default(now()) @map("fetched_at")
-  isActive    Boolean   @default(true) @map("is_active")
-
-  @@index([location])
-  @@index([jobType])
-  @@index([workMode])
-  @@index([isActive, postedDate])
-  @@map("job_listings")
+  @@index([jobId])
+  @@index([createdAt])
+  @@map("job_activities")
 }
 
 // ==================== AUDIT LOG ====================
@@ -527,81 +258,37 @@ model AuditLog {
   @@map("audit_logs")
 }
 
-// ==================== JOB SEEKER SCORES ====================
-
-model JobSeekerScore {
-  id                    String   @id @default(cuid())
-  userId                String   @map("user_id")
-
-  // Total Scores
-  totalScore            Float    @map("total_score")           // 0-100
-  resumeQualityTotal    Float    @map("resume_quality_total")  // 0-30
-  jobSeekerTotal        Float    @map("job_seeker_total")      // 0-70
-
-  // Resume Quality Breakdown (30 pts max)
-  formattingStructure   Float    @map("formatting_structure")  // 0-10.5
-  spellingGrammar       Float    @map("spelling_grammar")      // 0-7.5
-  lengthBrevity         Float    @map("length_brevity")        // 0-6
-  relevanceClarity      Float    @map("relevance_clarity")     // 0-6
-
-  // Job Seeker Breakdown (70 pts max)
-  educationScore        Float    @map("education_score")       // 0-15
-  tenureScore           Float    @map("tenure_score")          // 0-20
-  gapsScore             Float    @map("gaps_score")            // 0-15
-  marketMatchScore      Float    @map("market_match_score")    // 0-20
-
-  // Market Data
-  marketDemandLevel     String?  @map("market_demand_level")   // high, medium, low
-  localMarketScore      Float?   @map("local_market_score")
-  regionalMarketScore   Float?   @map("regional_market_score")
-  remoteMarketScore     Float?   @map("remote_market_score")
-
-  // Recommendations (stored as JSON)
-  recommendations       Json     @default("[]")
-
-  // Metadata
-  calculatedAt          DateTime @default(now()) @map("calculated_at")
-  createdAt             DateTime @default(now()) @map("created_at")
-
-  // Relations
-  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
-
-  @@index([userId])
-  @@index([calculatedAt])
-  @@map("job_seeker_scores")
-}
-
 // ==================== SUCCESS STORIES ====================
 
 model SuccessStory {
-  id              String       @id @default(cuid())
-  userId          String       @map("user_id")
+  id     String @id @default(cuid())
+  userId String @map("user_id")
 
   // Job details from hired data
-  jobTitle        String       @map("job_title")
-  companyName     String       @map("company_name")
-  hourlyWage      Float?       @map("hourly_wage")
-  hoursPerWeek    Int?         @map("hours_per_week")
-  startDate       DateTime?    @map("start_date") @db.Date
+  jobTitle     String    @map("job_title")
+  companyName  String    @map("company_name")
+  hourlyWage   Float?    @map("hourly_wage")
+  hoursPerWeek Int?      @map("hours_per_week")
+  startDate    DateTime? @map("start_date") @db.Date
 
   // The story
-  story           String       @db.Text
+  story String @db.Text
 
   // Display info (can be anonymized)
-  displayName     String?      @map("display_name")  // e.g., "Marcus R." or "Anonymous"
-  showFullName    Boolean      @default(false) @map("show_full_name")
+  displayName  String? @map("display_name") // e.g., "Marcus R." or "Anonymous"
+  showFullName Boolean @default(false) @map("show_full_name")
 
   // Moderation
-  status          StoryStatus  @default(PENDING)
-  reviewedAt      DateTime?    @map("reviewed_at")
-  reviewedBy      String?      @map("reviewed_by")  // Admin user ID
-  rejectionReason String?      @map("rejection_reason")
+  status          StoryStatus @default(PENDING)
+  reviewedAt      DateTime?   @map("reviewed_at")
+  reviewedBy      String?     @map("reviewed_by") // Admin user ID
+  rejectionReason String?     @map("rejection_reason")
 
   // Metadata
-  featured        Boolean      @default(false)  // Show prominently on landing page
-  sortOrder       Int          @default(0) @map("sort_order")
-  createdAt       DateTime     @default(now()) @map("created_at")
-  updatedAt       DateTime     @updatedAt @map("updated_at")
+  featured  Boolean  @default(false) // Show prominently on landing page
+  sortOrder Int      @default(0) @map("sort_order")
+  createdAt DateTime @default(now()) @map("created_at")
+  updatedAt DateTime @updatedAt @map("updated_at")
 
   // Relations
   user User @relation(fields: [userId], references: [id], onDelete: Cascade)
@@ -615,16 +302,16 @@ model SuccessStory {
 // ==================== WAITLIST ====================
 
 model WaitlistEntry {
-  id            String         @id @default(cuid())
-  email         String         @unique
-  firstName     String         @map("first_name")
-  lastName      String         @map("last_name")
-  region        String         // US region (e.g., "northwest", "southeast")
-  referralCode  String         @unique @map("referral_code")
-  referredBy    String?        @map("referred_by")  // referralCode of the referrer
-  status        WaitlistStatus @default(PENDING)
-  createdAt     DateTime       @default(now()) @map("created_at")
-  updatedAt     DateTime       @updatedAt @map("updated_at")
+  id           String         @id @default(cuid())
+  email        String         @unique
+  firstName    String         @map("first_name")
+  lastName     String         @map("last_name")
+  region       String // US region (e.g., "northwest", "southeast")
+  referralCode String         @unique @map("referral_code")
+  referredBy   String?        @map("referred_by") // referralCode of the referrer
+  status       WaitlistStatus @default(PENDING)
+  createdAt    DateTime       @default(now()) @map("created_at")
+  updatedAt    DateTime       @updatedAt @map("updated_at")
 
   @@index([referredBy])
   @@map("waitlist_entries")
@@ -709,59 +396,43 @@ enum TokenType {
   PASSWORD_RESET
 }
 
-enum TemplateCategory {
-  CHRONOLOGICAL
-  FUNCTIONAL
-  COMBINATION
-}
-
 enum ApplicationPlatform {
   WORKSOURCEWA
   INDEED
   LINKEDIN
+  USAJOBS
   COMPANY_WEBSITE
   REFERRAL
   JOB_FAIR
+  NETWORKING_EVENT
   OTHER
 }
 
 enum ApplicationStatus {
-  GREEN  // Moving forward / Next steps
-  YELLOW // Awaiting response
-  RED    // Rejected
+  GREEN // Active, on track, moving forward
+  YELLOW // Needs attention, awaiting response
+  RED // Rejected, closed, not pursuing
 }
 
-enum AssessmentCategory {
-  INTERESTS
-  SKILLS
-  PERSONALITY
-  VALUES
-}
-
-enum ConnectionStatus {
-  PENDING
-  ACTIVE
-  ENDED
-}
-
-enum DocumentType {
-  RESUME_UPLOAD
-  COVER_LETTER_UPLOAD
+enum Priority {
+  HIGH
+  MEDIUM
+  LOW
 }
 
 enum SubscriptionTier {
-  FREE
-  PREMIUM  // $4.99/month - access to scores, recommendations, AI coach
+  FREE // Up to 25 jobs
+  PREMIUM // $4.99/month - unlimited jobs, AI coach, analytics
 }
 
 enum StoryStatus {
-  PENDING    // Awaiting admin review
-  APPROVED   // Visible on public pages
-  REJECTED   // Not approved (with reason)
+  PENDING // Awaiting admin review
+  APPROVED // Visible on public pages
+  REJECTED // Not approved (with reason)
 }
 
 enum WaitlistStatus {
-  PENDING    // Signed up, awaiting invite
-  INVITED    // Sent beta invite
+  PENDING // Signed up, awaiting invite
+  INVITED // Sent beta invite
   REGISTERED // Converted to full user
 }
