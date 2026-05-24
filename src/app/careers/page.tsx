@@ -98,7 +98,7 @@ export default function CareersPage() {
                 alt="Career Forward"
                 width={240}
                 height={72}
-                className="h-96 w-auto mb-4"
+                className="h-48 w-auto mb-4"
               />
               <p className="text-purple-600 font-semibold text-lg mb-3">
                 Your Path to Employment

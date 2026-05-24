@@ -556,7 +556,13 @@ export default function LandingPage() {
       </section>
 
       {/* Features Section */}
-      <section id="features" className="relative py-32 bg-white scroll-mt-24">
+      <section id="features" className="relative py-32 bg-gradient-to-b from-white via-purple-50/30 to-white scroll-mt-24 overflow-hidden">
+        {/* Background Decoration */}
+        <div className="absolute inset-0 -z-10">
+          <div className="absolute top-20 left-10 w-72 h-72 bg-purple-300/20 rounded-full blur-3xl" />
+          <div className="absolute bottom-20 right-10 w-96 h-96 bg-blue-300/20 rounded-full blur-3xl" />
+        </div>
+
         <div className="max-w-7xl mx-auto px-8">
           <div className="text-center mb-20 max-w-3xl mx-auto">
             <motion.div
@@ -564,7 +570,11 @@ export default function LandingPage() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
             >
-              <h2 className="text-4xl md:text-5xl font-bold mb-6 text-gray-900">
+              <div className="inline-flex items-center gap-2 px-4 py-2 bg-purple-100 rounded-full mb-6">
+                <Sparkles className="w-4 h-4 text-purple-600" />
+                <span className="text-sm font-semibold text-purple-600">Powerful Features</span>
+              </div>
+              <h2 className="text-4xl md:text-6xl font-bold mb-6 text-gray-900">
                 Everything you need to land your next role
               </h2>
               <p className="text-xl text-gray-600 leading-relaxed">
@@ -573,180 +583,202 @@ export default function LandingPage() {
             </motion.div>
           </div>
 
-          {/* Feature Grid */}
-          <div className="grid md:grid-cols-3 gap-8 max-w-6xl mx-auto">
-            {/* Feature 1 */}
+          {/* Bento Grid Layout */}
+          <div className="grid md:grid-cols-6 gap-6 max-w-7xl mx-auto">
+            {/* Hero Feature - Auto-Capture (spans 4 columns) */}
             <motion.div
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
-              className="bg-white rounded-3xl p-8 border border-gray-200 hover:shadow-xl hover:border-purple-300 transition-all duration-300 hover:-translate-y-1"
+              className="md:col-span-4 bg-gradient-to-br from-blue-600 via-blue-500 to-purple-600 rounded-3xl p-10 relative overflow-hidden group"
             >
-              <div className="w-14 h-14 bg-purple-100 rounded-2xl flex items-center justify-center mb-6">
-                <Target className="w-7 h-7 text-purple-600" />
-              </div>
-              <h3 className="text-2xl font-bold mb-4 text-gray-900">Stoplight Status</h3>
-              <p className="text-gray-600 leading-relaxed mb-6">
-                See at a glance which jobs need attention with color-coded status indicators.
-              </p>
-              <div className="space-y-3">
-                <div className="flex items-center gap-3">
-                  <div className="w-3 h-3 rounded-full bg-green-500" />
-                  <span className="text-sm text-gray-700">Active - on track</span>
+              <div className="absolute inset-0 bg-[url('data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNjAiIGhlaWdodD0iNjAiIHZpZXdCb3g9IjAgMCA2MCA2MCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48ZyBmaWxsPSJub25lIiBmaWxsLXJ1bGU9ImV2ZW5vZGQiPjxwYXRoIGQ9Ik0zNiAxOGMzLjMxIDAgNiAyLjY5IDYgNnMtMi42OSA2LTYgNi02LTIuNjktNi02IDIuNjktNiA2LTZ6IiBzdHJva2U9IiNmZmYiIHN0cm9rZS1vcGFjaXR5PSIuMSIvPjwvZz48L3N2Zz4=')] opacity-30" />
+              <div className="relative z-10">
+                <div className="w-16 h-16 bg-white/20 backdrop-blur-sm rounded-2xl flex items-center justify-center mb-6 group-hover:scale-110 transition-transform duration-300">
+                  <Chrome className="w-8 h-8 text-white" />
                 </div>
-                <div className="flex items-center gap-3">
-                  <div className="w-3 h-3 rounded-full bg-yellow-500" />
-                  <span className="text-sm text-gray-700">Needs attention</span>
-                </div>
-                <div className="flex items-center gap-3">
-                  <div className="w-3 h-3 rounded-full bg-red-500" />
-                  <span className="text-sm text-gray-700">Closed</span>
+                <h3 className="text-3xl md:text-4xl font-bold mb-4 text-white">One-Click Job Capture</h3>
+                <p className="text-lg text-white/90 leading-relaxed mb-8 max-w-2xl">
+                  Browse any job board and capture opportunities instantly with our Chrome extension. No copy-pasting, no manual entry.
+                </p>
+                <div className="flex flex-wrap gap-4">
+                  <div className="flex items-center gap-2 bg-white/20 backdrop-blur-sm rounded-full px-4 py-2">
+                    <Check className="w-5 h-5 text-white" />
+                    <span className="text-white font-medium">Works on any site</span>
+                  </div>
+                  <div className="flex items-center gap-2 bg-white/20 backdrop-blur-sm rounded-full px-4 py-2">
+                    <Check className="w-5 h-5 text-white" />
+                    <span className="text-white font-medium">Free: 3/day</span>
+                  </div>
+                  <div className="flex items-center gap-2 bg-white/20 backdrop-blur-sm rounded-full px-4 py-2">
+                    <Sparkles className="w-5 h-5 text-white" />
+                    <span className="text-white font-medium">Premium: Unlimited</span>
+                  </div>
                 </div>
               </div>
             </motion.div>
 
-            {/* Feature 2 - Browser Extension */}
+            {/* Feature - Stoplight Status (spans 2 columns) */}
             <motion.div
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ delay: 0.1 }}
-              className="bg-white rounded-3xl p-8 border border-gray-200 hover:shadow-xl hover:border-blue-300 transition-all duration-300 hover:-translate-y-1"
+              className="md:col-span-2 bg-white rounded-3xl p-8 shadow-xl border border-gray-100 hover:shadow-2xl transition-all duration-300 hover:-translate-y-1"
             >
-              <div className="w-14 h-14 bg-blue-100 rounded-2xl flex items-center justify-center mb-6">
-                <Chrome className="w-7 h-7 text-blue-600" />
+              <div className="w-14 h-14 bg-gradient-to-br from-green-400 to-emerald-500 rounded-2xl flex items-center justify-center mb-6 shadow-lg shadow-green-500/30">
+                <Target className="w-7 h-7 text-white" />
               </div>
-              <h3 className="text-2xl font-bold mb-4 text-gray-900">Auto-Capture Jobs</h3>
+              <h3 className="text-2xl font-bold mb-4 text-gray-900">Stoplight Status</h3>
               <p className="text-gray-600 leading-relaxed mb-6">
-                One click to save jobs you're browsing. Our browser extension captures all the details instantly.
+                See at a glance which jobs need attention with color-coded status.
               </p>
-              <ul className="space-y-3">
-                <li className="flex items-start gap-3">
-                  <Check className="w-5 h-5 text-blue-600 mt-0.5 flex-shrink-0" />
-                  <span className="text-gray-700">Works on any job board</span>
-                </li>
-                <li className="flex items-start gap-3">
-                  <Check className="w-5 h-5 text-blue-600 mt-0.5 flex-shrink-0" />
-                  <span className="text-gray-700">Free: 3 captures per day</span>
-                </li>
-                <li className="flex items-start gap-3">
-                  <Check className="w-5 h-5 text-blue-600 mt-0.5 flex-shrink-0" />
-                  <span className="text-gray-700">Premium: Unlimited</span>
-                </li>
-              </ul>
+              <div className="space-y-3">
+                <div className="flex items-center gap-3 p-3 bg-green-50 rounded-xl">
+                  <div className="w-4 h-4 rounded-full bg-green-500 shadow-lg shadow-green-500/50" />
+                  <span className="text-sm font-medium text-gray-700">Active - on track</span>
+                </div>
+                <div className="flex items-center gap-3 p-3 bg-yellow-50 rounded-xl">
+                  <div className="w-4 h-4 rounded-full bg-yellow-500 shadow-lg shadow-yellow-500/50" />
+                  <span className="text-sm font-medium text-gray-700">Needs attention</span>
+                </div>
+                <div className="flex items-center gap-3 p-3 bg-red-50 rounded-xl">
+                  <div className="w-4 h-4 rounded-full bg-red-500 shadow-lg shadow-red-500/50" />
+                  <span className="text-sm font-medium text-gray-700">Closed</span>
+                </div>
+              </div>
             </motion.div>
 
-            {/* Feature 3 */}
+            {/* Feature - AI Coach (spans 3 columns) */}
             <motion.div
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ delay: 0.15 }}
-              className="bg-white rounded-3xl p-8 border border-gray-200 hover:shadow-xl hover:border-purple-300 transition-all duration-300 hover:-translate-y-1"
+              className="md:col-span-3 bg-gradient-to-br from-purple-600 via-pink-500 to-rose-500 rounded-3xl p-8 relative overflow-hidden group"
             >
-              <div className="w-14 h-14 bg-amber-100 rounded-2xl flex items-center justify-center mb-6">
-                <Calendar className="w-7 h-7 text-amber-600" />
+              <div className="absolute -right-10 -bottom-10 w-40 h-40 bg-white/10 rounded-full blur-3xl" />
+              <div className="relative z-10">
+                <div className="w-16 h-16 bg-white/20 backdrop-blur-sm rounded-2xl flex items-center justify-center mb-6 group-hover:rotate-12 transition-transform duration-300">
+                  <Sparkles className="w-8 h-8 text-white" />
+                </div>
+                <h3 className="text-3xl font-bold mb-4 text-white">AI Career Coach</h3>
+                <p className="text-lg text-white/90 leading-relaxed mb-6">
+                  24/7 personalized guidance from an AI that knows your resume, goals, and job search history.
+                </p>
+                <div className="space-y-3">
+                  <div className="flex items-start gap-3">
+                    <Check className="w-5 h-5 text-white mt-0.5 flex-shrink-0" />
+                    <span className="text-white/90">Resume feedback & improvement tips</span>
+                  </div>
+                  <div className="flex items-start gap-3">
+                    <Check className="w-5 h-5 text-white mt-0.5 flex-shrink-0" />
+                    <span className="text-white/90">Interview practice & prep</span>
+                  </div>
+                  <div className="flex items-start gap-3">
+                    <Check className="w-5 h-5 text-white mt-0.5 flex-shrink-0" />
+                    <span className="text-white/90">Strategic job search advice</span>
+                  </div>
+                </div>
               </div>
-              <h3 className="text-2xl font-bold mb-4 text-gray-900">Never Miss a Follow-Up</h3>
-              <p className="text-gray-600 leading-relaxed mb-6">
-                Set reminders for follow-ups and interviews. Get email notifications on your schedule.
-              </p>
-              <ul className="space-y-3">
-                <li className="flex items-start gap-3">
-                  <Check className="w-5 h-5 text-amber-600 mt-0.5 flex-shrink-0" />
-                  <span className="text-gray-700">Follow-up date tracking</span>
-                </li>
-                <li className="flex items-start gap-3">
-                  <Check className="w-5 h-5 text-amber-600 mt-0.5 flex-shrink-0" />
-                  <span className="text-gray-700">Email reminders</span>
-                </li>
-                <li className="flex items-start gap-3">
-                  <Check className="w-5 h-5 text-amber-600 mt-0.5 flex-shrink-0" />
-                  <span className="text-gray-700">Weekly summaries</span>
-                </li>
-              </ul>
             </motion.div>
 
-            {/* Feature 4 - Contact Tracking */}
+            {/* Feature - Follow-ups (spans 3 columns) */}
             <motion.div
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ delay: 0.2 }}
-              className="bg-white rounded-3xl p-8 border border-gray-200 hover:shadow-xl hover:border-purple-300 transition-all duration-300 hover:-translate-y-1"
+              className="md:col-span-3 bg-white rounded-3xl p-8 shadow-xl border border-gray-100 hover:shadow-2xl transition-all duration-300 hover:-translate-y-1"
             >
-              <div className="w-14 h-14 bg-emerald-100 rounded-2xl flex items-center justify-center mb-6">
-                <Briefcase className="w-7 h-7 text-emerald-600" />
+              <div className="w-14 h-14 bg-gradient-to-br from-amber-400 to-orange-500 rounded-2xl flex items-center justify-center mb-6 shadow-lg shadow-amber-500/30">
+                <Calendar className="w-7 h-7 text-white" />
               </div>
-              <h3 className="text-2xl font-bold mb-4 text-gray-900">Contact Tracking</h3>
+              <h3 className="text-2xl font-bold mb-4 text-gray-900">Never Miss a Follow-Up</h3>
               <p className="text-gray-600 leading-relaxed mb-6">
-                Store recruiter details, hiring managers, and notes for every application.
+                Smart reminders for interviews and follow-ups. Get email notifications on your schedule.
               </p>
-              <ul className="space-y-3">
-                <li className="flex items-start gap-3">
-                  <Check className="w-5 h-5 text-emerald-600 mt-0.5 flex-shrink-0" />
-                  <span className="text-gray-700">Recruiter info</span>
-                </li>
-                <li className="flex items-start gap-3">
-                  <Check className="w-5 h-5 text-emerald-600 mt-0.5 flex-shrink-0" />
-                  <span className="text-gray-700">LinkedIn profiles</span>
-                </li>
-                <li className="flex items-start gap-3">
-                  <Check className="w-5 h-5 text-emerald-600 mt-0.5 flex-shrink-0" />
-                  <span className="text-gray-700">Activity timeline</span>
-                </li>
-              </ul>
+              <div className="grid grid-cols-2 gap-3">
+                <div className="bg-gradient-to-br from-amber-50 to-orange-50 rounded-xl p-4 text-center">
+                  <Bell className="w-6 h-6 text-amber-600 mx-auto mb-2" />
+                  <p className="text-sm font-semibold text-gray-700">Email alerts</p>
+                </div>
+                <div className="bg-gradient-to-br from-amber-50 to-orange-50 rounded-xl p-4 text-center">
+                  <Calendar className="w-6 h-6 text-amber-600 mx-auto mb-2" />
+                  <p className="text-sm font-semibold text-gray-700">Date tracking</p>
+                </div>
+              </div>
             </motion.div>
 
-            {/* Feature 5 - Progress Analytics */}
+            {/* Feature - Contact Tracking (spans 2 columns) */}
             <motion.div
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ delay: 0.25 }}
-              className="bg-white rounded-3xl p-8 border border-gray-200 hover:shadow-xl hover:border-purple-300 transition-all duration-300 hover:-translate-y-1"
+              className="md:col-span-2 bg-gradient-to-br from-emerald-500 to-teal-600 rounded-3xl p-8 relative overflow-hidden"
             >
-              <div className="w-14 h-14 bg-indigo-100 rounded-2xl flex items-center justify-center mb-6">
-                <BarChart3 className="w-7 h-7 text-indigo-600" />
+              <div className="absolute -right-8 -top-8 w-32 h-32 bg-white/10 rounded-full blur-2xl" />
+              <div className="relative z-10">
+                <div className="w-14 h-14 bg-white/20 backdrop-blur-sm rounded-2xl flex items-center justify-center mb-6">
+                  <Briefcase className="w-7 h-7 text-white" />
+                </div>
+                <h3 className="text-2xl font-bold mb-4 text-white">Contact Tracking</h3>
+                <p className="text-white/90 leading-relaxed mb-6">
+                  Store every recruiter and hiring manager detail in one place.
+                </p>
+                <div className="space-y-2">
+                  <div className="flex items-center gap-2 text-white/90">
+                    <Check className="w-4 h-4" />
+                    <span className="text-sm">Recruiter info</span>
+                  </div>
+                  <div className="flex items-center gap-2 text-white/90">
+                    <Check className="w-4 h-4" />
+                    <span className="text-sm">LinkedIn profiles</span>
+                  </div>
+                  <div className="flex items-center gap-2 text-white/90">
+                    <Check className="w-4 h-4" />
+                    <span className="text-sm">Activity timeline</span>
+                  </div>
+                </div>
               </div>
-              <h3 className="text-2xl font-bold mb-4 text-gray-900">Progress Analytics</h3>
-              <p className="text-gray-600 leading-relaxed">
-                Track response rates, weekly applications, and pipeline metrics at a glance.
-              </p>
             </motion.div>
 
-            {/* Feature 6 - AI Career Coach */}
+            {/* Feature - Analytics (spans 2 columns) */}
             <motion.div
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ delay: 0.3 }}
-              className="bg-white rounded-3xl p-8 border border-gray-200 hover:shadow-xl hover:border-purple-300 transition-all duration-300 hover:-translate-y-1"
+              className="md:col-span-2 bg-white rounded-3xl p-8 shadow-xl border border-gray-100 hover:shadow-2xl transition-all duration-300 hover:-translate-y-1"
             >
-              <div className="w-14 h-14 bg-pink-100 rounded-2xl flex items-center justify-center mb-6">
-                <Sparkles className="w-7 h-7 text-pink-600" />
+              <div className="w-14 h-14 bg-gradient-to-br from-indigo-500 to-blue-600 rounded-2xl flex items-center justify-center mb-6 shadow-lg shadow-indigo-500/30">
+                <BarChart3 className="w-7 h-7 text-white" />
               </div>
-              <h3 className="text-2xl font-bold mb-4 text-gray-900">AI Career Coach</h3>
+              <h3 className="text-2xl font-bold mb-4 text-gray-900">Progress Analytics</h3>
               <p className="text-gray-600 leading-relaxed">
-                Get personalized career guidance and interview preparation support 24/7.
+                Track response rates, applications, and pipeline metrics at a glance.
               </p>
             </motion.div>
 
-            {/* Feature 7 - Smart Notifications */}
+            {/* Feature - Notifications (spans 2 columns) */}
             <motion.div
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ delay: 0.35 }}
-              className="bg-white rounded-3xl p-8 border border-gray-200 hover:shadow-xl hover:border-purple-300 transition-all duration-300 hover:-translate-y-1"
+              className="md:col-span-2 bg-gradient-to-br from-rose-500 to-pink-600 rounded-3xl p-8 relative overflow-hidden"
             >
-              <div className="w-14 h-14 bg-rose-100 rounded-2xl flex items-center justify-center mb-6">
-                <Bell className="w-7 h-7 text-rose-600" />
+              <div className="absolute -left-8 -bottom-8 w-32 h-32 bg-white/10 rounded-full blur-2xl" />
+              <div className="relative z-10">
+                <div className="w-14 h-14 bg-white/20 backdrop-blur-sm rounded-2xl flex items-center justify-center mb-6">
+                  <Bell className="w-7 h-7 text-white" />
+                </div>
+                <h3 className="text-2xl font-bold mb-4 text-white">Smart Notifications</h3>
+                <p className="text-white/90 leading-relaxed">
+                  Daily, weekly, or monthly updates. Stay in the loop on your terms.
+                </p>
               </div>
-              <h3 className="text-2xl font-bold mb-4 text-gray-900">Smart Notifications</h3>
-              <p className="text-gray-600 leading-relaxed">
-                Choose daily, weekly, or monthly email updates. Stay in the loop on your terms.
-              </p>
             </motion.div>
           </div>
         </div>
@@ -1380,7 +1412,7 @@ export default function LandingPage() {
                   alt="Career Forward"
                   width={240}
                   height={72}
-                  className="h-96 w-auto"
+                  className="h-48 w-auto"
                 />
               </Link>
               <p className="text-sm text-gray-500 leading-relaxed">
