@@ -1250,47 +1250,54 @@ export default function LandingPage() {
       </section>
 
       {/* Footer */}
-      <footer className="bg-white border-t border-gray-200 py-12">
-        <div className="max-w-7xl mx-auto px-8">
-          <div className="grid md:grid-cols-4 gap-8 mb-8">
-            <div>
-              <Image
-                src="/branding/logo-full.png"
-                alt="Career Forward - Your Path to Employment"
-                width={160}
-                height={48}
-                className="mb-4"
-              />
-              <p className="text-sm text-gray-600">
-                Job tracking CRM for job seekers.
+      <footer className="bg-white border-t border-gray-100">
+        <div className="max-w-7xl mx-auto px-6 lg:px-8 py-12">
+          <div className="grid grid-cols-2 md:grid-cols-4 gap-8 lg:gap-12">
+            <div className="col-span-2 md:col-span-1">
+              <Link href="/" className="inline-block mb-4">
+                <Image
+                  src="/branding/logo-full.png"
+                  alt="Career Forward"
+                  width={140}
+                  height={40}
+                  className="h-8 w-auto"
+                />
+              </Link>
+              <p className="text-sm text-gray-500 leading-relaxed">
+                Job tracking CRM for job seekers
               </p>
             </div>
+
             <div>
-              <h4 className="font-semibold mb-4 text-gray-900">Product</h4>
-              <ul className="space-y-2 text-sm">
-                <li><Link href="#features" className="text-gray-600 hover:text-gray-900 transition-colors">Features</Link></li>
-                <li><Link href="#demo" className="text-gray-600 hover:text-gray-900 transition-colors">Demo</Link></li>
-                <li><Link href="/register/seeker" className="text-gray-600 hover:text-gray-900 transition-colors">Pricing</Link></li>
+              <h3 className="text-sm font-semibold text-gray-900 mb-4">Product</h3>
+              <ul className="space-y-3">
+                <li><Link href="#features" className="text-sm text-gray-600 hover:text-gray-900 transition-colors">Features</Link></li>
+                <li><Link href="#pricing" className="text-sm text-gray-600 hover:text-gray-900 transition-colors">Pricing</Link></li>
+                <li><Link href="/register/seeker" className="text-sm text-gray-600 hover:text-gray-900 transition-colors">Get started</Link></li>
               </ul>
             </div>
+
             <div>
-              <h4 className="font-semibold mb-4 text-gray-900">Company</h4>
-              <ul className="space-y-2 text-sm">
-                <li><Link href="/about" className="text-gray-600 hover:text-gray-900 transition-colors">About</Link></li>
-                <li><Link href="/contact" className="text-gray-600 hover:text-gray-900 transition-colors">Contact</Link></li>
-                <li><Link href="/success-stories" className="text-gray-600 hover:text-gray-900 transition-colors">Success Stories</Link></li>
+              <h3 className="text-sm font-semibold text-gray-900 mb-4">Company</h3>
+              <ul className="space-y-3">
+                <li><Link href="/about" className="text-sm text-gray-600 hover:text-gray-900 transition-colors">About</Link></li>
+                <li><Link href="/contact" className="text-sm text-gray-600 hover:text-gray-900 transition-colors">Contact</Link></li>
               </ul>
             </div>
+
             <div>
-              <h4 className="font-semibold mb-4 text-gray-900">Legal</h4>
-              <ul className="space-y-2 text-sm">
-                <li><Link href="/privacy" className="text-gray-600 hover:text-gray-900 transition-colors">Privacy</Link></li>
-                <li><Link href="/terms" className="text-gray-600 hover:text-gray-900 transition-colors">Terms</Link></li>
+              <h3 className="text-sm font-semibold text-gray-900 mb-4">Legal</h3>
+              <ul className="space-y-3">
+                <li><Link href="/privacy" className="text-sm text-gray-600 hover:text-gray-900 transition-colors">Privacy</Link></li>
+                <li><Link href="/terms" className="text-sm text-gray-600 hover:text-gray-900 transition-colors">Terms</Link></li>
               </ul>
             </div>
           </div>
-          <div className="border-t border-gray-200 pt-8 text-center text-sm text-gray-600">
-            <p>&copy; {new Date().getFullYear()} Career Forward. All rights reserved.</p>
+
+          <div className="border-t border-gray-100 mt-12 pt-8">
+            <p className="text-sm text-gray-500">
+              &copy; {new Date().getFullYear()} Career Forward. All rights reserved.
+            </p>
           </div>
         </div>
       </footer>

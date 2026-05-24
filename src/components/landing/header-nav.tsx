@@ -5,7 +5,7 @@ import Link from "next/link";
 import Image from "next/image";
 import { motion, AnimatePresence } from "framer-motion";
 import { Button } from "@/components/ui/button";
-import { Menu, X, ChevronRight } from "lucide-react";
+import { Menu, X } from "lucide-react";
 
 export function HeaderNav() {
   const [isScrolled, setIsScrolled] = useState(false);
@@ -20,10 +20,8 @@ export function HeaderNav() {
   }, []);
 
   const navLinks = [
-    { href: "/", label: "Home" },
     { href: "#how-it-works", label: "How It Works" },
     { href: "#features", label: "Features" },
-    { href: "#market-data", label: "Market Data" },
     { href: "#pricing", label: "Pricing" },
   ];
 
@@ -35,59 +33,63 @@ export function HeaderNav() {
         transition={{ duration: 0.5 }}
         className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
           isScrolled
-            ? "bg-white/90 backdrop-blur-xl border-b border-[#7C5FF5]/10 shadow-lg"
+            ? "bg-white/80 backdrop-blur-md border-b border-gray-100"
             : "bg-transparent"
         }`}
       >
-        <div className="max-w-[1600px] mx-auto px-8">
-          <div className="flex items-center justify-between h-20">
-            {/* Logo */}
-            <Link href="/" className="flex items-center">
+        <div className="max-w-7xl mx-auto px-6 lg:px-8">
+          <div className="flex items-center justify-between h-16">
+            {/* Logo - Left */}
+            <Link href="/" className="flex items-center z-10">
               <Image
                 src="/branding/logo-full.png"
                 alt="Career Forward"
                 width={180}
                 height={50}
-                className="h-[46px] w-auto"
+                className="h-10 w-auto"
               />
             </Link>
 
-            {/* Desktop Navigation */}
-            <nav className="hidden lg:flex items-center gap-8">
+            {/* Desktop Navigation - Center */}
+            <nav className="hidden lg:flex absolute left-1/2 transform -translate-x-1/2 items-center gap-8">
               {navLinks.map((link) => (
                 <Link
                   key={link.href}
                   href={link.href}
-                  className="text-sm font-medium text-gray-700 hover:text-[#7C5FF5] transition-colors"
+                  className="text-sm font-medium text-gray-600 hover:text-gray-900 transition-colors"
                 >
                   {link.label}
                 </Link>
               ))}
             </nav>
 
-            {/* CTA Button */}
-            <div className="hidden lg:flex items-center gap-4">
+            {/* CTAs - Right */}
+            <div className="hidden lg:flex items-center gap-3">
               <Button
                 asChild
-                className="bg-[#7C5FF5] hover:bg-[#6B4FE4] text-white rounded-full px-8 shadow-lg shadow-[#7C5FF5]/30"
+                variant="ghost"
+                className="text-gray-700 hover:text-gray-900 hover:bg-gray-100 rounded-full font-medium"
               >
-                <Link href="/waitlist">
-                  Join Waitlist
-                  <ChevronRight className="ml-1 h-4 w-4" />
-                </Link>
+                <Link href="/signin">Sign in</Link>
+              </Button>
+              <Button
+                asChild
+                className="bg-gray-900 hover:bg-gray-800 text-white rounded-full px-6 font-medium"
+              >
+                <Link href="/register/seeker">Get started</Link>
               </Button>
             </div>
 
             {/* Mobile Menu Button */}
             <button
               onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-              className="lg:hidden p-2 text-gray-700 hover:text-[#7C5FF5] transition-colors"
+              className="lg:hidden p-2 text-gray-700 hover:bg-gray-100 rounded-lg transition-colors"
               aria-label="Toggle menu"
             >
               {isMobileMenuOpen ? (
-                <X className="w-6 h-6" />
+                <X className="w-5 h-5" />
               ) : (
-                <Menu className="w-6 h-6" />
+                <Menu className="w-5 h-5" />
               )}
             </button>
           </div>
@@ -101,29 +103,39 @@ export function HeaderNav() {
             initial={{ opacity: 0, height: 0 }}
             animate={{ opacity: 1, height: "auto" }}
             exit={{ opacity: 0, height: 0 }}
-            className="fixed top-20 left-0 right-0 z-40 lg:hidden bg-white/95 backdrop-blur-xl border-b border-[#7C5FF5]/10 shadow-lg"
+            className="fixed top-16 left-0 right-0 z-40 lg:hidden bg-white/95 backdrop-blur-md border-b border-gray-100"
           >
-            <nav className="max-w-[1600px] mx-auto px-8 py-6">
-              <div className="flex flex-col gap-4">
+            <nav className="max-w-7xl mx-auto px-6 py-6">
+              <div className="flex flex-col gap-1">
                 {navLinks.map((link) => (
                   <Link
                     key={link.href}
                     href={link.href}
                     onClick={() => setIsMobileMenuOpen(false)}
-                    className="text-base font-medium text-gray-700 hover:text-[#7C5FF5] transition-colors py-2"
+                    className="text-sm font-medium text-gray-700 hover:text-gray-900 hover:bg-gray-50 transition-colors py-3 px-3 rounded-lg"
                   >
                     {link.label}
                   </Link>
                 ))}
-                <Button
-                  asChild
-                  className="bg-[#7C5FF5] hover:bg-[#6B4FE4] text-white rounded-full mt-4"
-                >
-                  <Link href="/waitlist" onClick={() => setIsMobileMenuOpen(false)}>
-                    Join Waitlist
-                    <ChevronRight className="ml-1 h-4 w-4" />
-                  </Link>
-                </Button>
+                <div className="flex flex-col gap-2 mt-4 pt-4 border-t border-gray-100">
+                  <Button
+                    asChild
+                    variant="ghost"
+                    className="justify-start text-gray-700 hover:bg-gray-50"
+                  >
+                    <Link href="/signin" onClick={() => setIsMobileMenuOpen(false)}>
+                      Sign in
+                    </Link>
+                  </Button>
+                  <Button
+                    asChild
+                    className="bg-gray-900 hover:bg-gray-800 text-white"
+                  >
+                    <Link href="/register/seeker" onClick={() => setIsMobileMenuOpen(false)}>
+                      Get started
+                    </Link>
+                  </Button>
+                </div>
               </div>
             </nav>
           </motion.div>
