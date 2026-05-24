@@ -288,6 +288,7 @@ export default function WaitlistPage() {
                         value={formData.region}
                         onChange={(e) => setFormData({ ...formData, region: e.target.value })}
                         className="w-full h-12 px-4 rounded-xl border border-gray-200 bg-white text-gray-900 focus:outline-none focus:ring-2 focus:ring-purple-600/20 focus:border-purple-600"
+                        aria-label="Select your U.S. region"
                       >
                         <option value="">Select your region</option>
                         {US_REGIONS.map((region) => (
@@ -302,6 +303,8 @@ export default function WaitlistPage() {
                           initial={{ opacity: 0 }}
                           animate={{ opacity: 1 }}
                           className="flex items-center gap-2 p-3 bg-red-50 border border-red-200 rounded-xl text-red-700 text-sm"
+                          role="alert"
+                          aria-live="assertive"
                         >
                           <AlertCircle className="w-4 h-4" />
                           {error}
@@ -311,7 +314,7 @@ export default function WaitlistPage() {
                       <Button
                         type="submit"
                         disabled={isSubmitting}
-                        className="w-full h-12 bg-gray-900 hover:bg-gray-800 text-white rounded-xl font-medium text-base shadow-lg shadow-gray-900/20"
+                        className="w-full h-12 bg-gray-900 hover:bg-gray-800 text-white rounded-xl font-medium text-base shadow-lg shadow-gray-900/20 focus:outline-2 focus:outline-purple-600 focus:outline-offset-2"
                       >
                         {isSubmitting ? (
                           <>
@@ -367,6 +370,8 @@ export default function WaitlistPage() {
                     animate={{ scale: 1 }}
                     transition={{ type: "spring", stiffness: 200 }}
                     className="w-20 h-20 rounded-full bg-green-100 flex items-center justify-center mx-auto mb-6"
+                    role="status"
+                    aria-live="polite"
                   >
                     <CheckCircle2 className="w-10 h-10 text-green-600" />
                   </motion.div>
@@ -409,9 +414,10 @@ export default function WaitlistPage() {
                       />
                       <Button
                         onClick={handleCopyLink}
-                        className={`h-12 px-4 rounded-xl transition-colors ${
+                        className={`h-12 px-4 rounded-xl transition-colors focus:outline-2 focus:outline-purple-600 focus:outline-offset-2 ${
                           copied ? "bg-green-500 hover:bg-green-600" : "bg-gray-900 hover:bg-gray-800"
                         }`}
+                        aria-label={copied ? "Link copied" : "Copy waitlist link"}
                       >
                         {copied ? <Check className="w-5 h-5" /> : <Copy className="w-5 h-5" />}
                       </Button>
@@ -636,7 +642,7 @@ export default function WaitlistPage() {
                 </p>
                 <Button
                   onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
-                  className="bg-gray-900 text-white hover:bg-gray-800 h-12 px-8 rounded-xl font-medium shadow-lg shadow-gray-900/20"
+                  className="bg-gray-900 text-white hover:bg-gray-800 h-12 px-8 rounded-xl font-medium shadow-lg shadow-gray-900/20 focus:outline-2 focus:outline-purple-600 focus:outline-offset-2"
                 >
                   Join the Waitlist
                   <ArrowRight className="w-4 h-4 ml-2" />

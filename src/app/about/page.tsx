@@ -10,7 +10,7 @@ export default function AboutPage() {
   return (
     <div className="min-h-screen bg-white">
       {/* Header */}
-      <header className="fixed top-0 left-0 right-0 z-50 bg-white/90 backdrop-blur-2xl border-b border-[#7C5FF5]/10 shadow-sm">
+      <header className="fixed top-0 left-0 right-0 z-50 bg-white/90 backdrop-blur-2xl border-b border-purple-600/10 shadow-sm">
         <div className="max-w-[1600px] mx-auto flex h-20 items-center justify-between px-8">
           <Link href="/" className="flex items-center">
             <Image
@@ -23,13 +23,13 @@ export default function AboutPage() {
           </Link>
 
           <div className="hidden lg:flex items-center gap-8">
-            <Link href="/about" className="text-sm font-medium text-[#7C5FF5] transition-colors">
+            <Link href="/about" className="text-sm font-medium text-purple-600 transition-colors">
               About Us
             </Link>
-            <Link href="/contact" className="text-sm font-medium text-gray-700 hover:text-[#7C5FF5] transition-colors">
+            <Link href="/contact" className="text-sm font-medium text-gray-700 hover:text-purple-600 transition-colors">
               Contact
             </Link>
-            <Link href="/careers" className="text-sm font-medium text-gray-700 hover:text-[#7C5FF5] transition-colors">
+            <Link href="/careers" className="text-sm font-medium text-gray-700 hover:text-purple-600 transition-colors">
               Careers
             </Link>
           </div>
@@ -38,7 +38,7 @@ export default function AboutPage() {
             <Button
               size="sm"
               asChild
-              className="bg-[#7C5FF5] hover:bg-[#6B4FE4] text-white rounded-full px-8 h-11 shadow-lg shadow-[#7C5FF5]/30"
+              className="bg-purple-600 hover:bg-purple-700 text-white rounded-full px-8 h-11 shadow-lg shadow-purple-600/30"
             >
               <Link href="/waitlist">Join Waitlist</Link>
             </Button>
@@ -47,8 +47,8 @@ export default function AboutPage() {
       </header>
 
       {/* Hero Section */}
-      <section className="relative pt-32 pb-20 overflow-hidden bg-gradient-to-br from-[#F3E8FF] via-white to-[#E9D5FF]">
-        <div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_50%,rgba(124,95,245,0.08),transparent_60%)]" />
+      <section className="relative pt-32 pb-20 overflow-hidden bg-gradient-to-br from-purple-50 via-white to-purple-100">
+        <div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_50%,rgba(147,51,234,0.08),transparent_60%)]" />
 
         <div className="max-w-6xl mx-auto px-8 relative z-10">
           <motion.div
@@ -57,14 +57,14 @@ export default function AboutPage() {
             transition={{ duration: 0.8 }}
             className="text-center mb-16"
           >
-            <div className="inline-flex items-center gap-2 bg-gradient-to-r from-[#7C5FF5] to-[#A78BFA] text-white rounded-full px-5 py-2.5 mb-6 shadow-lg shadow-[#7C5FF5]/30">
+            <div className="inline-flex items-center gap-2 bg-gradient-to-r from-purple-600 to-purple-400 text-white rounded-full px-5 py-2.5 mb-6 shadow-lg shadow-purple-600/30">
               <Users className="w-4 h-4" />
               <span className="text-sm font-semibold">About Career Forward</span>
             </div>
 
             <h1 className="text-5xl md:text-6xl font-bold mb-6 text-gray-900">
               Your Path to{" "}
-              <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#7C5FF5] to-[#A78BFA]">
+              <span className="text-transparent bg-clip-text bg-gradient-to-r from-purple-600 to-purple-400">
                 Employment
               </span>
             </h1>
@@ -108,7 +108,7 @@ export default function AboutPage() {
               className="relative"
             >
               <div className="relative">
-                <div className="absolute inset-0 bg-gradient-to-br from-[#7C5FF5]/20 to-[#A78BFA]/20 rounded-3xl blur-3xl" />
+                <div className="absolute inset-0 bg-gradient-to-br from-purple-600/20 to-purple-400/20 rounded-3xl blur-3xl" />
                 <Image
                   src="/compass-ai.svg"
                   alt="Career Forward Mission"
@@ -123,7 +123,7 @@ export default function AboutPage() {
       </section>
 
       {/* Values Section */}
-      <section className="py-20 bg-gradient-to-br from-[#F3E8FF] to-white">
+      <section className="py-20 bg-gradient-to-br from-purple-50 to-white">
         <div className="max-w-6xl mx-auto px-8">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
@@ -168,9 +168,9 @@ export default function AboutPage() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ delay: index * 0.1 }}
-                className="bg-white/80 backdrop-blur-xl border border-[#7C5FF5]/20 rounded-2xl p-8 shadow-lg hover:shadow-xl transition-shadow"
+                className="bg-white/80 backdrop-blur-xl border border-purple-600/20 rounded-2xl p-8 shadow-lg hover:shadow-xl transition-shadow"
               >
-                <div className="w-14 h-14 bg-gradient-to-br from-[#7C5FF5] to-[#A78BFA] rounded-xl flex items-center justify-center mb-6">
+                <div className="w-14 h-14 bg-gradient-to-br from-purple-600 to-purple-400 rounded-xl flex items-center justify-center mb-6">
                   <value.icon className="w-7 h-7 text-white" />
                 </div>
                 <h3 className="text-xl font-bold text-gray-900 mb-3">
@@ -198,7 +198,7 @@ export default function AboutPage() {
               className="order-2 lg:order-1"
             >
               <div className="relative">
-                <div className="absolute inset-0 bg-gradient-to-br from-[#7C5FF5]/20 to-[#A78BFA]/20 rounded-3xl blur-3xl" />
+                <div className="absolute inset-0 bg-gradient-to-br from-purple-600/20 to-purple-400/20 rounded-3xl blur-3xl" />
                 <div className="relative rounded-3xl overflow-hidden border-4 border-white shadow-2xl">
                   <Image
                     src="/founder-headshot.jpg"
@@ -219,7 +219,7 @@ export default function AboutPage() {
               transition={{ duration: 0.8 }}
               className="order-1 lg:order-2"
             >
-              <div className="inline-flex items-center gap-2 bg-gradient-to-r from-[#7C5FF5] to-[#A78BFA] text-white rounded-full px-5 py-2.5 mb-6 shadow-lg shadow-[#7C5FF5]/30">
+              <div className="inline-flex items-center gap-2 bg-gradient-to-r from-purple-600 to-purple-400 text-white rounded-full px-5 py-2.5 mb-6 shadow-lg shadow-purple-600/30">
                 <Users className="w-4 h-4" />
                 <span className="text-sm font-semibold">Meet Our Founder</span>
               </div>
@@ -227,11 +227,11 @@ export default function AboutPage() {
               <h2 className="text-4xl font-bold mb-4 text-gray-900">
                 Maliek Martin
               </h2>
-              <p className="text-xl text-[#7C5FF5] font-semibold mb-6">
+              <p className="text-xl text-purple-600 font-semibold mb-6">
                 Founder & CEO
               </p>
 
-              <p className="text-lg text-gray-600 italic mb-6 border-l-4 border-[#7C5FF5] pl-4">
+              <p className="text-lg text-gray-600 italic mb-6 border-l-4 border-purple-600 pl-4">
                 "Community-Driven | Operationally Focused"
               </p>
 
@@ -250,7 +250,7 @@ export default function AboutPage() {
               <div className="mt-8 flex items-center gap-4">
                 <Button
                   asChild
-                  className="bg-[#7C5FF5] hover:bg-[#6B4FE4] text-white rounded-full px-8 shadow-lg shadow-[#7C5FF5]/30"
+                  className="bg-purple-600 hover:bg-purple-700 text-white rounded-full px-8 shadow-lg shadow-purple-600/30"
                 >
                   <Link href="/contact">
                     Connect with Maliek
@@ -264,7 +264,7 @@ export default function AboutPage() {
       </section>
 
       {/* Story Section */}
-      <section className="py-20 bg-gradient-to-br from-[#F3E8FF] to-white">
+      <section className="py-20 bg-gradient-to-br from-purple-50 to-white">
         <div className="max-w-4xl mx-auto px-8">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
@@ -283,7 +283,7 @@ export default function AboutPage() {
             viewport={{ once: true }}
             className="prose prose-lg max-w-none"
           >
-            <div className="bg-gradient-to-br from-[#F3E8FF] to-white border border-[#7C5FF5]/20 rounded-3xl p-10">
+            <div className="bg-gradient-to-br from-purple-50 to-white border border-purple-600/20 rounded-3xl p-10">
               <p className="text-lg text-gray-700 mb-6 leading-relaxed">
                 Career Forward was born from a simple observation: job searching is broken. Despite countless job boards and career services, job seekers still struggle to organize their applications, optimize their resumes, and make informed career decisions.
               </p>
@@ -302,7 +302,7 @@ export default function AboutPage() {
       </section>
 
       {/* CTA Section */}
-      <section className="py-20 bg-gradient-to-br from-[#7C5FF5] to-[#A78BFA]">
+      <section className="py-20 bg-gradient-to-br from-purple-600 to-purple-400">
         <div className="max-w-4xl mx-auto px-8 text-center">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
@@ -318,7 +318,7 @@ export default function AboutPage() {
             <Button
               size="lg"
               asChild
-              className="bg-white hover:bg-white/90 text-[#7C5FF5] rounded-full px-12 h-14 text-lg font-semibold shadow-2xl hover:scale-105 transition-all"
+              className="bg-white hover:bg-white/90 text-purple-600 rounded-full px-12 h-14 text-lg font-semibold shadow-2xl hover:scale-105 transition-all"
             >
               <Link href="/waitlist">
                 Join the Waitlist
@@ -330,7 +330,7 @@ export default function AboutPage() {
       </section>
 
       {/* Footer */}
-      <footer className="bg-gradient-to-br from-[#F3E8FF] to-white border-t border-[#7C5FF5]/10 py-16">
+      <footer className="bg-gradient-to-br from-purple-50 to-white border-t border-purple-600/10 py-16">
         <div className="max-w-[1600px] mx-auto px-8">
           <div className="grid md:grid-cols-3 gap-12 mb-12">
             <div className="md:col-span-1">
@@ -341,7 +341,7 @@ export default function AboutPage() {
                 height={60}
                 className="mb-4"
               />
-              <p className="text-[#7C5FF5] font-semibold text-lg mb-3">
+              <p className="text-purple-600 font-semibold text-lg mb-3">
                 Your Path to Employment
               </p>
             </div>
@@ -350,17 +350,17 @@ export default function AboutPage() {
               <h3 className="text-gray-900 font-bold mb-4">Company</h3>
               <ul className="space-y-3">
                 <li>
-                  <Link href="/about" className="text-gray-600 hover:text-[#7C5FF5] transition-colors text-sm">
+                  <Link href="/about" className="text-gray-600 hover:text-purple-600 transition-colors text-sm">
                     About Us
                   </Link>
                 </li>
                 <li>
-                  <Link href="/contact" className="text-gray-600 hover:text-[#7C5FF5] transition-colors text-sm">
+                  <Link href="/contact" className="text-gray-600 hover:text-purple-600 transition-colors text-sm">
                     Contact
                   </Link>
                 </li>
                 <li>
-                  <Link href="/careers" className="text-gray-600 hover:text-[#7C5FF5] transition-colors text-sm">
+                  <Link href="/careers" className="text-gray-600 hover:text-purple-600 transition-colors text-sm">
                     Careers
                   </Link>
                 </li>
@@ -371,17 +371,17 @@ export default function AboutPage() {
               <h3 className="text-gray-900 font-bold mb-4">Support</h3>
               <ul className="space-y-3">
                 <li>
-                  <Link href="/privacy" className="text-gray-600 hover:text-[#7C5FF5] transition-colors text-sm">
+                  <Link href="/privacy" className="text-gray-600 hover:text-purple-600 transition-colors text-sm">
                     Privacy Policy
                   </Link>
                 </li>
                 <li>
-                  <Link href="/terms" className="text-gray-600 hover:text-[#7C5FF5] transition-colors text-sm">
+                  <Link href="/terms" className="text-gray-600 hover:text-purple-600 transition-colors text-sm">
                     Terms of Service
                   </Link>
                 </li>
                 <li>
-                  <Link href="/faq" className="text-gray-600 hover:text-[#7C5FF5] transition-colors text-sm">
+                  <Link href="/faq" className="text-gray-600 hover:text-purple-600 transition-colors text-sm">
                     FAQ
                   </Link>
                 </li>
@@ -389,7 +389,7 @@ export default function AboutPage() {
             </div>
           </div>
 
-          <div className="pt-8 border-t border-[#7C5FF5]/10 flex flex-col md:flex-row items-center justify-between gap-4">
+          <div className="pt-8 border-t border-purple-600/10 flex flex-col md:flex-row items-center justify-between gap-4">
             <p className="text-gray-500 text-sm">
               © {new Date().getFullYear()} Career Forward. All rights reserved.
             </p>

@@ -316,8 +316,8 @@ export default function PrivacyPage() {
     <div className="relative min-h-screen overflow-hidden bg-[#FAFBFC]">
       {/* Gradient Background */}
       <div className="absolute inset-0 overflow-hidden">
-        <div className="absolute top-0 right-0 w-[800px] h-[800px] rounded-full blur-3xl opacity-20 bg-[#0D9488]" />
-        <div className="absolute bottom-0 left-0 w-[600px] h-[600px] rounded-full blur-3xl opacity-10 bg-[#0D9488]" />
+        <div className="absolute top-0 right-0 w-[800px] h-[800px] rounded-full blur-3xl opacity-20 bg-[#9333EA]" />
+        <div className="absolute bottom-0 left-0 w-[600px] h-[600px] rounded-full blur-3xl opacity-10 bg-[#9333EA]" />
       </div>
 
       {/* Navigation */}
@@ -330,7 +330,7 @@ export default function PrivacyPage() {
         <div className="max-w-7xl mx-auto flex h-16 items-center justify-between px-6">
           <Link href="/">
             <Image
-              src="/career-forward-logo.png"
+              src="/branding/logo-full.png"
               alt="Career Forward"
               width={180}
               height={45}
@@ -340,13 +340,13 @@ export default function PrivacyPage() {
           <div className="flex items-center gap-6">
             <Link
               href="/"
-              className="text-sm text-gray-600 hover:text-[#0D9488] transition-colors"
+              className="text-sm text-gray-600 hover:text-purple-600 transition-colors"
             >
               Home
             </Link>
             <Link
               href="/faq"
-              className="text-sm text-gray-600 hover:text-[#0D9488] transition-colors"
+              className="text-sm text-gray-600 hover:text-purple-600 transition-colors"
             >
               FAQ
             </Link>
@@ -370,13 +370,13 @@ export default function PrivacyPage() {
           className="text-center mb-12"
         >
           <div className="inline-flex items-center gap-2 px-4 py-2 bg-white rounded-full shadow-lg shadow-gray-200/50 border border-gray-100 mb-6">
-            <Shield className="h-4 w-4 text-[#0D9488]" />
+            <Shield className="h-4 w-4 text-purple-600" />
             <span className="text-sm font-medium text-gray-700">
               Your Privacy Matters
             </span>
           </div>
           <h1 className="text-4xl md:text-5xl font-bold text-[#0F172A] mb-4">
-            Privacy <span className="text-[#0D9488]">Policy</span>
+            Privacy <span className="text-purple-600">Policy</span>
           </h1>
           <p className="text-xl text-gray-600 max-w-2xl mx-auto mb-4">
             How we collect, use, and protect your information
@@ -401,9 +401,9 @@ export default function PrivacyPage() {
               <a
                 key={section.id}
                 href={`#${section.id}`}
-                className="flex items-center gap-2 text-gray-600 hover:text-[#0D9488] transition-colors py-1"
+                className="flex items-center gap-2 text-gray-600 hover:text-purple-600 transition-colors py-1"
               >
-                <span className="text-sm text-[#0D9488] font-medium w-6">
+                <span className="text-sm text-purple-600 font-medium w-6">
                   {index + 1}.
                 </span>
                 <span className="text-sm">{section.title}</span>
@@ -424,7 +424,7 @@ export default function PrivacyPage() {
               className="bg-white rounded-2xl shadow-lg shadow-gray-200/50 border border-gray-100 p-6 md:p-8"
             >
               <h2 className="text-xl font-bold text-[#0F172A] mb-4 flex items-center gap-3">
-                <span className="flex items-center justify-center w-8 h-8 bg-[#0D9488]/10 rounded-lg text-[#0D9488] text-sm font-semibold">
+                <span className="flex items-center justify-center w-8 h-8 bg-purple-600/10 rounded-lg text-purple-600 text-sm font-semibold">
                   {index + 1}
                 </span>
                 {section.title}
@@ -484,8 +484,8 @@ export default function PrivacyPage() {
           transition={{ duration: 0.5, delay: 0.3 }}
           className="mt-12 text-center"
         >
-          <div className="bg-gradient-to-br from-[#0D9488]/5 to-[#0D9488]/10 rounded-2xl p-8 border border-[#0D9488]/20">
-            <Sparkles className="h-8 w-8 text-[#0D9488] mx-auto mb-4" />
+          <div className="bg-gradient-to-br from-purple-600/5 to-purple-600/10 rounded-2xl p-8 border border-purple-600/20">
+            <Sparkles className="h-8 w-8 text-purple-600 mx-auto mb-4" />
             <h2 className="text-2xl font-bold text-[#0F172A] mb-2">
               Questions about your privacy?
             </h2>
@@ -495,7 +495,7 @@ export default function PrivacyPage() {
             </p>
             <a
               href="mailto:support@martinbuiltstrategies.com"
-              className="inline-flex items-center justify-center gap-2 px-6 py-3 bg-[#0D9488] text-white font-semibold rounded-xl shadow-lg shadow-[#F59E0B]/25 hover:bg-[#237070] transition-all"
+              className="inline-flex items-center justify-center gap-2 px-6 py-3 bg-purple-600 text-white font-semibold rounded-xl shadow-lg shadow-[#F59E0B]/25 hover:bg-purple-700 transition-all"
             >
               Contact Privacy Team
               <ArrowRight className="h-5 w-5" />
@@ -511,25 +511,25 @@ export default function PrivacyPage() {
             <div className="flex items-center gap-6">
               <Link
                 href="/"
-                className="text-sm text-gray-500 hover:text-[#0D9488]"
+                className="text-sm text-gray-500 hover:text-purple-600"
               >
                 Home
               </Link>
               <Link
                 href="/pricing"
-                className="text-sm text-gray-500 hover:text-[#0D9488]"
+                className="text-sm text-gray-500 hover:text-purple-600"
               >
                 Pricing
               </Link>
               <Link
                 href="/faq"
-                className="text-sm text-gray-500 hover:text-[#0D9488]"
+                className="text-sm text-gray-500 hover:text-purple-600"
               >
                 FAQ
               </Link>
               <Link
                 href="/privacy"
-                className="text-sm text-[#0D9488] font-medium"
+                className="text-sm text-purple-600 font-medium"
               >
                 Privacy Policy
               </Link>

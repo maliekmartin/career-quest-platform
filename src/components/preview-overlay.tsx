@@ -158,7 +158,7 @@ export function PreviewOverlay({ children }: PreviewOverlayProps) {
         <div className="max-w-7xl mx-auto flex h-16 items-center justify-between px-6">
           <Link href="/" className="flex items-center">
             <Image
-              src="/career-forward-logo.png"
+              src="/branding/logo-full.png"
               alt="Career Forward"
               width={180}
               height={45}

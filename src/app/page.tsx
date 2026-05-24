@@ -51,14 +51,14 @@ export default function LandingPage() {
               variant="ghost"
               size="sm"
               asChild
-              className="hidden sm:flex text-gray-600 hover:text-gray-900 hover:bg-gray-100 rounded-full transition-all duration-300"
+              className="hidden sm:flex text-gray-600 hover:text-gray-900 hover:bg-gray-100 rounded-full transition-all duration-300 focus:outline-2 focus:outline-purple-600 focus:outline-offset-2"
             >
               <Link href="/waitlist">Sign In</Link>
             </Button>
             <Button
               size="sm"
               asChild
-              className="bg-gray-900 hover:bg-gray-800 text-white rounded-full px-8 h-11 shadow-md shadow-gray-900/10 hover:shadow-lg hover:shadow-gray-900/20 transition-all duration-300 hover:scale-105"
+              className="bg-gray-900 hover:bg-gray-800 text-white rounded-full px-8 h-11 shadow-md shadow-gray-900/10 hover:shadow-lg hover:shadow-gray-900/20 transition-all duration-300 hover:scale-105 focus:outline-2 focus:outline-purple-600 focus:outline-offset-2"
             >
               <Link href="/waitlist">Get Started Free</Link>
             </Button>
@@ -82,8 +82,8 @@ export default function LandingPage() {
             >
               {/* Badge */}
               <div className="inline-flex items-center gap-2 bg-purple-100/60 border border-purple-200/60 rounded-full px-5 py-2.5 mb-8 backdrop-blur-sm">
-                <div className="w-2 h-2 bg-purple-500 rounded-full" />
-                <span className="text-sm font-medium text-purple-900">Track up to 25 jobs free • No credit card required</span>
+                <div className="w-2 h-2 bg-purple-500 rounded-full animate-pulse" />
+                <span className="text-sm font-medium text-purple-900">Join 250+ people on the waitlist • Launching Q2 2027</span>
               </div>
 
               {/* Headline */}
@@ -102,7 +102,7 @@ export default function LandingPage() {
                 <Button
                   size="lg"
                   asChild
-                  className="bg-gray-900 hover:bg-gray-800 text-white rounded-full px-12 h-14 text-lg shadow-lg shadow-gray-900/10 hover:shadow-xl hover:shadow-gray-900/20 transition-all duration-300 hover:scale-105"
+                  className="bg-gray-900 hover:bg-gray-800 text-white rounded-full px-12 h-14 text-lg shadow-lg shadow-gray-900/10 hover:shadow-xl hover:shadow-gray-900/20 transition-all duration-300 hover:scale-105 focus:outline-2 focus:outline-purple-600 focus:outline-offset-2"
                 >
                   <Link href="/waitlist">
                     Start tracking free
@@ -113,7 +113,7 @@ export default function LandingPage() {
                   size="lg"
                   asChild
                   variant="outline"
-                  className="bg-white hover:bg-gray-50 border-2 border-gray-200 hover:border-gray-300 text-gray-700 hover:text-gray-900 rounded-full px-12 h-14 text-lg transition-all duration-300"
+                  className="bg-white hover:bg-gray-50 border-2 border-gray-200 hover:border-gray-300 text-gray-700 hover:text-gray-900 rounded-full px-12 h-14 text-lg transition-all duration-300 focus:outline-2 focus:outline-purple-600 focus:outline-offset-2"
                 >
                   <Link href="#features">
                     See features
@@ -337,7 +337,7 @@ export default function LandingPage() {
                 <Button
                   size="lg"
                   asChild
-                  className="bg-white hover:bg-gray-100 text-purple-600 rounded-full px-12 h-14 text-lg font-semibold shadow-lg hover:shadow-xl transition-all duration-300 hover:scale-105"
+                  className="bg-white hover:bg-gray-100 text-purple-600 rounded-full px-12 h-14 text-lg font-semibold shadow-lg hover:shadow-xl transition-all duration-300 hover:scale-105 focus:outline-2 focus:outline-purple-600 focus:outline-offset-2"
                 >
                   <Link href="/waitlist">
                     Start saving time free
@@ -504,7 +504,7 @@ export default function LandingPage() {
                   </ul>
                   <Button
                     asChild
-                    className="w-full mt-6 bg-white hover:bg-gray-50 text-purple-600 rounded-full h-12 font-semibold shadow-lg shadow-white/20 hover:shadow-xl hover:shadow-white/30 transition-all duration-300 hover:scale-105"
+                    className="w-full mt-6 bg-white hover:bg-gray-50 text-purple-600 rounded-full h-12 font-semibold shadow-lg shadow-white/20 hover:shadow-xl hover:shadow-white/30 transition-all duration-300 hover:scale-105 focus:outline-2 focus:outline-purple-600 focus:outline-offset-2"
                   >
                     <Link href="/waitlist">Upgrade to Premium</Link>
                   </Button>
@@ -850,7 +850,7 @@ export default function LandingPage() {
 
               <Button
                 asChild
-                className="w-full bg-white hover:bg-gray-50 text-gray-900 border-2 border-gray-900 hover:border-gray-800 rounded-full h-12 font-semibold transition-all duration-300 hover:scale-105"
+                className="w-full bg-white hover:bg-gray-50 text-gray-900 border-2 border-gray-900 hover:border-gray-800 rounded-full h-12 font-semibold transition-all duration-300 hover:scale-105 focus:outline-2 focus:outline-purple-600 focus:outline-offset-2"
                 size="lg"
               >
                 <Link href="/waitlist">Get Started Free</Link>
@@ -909,7 +909,7 @@ export default function LandingPage() {
 
               <Button
                 asChild
-                className="w-full bg-white hover:bg-gray-50 text-purple-600 rounded-full h-12 font-semibold shadow-lg shadow-white/20 hover:shadow-xl hover:shadow-white/30 transition-all duration-300 hover:scale-105"
+                className="w-full bg-white hover:bg-gray-50 text-purple-600 rounded-full h-12 font-semibold shadow-lg shadow-white/20 hover:shadow-xl hover:shadow-white/30 transition-all duration-300 hover:scale-105 focus:outline-2 focus:outline-purple-600 focus:outline-offset-2"
                 size="lg"
               >
                 <Link href="/waitlist">Start Free Trial</Link>
@@ -1354,7 +1354,7 @@ export default function LandingPage() {
                 Can't find the answer you're looking for? Our support team is here to help.
               </p>
               <Link href="/contact">
-                <Button size="lg" className="bg-gray-900 hover:bg-gray-800 text-white rounded-full px-8 shadow-lg shadow-gray-900/10 hover:shadow-xl hover:shadow-gray-900/20 transition-all duration-300 hover:scale-105">
+                <Button size="lg" className="bg-gray-900 hover:bg-gray-800 text-white rounded-full px-8 shadow-lg shadow-gray-900/10 hover:shadow-xl hover:shadow-gray-900/20 transition-all duration-300 hover:scale-105 focus:outline-2 focus:outline-purple-600 focus:outline-offset-2">
                   Contact Support
                 </Button>
               </Link>
@@ -1372,19 +1372,19 @@ export default function LandingPage() {
             viewport={{ once: true }}
           >
             <h2 className="text-4xl md:text-5xl font-bold mb-6 text-gray-900">
-              Ready to organize your job search?
+              Ready to join the waitlist?
             </h2>
             <p className="text-xl text-gray-600 mb-10 max-w-2xl mx-auto leading-relaxed">
-              Join job seekers who stay organized and land more interviews with Career Forward.
+              Get exclusive early access when we launch. Be the first to experience the future of job search organization.
             </p>
             <div className="flex flex-col sm:flex-row items-center justify-center gap-4 mb-8">
               <Button
                 size="lg"
                 asChild
-                className="bg-gray-900 hover:bg-gray-800 text-white rounded-full px-12 h-14 text-lg shadow-lg shadow-gray-900/10 hover:shadow-xl hover:shadow-gray-900/20 transition-all duration-300 hover:scale-105"
+                className="bg-gray-900 hover:bg-gray-800 text-white rounded-full px-12 h-14 text-lg shadow-lg shadow-gray-900/10 hover:shadow-xl hover:shadow-gray-900/20 transition-all duration-300 hover:scale-105 focus:outline-2 focus:outline-purple-600 focus:outline-offset-2"
               >
                 <Link href="/waitlist">
-                  Start free today
+                  Join the waitlist now
                   <ArrowRight className="ml-2 h-5 w-5" />
                 </Link>
               </Button>
@@ -1392,15 +1392,15 @@ export default function LandingPage() {
             <div className="flex items-center justify-center gap-6 text-sm text-gray-500">
               <div className="flex items-center gap-2">
                 <Check className="w-4 h-4 text-purple-600" />
-                <span>No credit card required</span>
+                <span>Exclusive early access</span>
               </div>
               <div className="flex items-center gap-2">
                 <Check className="w-4 h-4 text-purple-600" />
-                <span>Free up to 25 jobs</span>
+                <span>2 months free premium</span>
               </div>
               <div className="flex items-center gap-2">
                 <Check className="w-4 h-4 text-purple-600" />
-                <span>Cancel anytime</span>
+                <span>Founding member perks</span>
               </div>
             </div>
           </motion.div>

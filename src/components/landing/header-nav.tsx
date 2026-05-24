@@ -69,13 +69,13 @@ export function HeaderNav() {
               <Button
                 asChild
                 variant="ghost"
-                className="text-gray-700 hover:text-gray-900 hover:bg-gray-100 rounded-full font-medium"
+                className="text-gray-700 hover:text-gray-900 hover:bg-gray-100 rounded-full font-medium focus:outline-2 focus:outline-purple-600 focus:outline-offset-2"
               >
                 <Link href="/waitlist">Sign in</Link>
               </Button>
               <Button
                 asChild
-                className="bg-gray-900 hover:bg-gray-800 text-white rounded-full px-6 font-medium"
+                className="bg-gray-900 hover:bg-gray-800 text-white rounded-full px-6 font-medium focus:outline-2 focus:outline-purple-600 focus:outline-offset-2"
               >
                 <Link href="/waitlist">Get started free</Link>
               </Button>
@@ -84,8 +84,9 @@ export function HeaderNav() {
             {/* Mobile Menu Button */}
             <button
               onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-              className="lg:hidden p-2 text-gray-700 hover:bg-gray-100 rounded-lg transition-colors"
-              aria-label="Toggle menu"
+              className="lg:hidden p-2 text-gray-700 hover:bg-gray-100 rounded-lg transition-colors focus:outline-2 focus:outline-purple-600 focus:outline-offset-2"
+              aria-label={isMobileMenuOpen ? "Close menu" : "Open menu"}
+              aria-expanded={isMobileMenuOpen}
             >
               {isMobileMenuOpen ? (
                 <X className="w-5 h-5" />
@@ -122,7 +123,7 @@ export function HeaderNav() {
                   <Button
                     asChild
                     variant="ghost"
-                    className="justify-start text-gray-700 hover:bg-gray-50"
+                    className="justify-start text-gray-700 hover:bg-gray-50 focus:outline-2 focus:outline-purple-600 focus:outline-offset-2"
                   >
                     <Link href="/waitlist" onClick={() => setIsMobileMenuOpen(false)}>
                       Sign in
@@ -130,7 +131,7 @@ export function HeaderNav() {
                   </Button>
                   <Button
                     asChild
-                    className="bg-gray-900 hover:bg-gray-800 text-white"
+                    className="bg-gray-900 hover:bg-gray-800 text-white focus:outline-2 focus:outline-purple-600 focus:outline-offset-2"
                   >
                     <Link href="/waitlist" onClick={() => setIsMobileMenuOpen(false)}>
                       Get started free

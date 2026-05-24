@@ -74,7 +74,7 @@ export default function RootLayout({
         <meta name="apple-mobile-web-app-status-bar-style" content="default" />
         <meta name="apple-mobile-web-app-title" content="Career Forward" />
         <meta name="mobile-web-app-capable" content="yes" />
-        <meta name="theme-color" content="#7C5FF5" />
+        <meta name="theme-color" content="#9333EA" />
         <link rel="apple-touch-icon" href="/branding/logo-transparent.png" />
       </head>
       <body
