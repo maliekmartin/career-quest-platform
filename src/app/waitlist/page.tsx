@@ -656,7 +656,8 @@ export default function WaitlistPage() {
               alt="Career Forward"
               width={180}
               height={50}
-              className="h-16 w-auto opacity-70 hover:opacity-100 transition-opacity"
+              className="h-12 w-auto"
+              priority
             />
           </Link>
           <p className="text-gray-400 text-sm">
