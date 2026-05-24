@@ -12,59 +12,13 @@ import {
   AccordionItem,
   AccordionTrigger,
 } from "@/components/ui/accordion";
+import { HeaderNav } from "@/components/landing/header-nav";
 
 export default function LandingPage() {
   return (
     <div className="bg-[#FAFAF9] text-gray-900">
       {/* Fixed Navigation */}
-      <nav className="fixed top-0 left-0 right-0 z-50 bg-white/80 backdrop-blur-xl border-b border-gray-200/60">
-        <div className="max-w-7xl mx-auto flex h-20 items-center justify-between px-8">
-          <Link href="/" className="flex items-center">
-            <Image
-              src="/branding/logo-full.png"
-              alt="Career Forward - Your Path to Employment"
-              width={200}
-              height={60}
-              priority
-            />
-          </Link>
-
-          {/* Desktop Navigation */}
-          <div className="hidden lg:flex items-center gap-8">
-            <Link href="#features" className="text-sm font-medium text-gray-600 hover:text-gray-900 transition-colors">
-              Features
-            </Link>
-            <Link href="#pricing" className="text-sm font-medium text-gray-600 hover:text-gray-900 transition-colors">
-              Pricing
-            </Link>
-            <Link href="/about" className="text-sm font-medium text-gray-600 hover:text-gray-900 transition-colors">
-              About
-            </Link>
-            <Link href="/contact" className="text-sm font-medium text-gray-600 hover:text-gray-900 transition-colors">
-              Contact
-            </Link>
-          </div>
-
-          {/* CTA Buttons */}
-          <div className="flex items-center gap-4">
-            <Button
-              variant="ghost"
-              size="sm"
-              asChild
-              className="hidden sm:flex text-gray-600 hover:text-gray-900 hover:bg-gray-100 rounded-full transition-all duration-300 focus:outline-2 focus:outline-purple-600 focus:outline-offset-2"
-            >
-              <Link href="/waitlist">Sign In</Link>
-            </Button>
-            <Button
-              size="sm"
-              asChild
-              className="bg-gray-900 hover:bg-gray-800 text-white rounded-full px-8 h-11 shadow-md shadow-gray-900/10 hover:shadow-lg hover:shadow-gray-900/20 transition-all duration-300 hover:scale-105 focus:outline-2 focus:outline-purple-600 focus:outline-offset-2"
-            >
-              <Link href="/waitlist">Get Started Free</Link>
-            </Button>
-          </div>
-        </div>
-      </nav>
+      <HeaderNav />
 
       {/* Hero Section - Dual Column */}
       <section className="relative pt-40 pb-24 px-8 overflow-hidden">

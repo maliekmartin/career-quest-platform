@@ -5,46 +5,13 @@ import Image from "next/image";
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
 import { Mail, Briefcase } from "lucide-react";
+import { HeaderNav } from "@/components/landing/header-nav";
 
 export default function CareersPage() {
   return (
     <div className="min-h-screen bg-white">
       {/* Header */}
-      <header className="fixed top-0 left-0 right-0 z-50 bg-white/90 backdrop-blur-2xl border-b border-purple-600/10 shadow-sm">
-        <div className="max-w-[1600px] mx-auto flex h-20 items-center justify-between px-8">
-          <Link href="/" className="flex items-center">
-            <Image
-              src="/branding/logo-full.png"
-              alt="Career Forward"
-              width={180}
-              height={50}
-              priority
-            />
-          </Link>
-
-          <div className="hidden lg:flex items-center gap-8">
-            <Link href="/about" className="text-sm font-medium text-gray-700 hover:text-purple-600 transition-colors">
-              About Us
-            </Link>
-            <Link href="/contact" className="text-sm font-medium text-gray-700 hover:text-purple-600 transition-colors">
-              Contact
-            </Link>
-            <Link href="/careers" className="text-sm font-medium text-purple-600 transition-colors">
-              Careers
-            </Link>
-          </div>
-
-          <div className="flex items-center gap-4">
-            <Button
-              size="sm"
-              asChild
-              className="bg-purple-600 hover:bg-purple-700 text-white rounded-full px-8 h-11 shadow-lg shadow-purple-600/30"
-            >
-              <Link href="/waitlist">Join Waitlist</Link>
-            </Button>
-          </div>
-        </div>
-      </header>
+      <HeaderNav />
 
       {/* Hero Section */}
       <section className="relative min-h-screen flex items-center justify-center overflow-hidden bg-gradient-to-br from-purple-50 via-white to-purple-100">
