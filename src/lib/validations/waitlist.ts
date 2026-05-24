@@ -28,7 +28,8 @@ export const waitlistSchema = z.object({
     .email("Please enter a valid email address"),
   region: z
     .string()
-    .min(1, "Please select your region"),
+    .min(1, "Please select your region or indicate you're outside the US"),
+  isInternational: z.boolean().optional(),
   referredBy: z.string().optional(),
 });
 

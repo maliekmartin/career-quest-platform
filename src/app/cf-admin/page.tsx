@@ -101,6 +101,9 @@ export default function CFAdminDashboard() {
   };
 
   const formatRegion = (region: string) => {
+    if (region === "international") {
+      return "🌍 International";
+    }
     const regionMap: Record<string, string> = {
       northeast: "Northeast",
       southeast: "Southeast",

@@ -46,6 +46,7 @@ export default function WaitlistPage() {
     email: "",
     region: "",
   });
+  const [isInternational, setIsInternational] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [isSuccess, setIsSuccess] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -283,20 +284,44 @@ export default function WaitlistPage() {
                         placeholder="Enter your email"
                         className="h-12 rounded-xl border-gray-200 focus:border-purple-600 focus:ring-purple-600/20"
                       />
-                      <select
-                        required
-                        value={formData.region}
-                        onChange={(e) => setFormData({ ...formData, region: e.target.value })}
-                        className="w-full h-12 px-4 rounded-xl border border-gray-200 bg-white text-gray-900 focus:outline-none focus:ring-2 focus:ring-purple-600/20 focus:border-purple-600"
-                        aria-label="Select your U.S. region"
-                      >
-                        <option value="">Select your region</option>
-                        {US_REGIONS.map((region) => (
-                          <option key={region.value} value={region.value}>
-                            {region.label}
-                          </option>
-                        ))}
-                      </select>
+                      {/* International Checkbox */}
+                      <label className="flex items-center gap-3 cursor-pointer group">
+                        <input
+                          type="checkbox"
+                          checked={isInternational}
+                          onChange={(e) => {
+                            const checked = e.target.checked;
+                            setIsInternational(checked);
+                            if (checked) {
+                              setFormData({ ...formData, region: "international" });
+                            } else {
+                              setFormData({ ...formData, region: "" });
+                            }
+                          }}
+                          className="w-5 h-5 rounded border-gray-300 text-purple-600 focus:ring-purple-600 focus:ring-offset-0 cursor-pointer"
+                        />
+                        <span className="text-gray-700 font-medium group-hover:text-purple-600 transition-colors">
+                          I am outside the United States
+                        </span>
+                      </label>
+
+                      {/* Region Dropdown - Only show if NOT international */}
+                      {!isInternational && (
+                        <select
+                          required
+                          value={formData.region}
+                          onChange={(e) => setFormData({ ...formData, region: e.target.value })}
+                          className="w-full h-12 px-4 rounded-xl border border-gray-200 bg-white text-gray-900 focus:outline-none focus:ring-2 focus:ring-purple-600/20 focus:border-purple-600"
+                          aria-label="Select your U.S. region"
+                        >
+                          <option value="">Select your region</option>
+                          {US_REGIONS.map((region) => (
+                            <option key={region.value} value={region.value}>
+                              {region.label}
+                            </option>
+                          ))}
+                        </select>
+                      )}
 
                       {error && (
                         <motion.div
