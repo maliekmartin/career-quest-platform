@@ -38,7 +38,7 @@ export function HeaderNav() {
         }`}
       >
         <div className="max-w-7xl mx-auto px-6 lg:px-8">
-          <div className="flex items-center justify-between h-16">
+          <div className="flex items-center justify-between h-auto py-4">
             {/* Logo - Left */}
             <Link href="/" className="flex items-center z-10">
               <Image
@@ -46,7 +46,7 @@ export function HeaderNav() {
                 alt="Career Forward"
                 width={240}
                 height={72}
-                className="h-24 w-auto"
+                className="h-96 w-auto"
                 priority
               />
             </Link>
@@ -105,7 +105,7 @@ export function HeaderNav() {
             initial={{ opacity: 0, height: 0 }}
             animate={{ opacity: 1, height: "auto" }}
             exit={{ opacity: 0, height: 0 }}
-            className="fixed top-16 left-0 right-0 z-40 lg:hidden bg-white/95 backdrop-blur-md border-b border-gray-100"
+            className="fixed top-[calc(100%)] left-0 right-0 z-40 lg:hidden bg-white/95 backdrop-blur-md border-b border-gray-100"
           >
             <nav className="max-w-7xl mx-auto px-6 py-6">
               <div className="flex flex-col gap-1">

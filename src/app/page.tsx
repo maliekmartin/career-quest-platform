@@ -1380,7 +1380,7 @@ export default function LandingPage() {
                   alt="Career Forward"
                   width={240}
                   height={72}
-                  className="h-24 w-auto"
+                  className="h-96 w-auto"
                 />
               </Link>
               <p className="text-sm text-gray-500 leading-relaxed">
