@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Join the Waitlist | Career Forward - Here To Move You Forward",
+  title: "Join the Waitlist | Career Forward - Your Path to Employment",
   description: "Be first in line for Career Forward's beta launch. Get early access to free AI-powered job search tools, resume builder, and career coaching. Join thousands of job seekers moving forward.",
   keywords: ["career forward waitlist", "job search tools", "free resume builder", "career coaching", "beta access", "job tracker"],
   openGraph: {
@@ -13,7 +13,7 @@ export const metadata: Metadata = {
         url: "/og-image.png",
         width: 1200,
         height: 630,
-        alt: "Career Forward - Here To Move You Forward",
+        alt: "Career Forward - Your Path to Employment",
       },
     ],
   },

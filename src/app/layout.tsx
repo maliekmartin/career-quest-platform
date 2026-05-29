@@ -14,7 +14,7 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Career Forward | Here To Move You Forward",
+  title: "Career Forward | Your Path to Employment",
   description: "Land your dream job faster with Career Forward. Free AI-powered resume builder, job tracker, interview prep, and career coaching. Your complete job search command center.",
   keywords: ["job search", "resume builder", "career coaching", "job tracker", "interview prep", "employment", "workforce development", "AI career coach", "job application tracker"],
   manifest: "/manifest.json",
@@ -42,20 +42,20 @@ export const metadata: Metadata = {
     locale: "en_US",
     url: "https://careerforward.io",
     siteName: "Career Forward",
-    title: "Career Forward | Here To Move You Forward",
+    title: "Career Forward | Your Path to Employment",
     description: "Land your dream job faster with Career Forward. Free AI-powered resume builder, job tracker, interview prep, and career coaching tools.",
     images: [
       {
         url: "/og-image.png",
         width: 1200,
         height: 630,
-        alt: "Career Forward - Here To Move You Forward",
+        alt: "Career Forward - Your Path to Employment",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Career Forward | Here To Move You Forward",
+    title: "Career Forward | Your Path to Employment",
     description: "Land your dream job faster. Free AI-powered resume builder, job tracker, and career coaching.",
     images: ["/og-image.png"],
   },
