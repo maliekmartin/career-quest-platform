@@ -106,6 +106,25 @@ export async function getCurrentSession(): Promise<{
 }
 
 /**
+ * Get session from request (supports both cookies and Bearer token)
+ * Used for API routes that accept authentication from Chrome extension
+ */
+export async function getSessionFromRequest(request: Request): Promise<{
+  userId: string;
+  sessionId: string;
+} | null> {
+  // First try Authorization header (for Chrome extension)
+  const authHeader = request.headers.get("authorization");
+  if (authHeader?.startsWith("Bearer ")) {
+    const token = authHeader.substring(7);
+    return verifySession(token);
+  }
+
+  // Fall back to cookie-based session (for web app)
+  return getCurrentSession();
+}
+
+/**
  * Set session cookie
  */
 export async function setSessionCookie(
